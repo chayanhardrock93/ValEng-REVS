@@ -16,3 +16,12 @@ cd c:\Users\chaya\OneDrive\Dokumente\GENAI\09_ValueNexus_Valuation_ERP
 uvicorn backend.main:app --reload --port 8000
 ```
 Then open `http://127.0.0.1:8000` in your browser.
+
+## Cloud Deployment (Docker + Persistent SQLite)
+
+The repository includes production configs for **Render**, **Railway**, and **Fly.io** using `Dockerfile` (dynamic `$PORT`, `/api/v1/health` check, and `/app/data/valuenexus.db` persistence):
+
+* **Render (`render.yaml`):** Go to [Render Dashboard](https://dashboard.render.com/blueprints) → **New Blueprint Instance** → connect `chayanhardrock93/valuenexus-pro` → **Apply**.
+* **Railway (`railway.toml`):** Go to [Railway](https://railway.app/new) → **Deploy from GitHub repo** → select `chayanhardrock93/valuenexus-pro`. (Optional: attach a volume at `/app/data` for SQLite persistence.)
+* **Fly.io (`fly.toml`):** Run `fly launch --no-deploy` (or `fly deploy`) from this directory; configured for Mumbai (`bom`) region with a `valuenexus_data` volume at `/app/data`.
+

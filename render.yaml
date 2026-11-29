@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: valuenexus-pro
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: VALUENEXUS_DB_PATH
+        value: /app/data/valuenexus.db
+    disk:
+      name: valuenexus-data
+      mountPath: /app/data
+      sizeGB: 1
