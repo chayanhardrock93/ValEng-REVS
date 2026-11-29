@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ValueNexus Registry & Circle-Rate Clipper",
+  "version": "1.0.0",
+  "description": "Human-in-the-loop MVR & Mutation parser for e-Nibandhan, Bihar Bhumi, Jharbhoomi, Mahabhulekh & Kaveri.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://enibandhan.bihar.gov.in/*",
+    "https://biharbhumi.bihar.gov.in/*",
+    "https://jharbhoomi.jharkhand.gov.in/*",
+    "https://bhulekh.mahabhumi.gov.in/*",
+    "https://kaveri.karnataka.gov.in/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "action": {
+    "default_title": "Clip Registry Data to ValueNexus ERP"
+  }
+}

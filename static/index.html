@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALUENEXUS PRO — Unified Banking Tech &amp; Valuation ERP</title>
+  <style>
+    :root {
+      --navy: #0f233c;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --amber: #f59e0b;
+      --amber-300: #fcd34d;
+      --emerald: #059669;
+      --rose: #e11d48;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      padding: 1.25rem;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1260px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      background: var(--slate-900);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+      margin-bottom: 1.25rem;
+    }
+    header h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; }
+    header p { font-size: 0.78rem; color: var(--amber-300); margin-top: 0.2rem; }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: #047857;
+      color: #fff;
+    }
+    .pill.blocked { background: var(--rose); }
+    .pill.locked { background: var(--blue); }
+
+    /* Assignment Bar */
+    .intake-panel {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .intake-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .intake-head h2 { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+    label.lbl {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+
+    .btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--slate-900); color: var(--amber-300); }
+    .btn-primary:hover { background: var(--slate-800); }
+    .btn-amber { background: var(--amber); color: var(--slate-900); }
+    .btn-amber:hover { background: #fbbf24; }
+    .btn-outline { background: #fff; border: 1px solid var(--slate-200); color: var(--slate-900); }
+    .btn-outline:hover { border-color: var(--slate-900); }
+    .btn-danger { background: #ffe4e6; color: var(--rose); border: 1px solid #fecdd3; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .tab-btn {
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--slate-800);
+    }
+    .tab-btn.active {
+      background: var(--slate-900);
+      color: var(--amber-300);
+      border-color: var(--slate-900);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--slate-100);
+      margin-bottom: 1rem;
+    }
+
+    .dark-card {
+      background: var(--slate-900);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+    }
+    .dark-card h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber-300);
+      margin-bottom: 0.75rem;
+    }
+    .wf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+    }
+    .wf-row .val { font-weight: 700; }
+    .wf-row.highlight .val { font-size: 1.15rem; color: var(--amber-300); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-bottom: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.45rem 0.5rem;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .status-banner {
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.error { background: #ffe4e6; color: #9f1239; border: 1px solid #fecdd3; }
+    .status-banner.success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+
+    .hidden { display: none !important; }
+
+    pre.json-box {
+      background: #0b1220;
+      color: #a7f3d0;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      overflow-x: auto;
+      max-height: 240px;
+      margin-top: 0.75rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding-bottom: 0.4rem;
+    }
+    .checkbox-row input { width: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>VALUENEXUS PRO — Unified Banking Tech &amp; Valuation ERP</h1>
+        <p>IBBI Rules 2017 • Income-Tax Act 2025 (Sec. 514 / Form 170) • RICS Red Book (2025) • IBA-CPWD &amp; IS-516 NDT</p>
+      </div>
+      <span class="pill" id="wall-pill">CHINESE WALL: VERIFIED CLEAR</span>
+    </header>
+
+    <div id="alert-banner" class="status-banner"></div>
+
+    <!-- Assignment Intake & Selector -->
+    <section class="intake-panel">
+      <div class="intake-head">
+        <h2>Assignment Intake &amp; Active Case (<span id="active-ref-label">None Selected</span>)</h2>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <select id="assignment-select" style="width:auto; min-width:250px;">
+            <option value="">-- Select Saved Assignment --</option>
+          </select>
+          <button class="btn btn-outline" onclick="testConflictKey()">Test Chinese Wall Block</button>
+        </div>
+      </div>
+      <div class="grid-form">
+        <div>
+          <label class="lbl">Bank / Statutory Profile</label>
+          <select id="in-bank">
+            <option value="HDR-CBI-CATB">Central Bank of India (Cat B)</option>
+            <option value="HDR-CNB-CATD">Canara Bank (Cat D)</option>
+            <option value="HDR-BGB-CATA">Bihar Grameen Bank (Cat A)</option>
+            <option value="HDR-IT-FORM170">Income Tax — Form 170 (Sec 514)</option>
+            <option value="HDR-RICS-IVS">RICS Red Book / IVS 2025</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Borrower / Client Name</label>
+          <input id="in-borrower" type="text" value="M/s Magadh Agro Industries" />
+        </div>
+        <div>
+          <label class="lbl">Khata / Plot / PAN Key</label>
+          <input id="in-khata" type="text" value="KHATA-218/PLOT-441" />
+        </div>
+        <div class="checkbox-row">
+          <input id="in-loe" type="checkbox" checked />
+          <label for="in-loe">Signed LOE (IBBI Rule 8(3))</label>
+        </div>
+        <div>
+          <button class="btn btn-primary" style="width:100%" onclick="createAssignment()">+ Create Assignment</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Discipline Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="VALUER" onclick="switchTab('VALUER')">01. Registered Valuer (L&amp;B / SFA)</button>
+      <button class="tab-btn" data-tab="CPWD" onclick="switchTab('CPWD')">02. Quantity Estimator (CPWD PAR/DSR)</button>
+      <button class="tab-btn" data-tab="BCC" onclick="switchTab('BCC')">03. Chartered Civil Eng. (BCC 1-3 &amp; OC)</button>
+      <button class="tab-btn" data-tab="NDT" onclick="switchTab('NDT')">04. Structural Eng. (IS-516 NDT)</button>
+    </div>
+
+    <!-- TAB 1: VALUER -->
+    <section id="tab-VALUER" class="workspace">
+      <div style="display:flex; flex-direction:column; gap:1.25rem;">
+        <div class="card">
+          <h3>Land &amp; Building Deterministic Engine (IVS 400)</h3>
+          <div class="grid-form">
+            <div>
+              <label class="lbl">Land Extent</label>
+              <input id="lb-area" type="number" value="5" oninput="calcLBLocal()" />
+            </div>
+            <div>
+              <label class="lbl">Regional State Unit</label>
+              <select id="lb-unit" onchange="calcLBLocal()">
+                <option value="KATTHA_BIHAR_PATNA">Kattha (Bihar/Patna - 1361.25)</option>
+                <option value="DECIMAL_BIHAR">Decimal (Bihar/JH - 435.6)</option>
+                <option value="DHUR_BIHAR_PATNA">Dhur (Bihar/Patna - 68.0625)</option>
+                <option value="GUNTHA_MH_KA">Guntha (MH/KA - 1089)</option>
+                <option value="CENT_SOUTH">Cent (TN/KL - 435.6)</option>
+                <option value="KANAL_NORTH">Kanal (North - 5445)</option>
+                <option value="MARLA_NORTH">Marla (North - 272.25)</option>
+                <option value="SQM">Square Meter (10.7639)</option>
+                <option value="SQFT">Square Feet (1.0)</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">Adopted Rate (INR / Sq.Ft.)</label>
+              <input id="lb-rate" type="number" value="3200" oninput="calcLBLocal()" />
+            </div>
+            <div>
+              <label class="lbl">MVR Circle Rate (INR / Sq.Ft.)</label>
+              <input id="lb-mvr" type="number" value="2400" oninput="calcLBLocal()" />
+            </div>
+            <div>
+              <label class="lbl">Built-Up Area (Sq.Ft.)</label>
+              <input id="lb-bua" type="number" value="4500" oninput="calcLBLocal()" />
+            </div>
+            <div>
+              <label class="lbl">Replacement Rate (INR / Sq.Ft.)</label>
+              <input id="lb-repl" type="number" value="2100" oninput="calcLBLocal()" />
+            </div>
+            <div>
+              <label class="lbl">Building Age (Years)</label>
+              <input id="lb-age" type="number" value="6" oninput="calcLBLocal()" />
+            </div>
+            <div>
+              <button class="btn btn-primary" style="width:100%" onclick="saveLBToApi()">Save to Assignment</button>
+            </div>
+          </div>
+          <p id="lb-meta" style="font-size:0.8rem; color:var(--slate-500); margin-top:0.85rem;"></p>
+        </div>
+
+        <div class="card">
+          <h3>Securities &amp; Financial Assets — Enterprise DCF (IVS 200)</h3>
+          <div class="grid-form">
+            <div>
+              <label class="lbl">Projected FCFF (Comma-sep INR)</label>
+              <input id="sfa-fcff" type="text" value="1200000,1450000,1750000,2100000,2500000" />
+            </div>
+            <div>
+              <label class="lbl">WACC (%)</label>
+              <input id="sfa-wacc" type="number" step="0.1" value="12.5" />
+            </div>
+            <div>
+              <label class="lbl">Terminal Growth (%)</label>
+              <input id="sfa-g" type="number" step="0.1" value="4.0" />
+            </div>
+            <div>
+              <label class="lbl">Net Debt (INR)</label>
+              <input id="sfa-debt" type="number" value="3000000" />
+            </div>
+            <div>
+              <label class="lbl">Total Shares</label>
+              <input id="sfa-shares" type="number" value="100000" />
+            </div>
+            <div>
+              <button class="btn btn-outline" style="width:100%" onclick="runSFA()">Compute DCF</button>
+            </div>
+          </div>
+          <p id="sfa-result" style="font-size:0.84rem; color:var(--navy); font-weight:600; margin-top:0.85rem;"></p>
+        </div>
+      </div>
+
+      <div class="dark-card">
+        <div>
+          <h4>Institutional Value Waterfall</h4>
+          <div class="wf-row highlight"><span>Fair Market Value (FMV):</span><span class="val" id="wf-fmv">Rs 0</span></div>
+          <div class="wf-row"><span>Realizable Value (90%):</span><span class="val" id="wf-real">Rs 0</span></div>
+          <div class="wf-row"><span>Distress Value (75%):</span><span class="val" id="wf-dist">Rs 0</span></div>
+          <div class="wf-row"><span>Insurable Value (RCN):</span><span class="val" id="wf-rcn">Rs 0</span></div>
+          <div class="wf-row"><span>MVR Circle Benchmark:</span><span class="val" id="wf-mvr">Rs 0</span></div>
+          <div class="wf-row"><span>IT Sec. 514 Indexed (CII 363):</span><span class="val" id="wf-cii">Rs 0</span></div>
+        </div>
+        <div>
+          <button class="btn btn-amber" style="width:100%" onclick="lockAndSign()">
+            COMPLIANCE GATE &amp; USB CLASS-3 DSC LOCK
+          </button>
+          <pre id="dsc-output" class="json-box hidden"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CPWD -->
+    <section id="tab-CPWD" class="workspace hidden">
+      <div class="card">
+        <h3>CPWD PAR / DSR Cost Vetting Engine</h3>
+        <table>
+          <thead>
+            <tr><th>DSR Item Description</th><th>Unit</th><th>Qty</th><th>Rate (INR)</th><th></th></tr>
+          </thead>
+          <tbody id="cpwd-rows">
+            <tr>
+              <td><input type="text" value="RCC M25 Foundation &amp; Columns" /></td>
+              <td><input type="text" value="Cu.m" /></td>
+              <td><input type="number" value="120" /></td>
+              <td><input type="number" value="8500" /></td>
+              <td><button class="btn btn-danger" onclick="this.closest('tr').remove()">✕</button></td>
+            </tr>
+            <tr>
+              <td><input type="text" value="Brickwork &amp; Plastering" /></td>
+              <td><input type="text" value="Sq.m" /></td>
+              <td><input type="number" value="650" /></td>
+              <td><input type="number" value="1450" /></td>
+              <td><button class="btn btn-danger" onclick="this.closest('tr').remove()">✕</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+          <button class="btn btn-outline" onclick="addCpwdRow()">+ Add DSR Item</button>
+        </div>
+        <div class="grid-form">
+          <div><label class="lbl">Borrower Claimed (INR)</label><input id="cpwd-claimed" type="number" value="2500000" /></div>
+          <div><label class="lbl">CPWD Cost Index (%)</label><input id="cpwd-index" type="number" step="0.1" value="8.5" /></div>
+          <div><label class="lbl">Contingencies (%)</label><input id="cpwd-cont" type="number" step="0.1" value="3.0" /></div>
+          <div><button class="btn btn-primary" style="width:100%" onclick="runCPWD()">Run CPWD Vetting</button></div>
+        </div>
+      </div>
+      <div class="dark-card">
+        <div>
+          <h4>CPWD Vetting Summary</h4>
+          <div class="wf-row"><span>Base DSR Total:</span><span class="val" id="cpwd-base">—</span></div>
+          <div class="wf-row"><span>Cost Index Addition:</span><span class="val" id="cpwd-idx">—</span></div>
+          <div class="wf-row"><span>Contingencies:</span><span class="val" id="cpwd-cval">—</span></div>
+          <div class="wf-row highlight"><span>Vetted CPWD Cost:</span><span class="val" id="cpwd-vetted">—</span></div>
+          <div class="wf-row"><span>Variance %:</span><span class="val" id="cpwd-var">—</span></div>
+          <div class="wf-row"><span>Vetting Status:</span><span class="val" id="cpwd-status">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BCC -->
+    <section id="tab-BCC" class="workspace hidden">
+      <div class="card">
+        <h3>Banker's Completion Certificate (BCC 1–3 &amp; Occupancy)</h3>
+        <div class="grid-form">
+          <div><label class="lbl">Sanctioned Estimate (INR)</label><input id="bcc-sanc" type="number" value="15000000" /></div>
+          <div><label class="lbl">Sub-structure % (Weight 25%)</label><input id="bcc-sub" type="number" min="0" max="100" value="100" /></div>
+          <div><label class="lbl">Super-structure % (Weight 45%)</label><input id="bcc-sup" type="number" min="0" max="100" value="80" /></div>
+          <div><label class="lbl">Finishing &amp; MEP % (Weight 30%)</label><input id="bcc-fin" type="number" min="0" max="100" value="35" /></div>
+          <div><button class="btn btn-primary" style="width:100%" onclick="runBCC()">Compute BCC Stage</button></div>
+        </div>
+      </div>
+      <div class="dark-card">
+        <div>
+          <h4>Stage Certification Output</h4>
+          <div class="wf-row highlight"><span>Weighted Progress:</span><span class="val" id="bcc-pct">—</span></div>
+          <div class="wf-row"><span>Recommended Format:</span><span class="val" id="bcc-fmt">—</span></div>
+          <div class="wf-row"><span>Eligible Disbursement:</span><span class="val" id="bcc-rel">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NDT -->
+    <section id="tab-NDT" class="workspace hidden">
+      <div class="card">
+        <h3>Structural Engineer — IS-516 NDT (Ultrasonic Pulse Velocity)</h3>
+        <table>
+          <thead>
+            <tr><th>Element ID</th><th>Location</th><th>UPV (km/s)</th><th>IS-516 Grade</th><th></th></tr>
+          </thead>
+          <tbody id="ndt-rows">
+            <tr>
+              <td><input type="text" value="COL-B1-04" /></td>
+              <td><input type="text" value="Basement Grid B1" /></td>
+              <td><input type="number" step="0.1" value="4.2" /></td>
+              <td class="ndt-grade">—</td>
+              <td><button class="btn btn-danger" onclick="this.closest('tr').remove()">✕</button></td>
+            </tr>
+            <tr>
+              <td><input type="text" value="BEAM-G2-11" /></td>
+              <td><input type="text" value="Ground Floor Slab" /></td>
+              <td><input type="number" step="0.1" value="3.6" /></td>
+              <td class="ndt-grade">—</td>
+              <td><button class="btn btn-danger" onclick="this.closest('tr').remove()">✕</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-outline" onclick="addNdtRow()">+ Add Reading</button>
+          <button class="btn btn-primary" onclick="runNDT()">Evaluate IS-516 Stability</button>
+        </div>
+      </div>
+      <div class="dark-card">
+        <div>
+          <h4>Structural Stability Verdict</h4>
+          <div class="wf-row highlight"><span>Overall Status:</span><span class="val" id="ndt-status">—</span></div>
+          <div class="wf-row"><span>Elements Tested:</span><span class="val" id="ndt-count">0</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const UNIT_FACTORS = {
+      SQFT: 1.0,
+      SQM: 10.7639,
+      DECIMAL_BIHAR: 435.6,
+      KATTHA_BIHAR_PATNA: 1361.25,
+      DHUR_BIHAR_PATNA: 68.0625,
+      GUNTHA_MH_KA: 1089.0,
+      CENT_SOUTH: 435.6,
+      KANAL_NORTH: 5445.0,
+      MARLA_NORTH: 272.25,
+    };
+
+    let activeRefNo = null;
+
+    function fmtINR(v) {
+      return "Rs " + Math.round(v).toLocaleString("en-IN");
+    }
+
+    function showBanner(msg, type = "success") {
+      const el = document.getElementById("alert-banner");
+      el.textContent = msg;
+      el.className = `status-banner show ${type}`;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      ["VALUER", "CPWD", "BCC", "NDT"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+    }
+
+    function calcLBLocal() {
+      const area = +document.getElementById("lb-area").value || 0;
+      const unit = document.getElementById("lb-unit").value;
+      const rate = +document.getElementById("lb-rate").value || 0;
+      const mvr = +document.getElementById("lb-mvr").value || 0;
+      const bua = +document.getElementById("lb-bua").value || 0;
+      const repl = +document.getElementById("lb-repl").value || 0;
+      const age = +document.getElementById("lb-age").value || 0;
+
+      const sqft = Math.round(area * (UNIT_FACTORS[unit] || 1) * 100) / 100;
+      const landFmv = sqft * rate;
+      const mvrVal = sqft * mvr;
+      const rcn = bua * repl;
+      const depPct = Math.min(90, Math.round((age / 60) * 0.9 * 10000) / 100);
+      const drc = rcn * (1 - depPct / 100);
+      const fmv = Math.round(landFmv + drc);
+
+      document.getElementById("lb-meta").innerHTML =
+        `Normalized Land Area: <strong>${sqft.toLocaleString("en-IN")} Sq.Ft.</strong> | Building Depreciation: <strong>${depPct}%</strong>`;
+      document.getElementById("wf-fmv").textContent = fmtINR(fmv);
+      document.getElementById("wf-real").textContent = fmtINR(fmv * 0.9);
+      document.getElementById("wf-dist").textContent = fmtINR(fmv * 0.75);
+      document.getElementById("wf-rcn").textContent = fmtINR(rcn);
+      document.getElementById("wf-mvr").textContent = fmtINR(mvrVal);
+      document.getElementById("wf-cii").textContent = fmtINR(fmv * 3.63);
+    }
+
+    async function loadAssignments() {
+      const res = await fetch("/api/v1/assignments");
+      const list = await res.json();
+      const sel = document.getElementById("assignment-select");
+      sel.innerHTML = '<option value="">-- Select Saved Assignment --</option>';
+      list.forEach((a) => {
+        const opt = document.createElement("option");
+        opt.value = a.ref_no;
+        opt.textContent = `${a.ref_no} — ${a.borrower_name} (${a.status})`;
+        sel.appendChild(opt);
+      });
+      if (activeRefNo) sel.value = activeRefNo;
+    }
+
+    document.getElementById("assignment-select").addEventListener("change", (e) => {
+      activeRefNo = e.target.value || null;
+      document.getElementById("active-ref-label").textContent = activeRefNo || "None Selected";
+    });
+
+    async function createAssignment() {
+      const payload = {
+        tenant_id: "AVC-BIHAR-01",
+        discipline: "VALUER",
+        statutory_regime: "IBBI_RICS_IT514",
+        bank_or_client: document.getElementById("in-bank").value,
+        borrower_name: document.getElementById("in-borrower").value,
+        khata_plot_key: document.getElementById("in-khata").value,
+        loe_signed: document.getElementById("in-loe").checked,
+      };
+      const res = await fetch("/api/v1/assignments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const pill = document.getElementById("wall-pill");
+        pill.textContent = "CHINESE WALL: BLOCKED";
+        pill.className = "pill blocked";
+        showBanner(data.detail, "error");
+        return;
+      }
+      const pill = document.getElementById("wall-pill");
+      pill.textContent = "CHINESE WALL: VERIFIED CLEAR";
+      pill.className = "pill";
+      activeRefNo = data.ref_no;
+      document.getElementById("active-ref-label").textContent = activeRefNo;
+      showBanner(`Created assignment ${activeRefNo}`, "success");
+      await loadAssignments();
+    }
+
+    function testConflictKey() {
+      document.getElementById("in-khata").value = "KHATA-104/PLOT-882";
+      createAssignment();
+    }
+
+    async function requireAssignment() {
+      if (!activeRefNo) {
+        await createAssignment();
+      }
+      return activeRefNo;
+    }
+
+    async function saveLBToApi() {
+      const ref = await requireAssignment();
+      if (!ref) return;
+      const payload = {
+        land_area: +document.getElementById("lb-area").value,
+        land_unit: document.getElementById("lb-unit").value,
+        adopted_land_rate_sqft: +document.getElementById("lb-rate").value,
+        mvr_circle_rate_sqft: +document.getElementById("lb-mvr").value,
+        bua_sqft: +document.getElementById("lb-bua").value,
+        replacement_rate_sqft: +document.getElementById("lb-repl").value,
+        building_age_yrs: +document.getElementById("lb-age").value,
+      };
+      const res = await fetch(`/api/v1/assignments/${encodeURIComponent(ref)}/compute-lb`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) return showBanner(data.detail, "error");
+      showBanner(`Saved L&B valuation to ${ref}`, "success");
+    }
+
+    async function runSFA() {
+      const ref = await requireAssignment();
+      if (!ref) return;
+      const fcff = document.getElementById("sfa-fcff").value.split(",").map((x) => parseFloat(x.trim())).filter((x) => !isNaN(x));
+      const payload = {
+        projected_fcff: fcff,
+        wacc_pct: +document.getElementById("sfa-wacc").value,
+        terminal_growth_pct: +document.getElementById("sfa-g").value,
+        net_debt_inr: +document.getElementById("sfa-debt").value,
+        total_shares: +document.getElementById("sfa-shares").value,
+      };
+      const res = await fetch(`/api/v1/assignments/${encodeURIComponent(ref)}/compute-sfa`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) return showBanner(data.detail, "error");
+      const out = data.outputs.sfa_dcf;
+      document.getElementById("sfa-result").textContent =
+        `Enterprise Value: ${fmtINR(out.enterprise_value_inr)} | Equity Value: ${fmtINR(out.equity_value_inr)} | Per Share: ${fmtINR(out.fair_value_per_share_inr)}`;
+      showBanner(`SFA DCF saved to ${ref}`, "success");
+    }
+
+    function addCpwdRow() {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" value="New DSR Item" /></td>
+        <td><input type="text" value="Sq.m" /></td>
+        <td><input type="number" value="100" /></td>
+        <td><input type="number" value="1000" /></td>
+        <td><button class="btn btn-danger" onclick="this.closest('tr').remove()">✕</button></td>`;
+      document.getElementById("cpwd-rows").appendChild(tr);
+    }
+
+    async function runCPWD() {
+      const ref = await requireAssignment();
+      if (!ref) return;
+      const items = [...document.querySelectorAll("#cpwd-rows tr")].map((tr) => {
+        const inputs = tr.querySelectorAll("input");
+        return {
+          description: inputs[0].value,
+          unit: inputs[1].value,
+          qty: +inputs[2].value,
+          rate: +inputs[3].value,
+        };
+      });
+      const payload = {
+        borrower_claimed_inr: +document.getElementById("cpwd-claimed").value,
+        dsr_items: items,
+        cpwd_cost_index_pct: +document.getElementById("cpwd-index").value,
+        contingencies_pct: +document.getElementById("cpwd-cont").value,
+      };
+      const res = await fetch(`/api/v1/assignments/${encodeURIComponent(ref)}/compute-cpwd`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) return showBanner(data.detail, "error");
+      const out = data.outputs.cpwd_estimate;
+      document.getElementById("cpwd-base").textContent = fmtINR(out.base_dsr_total_inr);
+      document.getElementById("cpwd-idx").textContent = fmtINR(out.cost_index_addition_inr);
+      document.getElementById("cpwd-cval").textContent = fmtINR(out.contingencies_inr);
+      document.getElementById("cpwd-vetted").textContent = fmtINR(out.vetted_cpwd_cost_inr);
+      document.getElementById("cpwd-var").textContent = `${out.variance_pct}%`;
+      document.getElementById("cpwd-status").textContent = out.vetting_status;
+      showBanner(`CPWD vetting saved to ${ref}`, "success");
+    }
+
+    async function runBCC() {
+      const ref = await requireAssignment();
+      if (!ref) return;
+      const payload = {
+        sanctioned_estimate_inr: +document.getElementById("bcc-sanc").value,
+        substructure_pct: +document.getElementById("bcc-sub").value,
+        superstructure_pct: +document.getElementById("bcc-sup").value,
+        finishing_mep_pct: +document.getElementById("bcc-fin").value,
+      };
+      const res = await fetch(`/api/v1/assignments/${encodeURIComponent(ref)}/compute-bcc`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) return showBanner(data.detail, "error");
+      const out = data.outputs.bcc_stage;
+      document.getElementById("bcc-pct").textContent = `${out.weighted_physical_progress_pct}%`;
+      document.getElementById("bcc-fmt").textContent = out.recommended_certificate;
+      document.getElementById("bcc-rel").textContent = fmtINR(out.cumulative_eligible_disbursement_inr);
+      showBanner(`BCC stage saved to ${ref}`, "success");
+    }
+
+    function addNdtRow() {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" value="COL-NEW" /></td>
+        <td><input type="text" value="First Floor" /></td>
+        <td><input type="number" step="0.1" value="3.8" /></td>
+        <td class="ndt-grade">—</td>
+        <td><button class="btn btn-danger" onclick="this.closest('tr').remove()">✕</button></td>`;
+      document.getElementById("ndt-rows").appendChild(tr);
+    }
+
+    async function runNDT() {
+      const ref = await requireAssignment();
+      if (!ref) return;
+      const rows = [...document.querySelectorAll("#ndt-rows tr")];
+      const readings = rows.map((tr) => {
+        const inputs = tr.querySelectorAll("input");
+        return { element_id: inputs[0].value, location: inputs[1].value, upv_km_s: +inputs[2].value };
+      });
+      const res = await fetch(`/api/v1/assignments/${encodeURIComponent(ref)}/compute-ndt`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ readings }),
+      });
+      const data = await res.json();
+      if (!res.ok) return showBanner(data.detail, "error");
+      const out = data.outputs.is516_ndt;
+      rows.forEach((tr, idx) => {
+        tr.querySelector(".ndt-grade").textContent = out.elements[idx].is516_grade;
+      });
+      document.getElementById("ndt-status").textContent = out.overall_structural_status;
+      document.getElementById("ndt-count").textContent = out.elements.length;
+      showBanner(`IS-516 NDT evaluation saved to ${ref}`, "success");
+    }
+
+    async function lockAndSign() {
+      const ref = await requireAssignment();
+      if (!ref) return;
+      const res = await fetch(`/api/v1/assignments/${encodeURIComponent(ref)}/compliance-gate-and-lock`, {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (!res.ok) return showBanner(data.detail, "error");
+      const pill = document.getElementById("wall-pill");
+      pill.textContent = "DSC LOCKED (PAdES-BES)";
+      pill.className = "pill locked";
+      const box = document.getElementById("dsc-output");
+      box.classList.remove("hidden");
+      box.textContent = JSON.stringify({
+        status: data.status,
+        qr_verify_url: data.qr_verify_url,
+        dsc_envelope: data.dsc_envelope,
+      }, null, 2);
+      showBanner(`Assignment ${ref} passed Quad-Standard Gate & is ready for USB Class-3 DSC`, "success");
+      await loadAssignments();
+    }
+
+    calcLBLocal();
+    loadAssignments();
+  </script>
+</body>
+</html>

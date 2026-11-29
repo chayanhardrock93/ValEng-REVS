@@ -1,0 +1,7 @@
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pydantic>=2.6.0
+pytest>=8.0.0
+# Optional for .docx template merging and QR image generation:
+# docxtpl>=0.16.7
+# qrcode>=7.4.2

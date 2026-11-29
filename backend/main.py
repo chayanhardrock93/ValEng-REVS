@@ -1,0 +1,417 @@
+"""
+ValueNexus Pro — Unified Banking Tech & Valuation ERP API
+FastAPI Gateway with SQLite persistence, Chinese Wall Conflict Gate,
+Quad-Standard Compliance Lock, and Chrome Registry Clipper Ingestion.
+"""
+
+import os
+import json
+import uuid
+import sqlite3
+import datetime
+from typing import List, Dict, Optional, Any
+from contextlib import contextmanager
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from .engines import (
+    STATE_LAND_TO_SQFT,
+    normalize_land_to_sqft,
+    compute_real_estate_waterfall,
+    compute_cpwd_estimate,
+    compute_bcc_stage,
+    evaluate_is516_ndt,
+    compute_sfa_dcf,
+)
+from .dsc_bridge import (
+    BANK_HEADER_PROFILES,
+    build_usb_dsc_signing_envelope,
+)
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+DATA_DIR = os.path.join(BASE_DIR, "data")
+DB_PATH = os.environ.get("VALUENEXUS_DB_PATH", os.path.join(DATA_DIR, "valuenexus.db"))
+
+EPC_CONFLICT_REGISTRY = {"KHATA-104/PLOT-882", "PAN-ABCDE1234F"}
+
+
+def init_db(db_path: str = DB_PATH) -> None:
+    os.makedirs(os.path.dirname(db_path) or ".", exist_ok=True)
+    with sqlite3.connect(db_path) as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS assignments (
+                ref_no TEXT PRIMARY KEY,
+                tenant_id TEXT NOT NULL,
+                discipline TEXT NOT NULL,
+                statutory_regime TEXT NOT NULL,
+                bank_or_client TEXT NOT NULL,
+                borrower_name TEXT NOT NULL,
+                khata_plot_key TEXT NOT NULL,
+                loe_signed INTEGER NOT NULL DEFAULT 0,
+                status TEXT NOT NULL DEFAULT 'ACTIVE',
+                dsc_locked INTEGER NOT NULL DEFAULT 0,
+                qr_verification_hash TEXT,
+                dsc_timestamp_utc TEXT,
+                created_at TEXT NOT NULL,
+                outputs_json TEXT NOT NULL DEFAULT '{}',
+                registry_clips_json TEXT NOT NULL DEFAULT '[]'
+            )
+            """
+        )
+        conn.commit()
+
+
+@contextmanager
+def get_conn():
+    init_db(DB_PATH)
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    try:
+        yield conn
+    finally:
+        conn.close()
+
+
+def _row_to_dict(row: sqlite3.Row) -> Dict[str, Any]:
+    return {
+        "ref_no": row["ref_no"],
+        "tenant_id": row["tenant_id"],
+        "discipline": row["discipline"],
+        "statutory_regime": row["statutory_regime"],
+        "bank_or_client": row["bank_or_client"],
+        "borrower_name": row["borrower_name"],
+        "khata_plot_key": row["khata_plot_key"],
+        "loe_signed": bool(row["loe_signed"]),
+        "status": row["status"],
+        "dsc_locked": bool(row["dsc_locked"]),
+        "qr_verification_hash": row["qr_verification_hash"],
+        "dsc_timestamp_utc": row["dsc_timestamp_utc"],
+        "created_at": row["created_at"],
+        "outputs": json.loads(row["outputs_json"] or "{}"),
+        "registry_clips": json.loads(row["registry_clips_json"] or "[]"),
+    }
+
+
+def _get_assignment_or_404(conn: sqlite3.Connection, ref_no: str) -> Dict[str, Any]:
+    row = conn.execute("SELECT * FROM assignments WHERE ref_no = ?", (ref_no,)).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Assignment '{ref_no}' not found")
+    return _row_to_dict(row)
+
+
+def _save_outputs(conn: sqlite3.Connection, ref_no: str, outputs: Dict[str, Any]) -> Dict[str, Any]:
+    conn.execute(
+        "UPDATE assignments SET outputs_json = ? WHERE ref_no = ?",
+        (json.dumps(outputs), ref_no),
+    )
+    conn.commit()
+    return _get_assignment_or_404(conn, ref_no)
+
+
+app = FastAPI(
+    title="ValueNexus Pro — Unified Banking Tech & Valuation ERP API",
+    version="1.0.0",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+if os.path.isdir(STATIC_DIR):
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+# --- Pydantic Schemas ---
+
+class AssignmentCreate(BaseModel):
+    tenant_id: str = "AVC-BIHAR-01"
+    discipline: str = "VALUER"
+    statutory_regime: str = "IBBI_RICS_IT514"
+    bank_or_client: str = "HDR-CBI-CATB"
+    borrower_name: str
+    khata_plot_key: str
+    loe_signed: bool = False
+
+
+class ValuationPayload(BaseModel):
+    land_area: float = Field(gt=0)
+    land_unit: str = "SQFT"
+    adopted_land_rate_sqft: float = Field(ge=0)
+    mvr_circle_rate_sqft: float = Field(ge=0)
+    bua_sqft: float = Field(ge=0)
+    replacement_rate_sqft: float = Field(ge=0)
+    building_age_yrs: int = Field(ge=0)
+    cii_base: float = 100.0
+    cii_target: float = 363.0
+    gps_verified: bool = True
+    sha256_photos_count: int = 4
+
+
+class DSRItem(BaseModel):
+    description: str
+    unit: str = "Sq.m"
+    qty: float = Field(ge=0)
+    rate: float = Field(ge=0)
+
+
+class CPWDPayload(BaseModel):
+    borrower_claimed_inr: float = Field(ge=0)
+    dsr_items: List[DSRItem]
+    cpwd_cost_index_pct: float = 8.5
+    contingencies_pct: float = 3.0
+
+
+class BCCPayload(BaseModel):
+    sanctioned_estimate_inr: float = Field(gt=0)
+    substructure_pct: float = Field(ge=0, le=100)
+    superstructure_pct: float = Field(ge=0, le=100)
+    finishing_mep_pct: float = Field(ge=0, le=100)
+
+
+class NDTReading(BaseModel):
+    element_id: str
+    location: str = ""
+    upv_km_s: float = Field(gt=0)
+
+
+class NDTPayload(BaseModel):
+    readings: List[NDTReading]
+
+
+class SFADCFPayload(BaseModel):
+    projected_fcff: List[float]
+    wacc_pct: float = Field(gt=0)
+    terminal_growth_pct: float = Field(ge=0)
+    net_debt_inr: float = 0.0
+    total_shares: int = Field(gt=0)
+
+
+class RegistryClipPayload(BaseModel):
+    assignment_ref: str
+    sourceUrl: str
+    capturedAtUtc: str
+    rawVisibleText: str
+
+
+# --- Routes ---
+
+@app.get("/")
+def serve_dashboard():
+    index_path = os.path.join(STATIC_DIR, "index.html")
+    if os.path.isfile(index_path):
+        return FileResponse(index_path)
+    return {"message": "ValueNexus Pro API is running. Place UI at static/index.html."}
+
+
+@app.get("/api/v1/health")
+def health_check():
+    return {
+        "status": "OK",
+        "service": "ValueNexus Pro ERP",
+        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    }
+
+
+@app.get("/api/v1/profiles")
+def get_profiles():
+    return {
+        "bank_header_profiles": BANK_HEADER_PROFILES,
+        "land_units": STATE_LAND_TO_SQFT,
+        "epc_conflict_sample_keys": sorted(EPC_CONFLICT_REGISTRY),
+    }
+
+
+@app.get("/api/v1/assignments")
+def list_assignments():
+    with get_conn() as conn:
+        rows = conn.execute("SELECT * FROM assignments ORDER BY created_at DESC").fetchall()
+        return [_row_to_dict(r) for r in rows]
+
+
+@app.get("/api/v1/assignments/{ref_no:path}")
+def get_assignment(ref_no: str):
+    with get_conn() as conn:
+        return _get_assignment_or_404(conn, ref_no)
+
+
+@app.post("/api/v1/assignments")
+def create_assignment(req: AssignmentCreate):
+    if req.khata_plot_key.strip().upper() in EPC_CONFLICT_REGISTRY:
+        raise HTTPException(
+            status_code=403,
+            detail="CHINESE WALL BLOCK: Asset linked to active EPC/PMC execution entity. Recusal mandatory under RICS PS 2 & IBBI Rules.",
+        )
+    ref_no = f"VNP/{datetime.date.today().strftime('%y-%m')}/{req.discipline[:3].upper()}/{str(uuid.uuid4())[:6].upper()}"
+    created_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    with get_conn() as conn:
+        conn.execute(
+            """
+            INSERT INTO assignments (
+                ref_no, tenant_id, discipline, statutory_regime, bank_or_client,
+                borrower_name, khata_plot_key, loe_signed, status, dsc_locked,
+                created_at, outputs_json, registry_clips_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'ACTIVE', 0, ?, '{}', '[]')
+            """,
+            (
+                ref_no,
+                req.tenant_id,
+                req.discipline.upper(),
+                req.statutory_regime,
+                req.bank_or_client,
+                req.borrower_name,
+                req.khata_plot_key.strip().upper(),
+                int(req.loe_signed),
+                created_at,
+            ),
+        )
+        conn.commit()
+        return _get_assignment_or_404(conn, ref_no)
+
+
+@app.post("/api/v1/assignments/{ref_no:path}/compute-lb")
+def run_lb_valuation(ref_no: str, payload: ValuationPayload):
+    with get_conn() as conn:
+        rec = _get_assignment_or_404(conn, ref_no)
+        if rec["dsc_locked"]:
+            raise HTTPException(status_code=409, detail="Assignment is DSC-locked and immutable.")
+        sqft = normalize_land_to_sqft(payload.land_area, payload.land_unit)
+        result = compute_real_estate_waterfall(
+            land_area_sqft=sqft,
+            adopted_land_rate_sqft=payload.adopted_land_rate_sqft,
+            mvr_circle_rate_sqft=payload.mvr_circle_rate_sqft,
+            bua_sqft=payload.bua_sqft,
+            replacement_rate_sqft=payload.replacement_rate_sqft,
+            building_age_yrs=payload.building_age_yrs,
+            cii_base=payload.cii_base,
+            cii_target=payload.cii_target,
+        )
+        outputs = rec["outputs"]
+        outputs["valuation_lb"] = {
+            "normalized_land_sqft": sqft,
+            "land_unit": payload.land_unit,
+            "gps_verified": payload.gps_verified,
+            "sha256_photos_count": payload.sha256_photos_count,
+            **result,
+        }
+        return _save_outputs(conn, ref_no, outputs)
+
+
+@app.post("/api/v1/assignments/{ref_no:path}/compute-cpwd")
+def run_cpwd_vetting(ref_no: str, payload: CPWDPayload):
+    with get_conn() as conn:
+        rec = _get_assignment_or_404(conn, ref_no)
+        if rec["dsc_locked"]:
+            raise HTTPException(status_code=409, detail="Assignment is DSC-locked and immutable.")
+        result = compute_cpwd_estimate(
+            borrower_claimed_inr=payload.borrower_claimed_inr,
+            dsr_items=[item.model_dump() for item in payload.dsr_items],
+            cpwd_cost_index_pct=payload.cpwd_cost_index_pct,
+            contingencies_pct=payload.contingencies_pct,
+        )
+        outputs = rec["outputs"]
+        outputs["cpwd_estimate"] = result
+        return _save_outputs(conn, ref_no, outputs)
+
+
+@app.post("/api/v1/assignments/{ref_no:path}/compute-bcc")
+def run_bcc_certificate(ref_no: str, payload: BCCPayload):
+    with get_conn() as conn:
+        rec = _get_assignment_or_404(conn, ref_no)
+        if rec["dsc_locked"]:
+            raise HTTPException(status_code=409, detail="Assignment is DSC-locked and immutable.")
+        result = compute_bcc_stage(
+            sanctioned_estimate_inr=payload.sanctioned_estimate_inr,
+            substructure_pct=payload.substructure_pct,
+            superstructure_pct=payload.superstructure_pct,
+            finishing_mep_pct=payload.finishing_mep_pct,
+        )
+        outputs = rec["outputs"]
+        outputs["bcc_stage"] = result
+        return _save_outputs(conn, ref_no, outputs)
+
+
+@app.post("/api/v1/assignments/{ref_no:path}/compute-ndt")
+def run_ndt_evaluation(ref_no: str, payload: NDTPayload):
+    with get_conn() as conn:
+        rec = _get_assignment_or_404(conn, ref_no)
+        if rec["dsc_locked"]:
+            raise HTTPException(status_code=409, detail="Assignment is DSC-locked and immutable.")
+        result = evaluate_is516_ndt([r.model_dump() for r in payload.readings])
+        outputs = rec["outputs"]
+        outputs["is516_ndt"] = result
+        return _save_outputs(conn, ref_no, outputs)
+
+
+@app.post("/api/v1/assignments/{ref_no:path}/compute-sfa")
+def run_sfa_dcf(ref_no: str, payload: SFADCFPayload):
+    with get_conn() as conn:
+        rec = _get_assignment_or_404(conn, ref_no)
+        if rec["dsc_locked"]:
+            raise HTTPException(status_code=409, detail="Assignment is DSC-locked and immutable.")
+        result = compute_sfa_dcf(
+            projected_fcff=payload.projected_fcff,
+            wacc_pct=payload.wacc_pct,
+            terminal_growth_pct=payload.terminal_growth_pct,
+            net_debt_inr=payload.net_debt_inr,
+            total_shares=payload.total_shares,
+        )
+        outputs = rec["outputs"]
+        outputs["sfa_dcf"] = result
+        return _save_outputs(conn, ref_no, outputs)
+
+
+@app.post("/api/v1/assignments/{ref_no:path}/compliance-gate-and-lock")
+def quad_standard_gate_and_dsc_lock(ref_no: str, signer_name: str = "Anahat Vikram"):
+    with get_conn() as conn:
+        rec = _get_assignment_or_404(conn, ref_no)
+        if not rec["loe_signed"]:
+            raise HTTPException(
+                status_code=400,
+                detail="IBBI Rule 8(3) / RICS VPS 1 Block: Signed Terms of Engagement (LOE) missing.",
+            )
+        qr_hash = rec["qr_verification_hash"] or uuid.uuid4().hex[:24]
+        ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        conn.execute(
+            """
+            UPDATE assignments
+            SET dsc_locked = 1, status = 'DSC_LOCKED', qr_verification_hash = ?, dsc_timestamp_utc = ?
+            WHERE ref_no = ?
+            """,
+            (qr_hash, ts, ref_no),
+        )
+        conn.commit()
+        updated = _get_assignment_or_404(conn, ref_no)
+        envelope = build_usb_dsc_signing_envelope(
+            payload_bytes=json.dumps(updated, sort_keys=True).encode("utf-8"),
+            signer_name=signer_name,
+            reason=f"Statutory & Bank Valuation Sign-Off ({ref_no})",
+        )
+        return {
+            "status": "READY_FOR_USB_CLASS3_DSC_SIGNING",
+            "ref_no": ref_no,
+            "qr_verify_url": f"https://verify.valuenexus.in/r/{qr_hash}",
+            "dsc_envelope": envelope,
+            "canonical_merge_payload": updated,
+        }
+
+
+@app.post("/api/v1/ingest/registry-clip")
+def ingest_registry_clip(payload: RegistryClipPayload):
+    with get_conn() as conn:
+        rec = _get_assignment_or_404(conn, payload.assignment_ref)
+        clips = rec["registry_clips"]
+        clips.append(payload.model_dump())
+        conn.execute(
+            "UPDATE assignments SET registry_clips_json = ? WHERE ref_no = ?",
+            (json.dumps(clips), payload.assignment_ref),
+        )
+        conn.commit()
+        return {"status": "CLIP_INGESTED", "assignment_ref": payload.assignment_ref, "total_clips": len(clips)}
