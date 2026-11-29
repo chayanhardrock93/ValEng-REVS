@@ -457,6 +457,10 @@
                 </select>
               </div>
               <div>
+                <label class="lbl">Govt. Building MVR (₹)</label>
+                <input id="lb-govt-bldg" type="number" value="0" oninput="calcLBLocal()" />
+              </div>
+              <div>
                 <label class="lbl">Realizable % (Override)</label>
                 <input id="lb-real-pct" type="number" step="1" value="90" oninput="calcLBLocal()" />
               </div>
@@ -729,6 +733,7 @@
       const repl = +document.getElementById("lb-repl").value || 0;
       const age = +document.getElementById("lb-age").value || 0;
       const life = +document.getElementById("lb-life").value || 60;
+      const govtBldg = +document.getElementById("lb-govt-bldg").value || 0;
 
       const realPctVal = document.getElementById("lb-real-pct").value;
       const distPctVal = document.getElementById("lb-dist-pct").value;
@@ -738,7 +743,7 @@
       const factor = unit === "CUSTOM_LAGGI" ? 20 * Math.pow(1.5 * laggi, 2) : (UNIT_FACTORS[unit] || 1);
       const sqft = Math.round(area * factor * 100) / 100;
       const landFmv = sqft * rate;
-      const mvrVal = sqft * mvr;
+      const mvrVal = (sqft * mvr) + govtBldg;
       const rcn = bua * repl;
       const depPct = Math.min(90, Math.round((age / Math.max(1, life)) * 0.9 * 10000) / 100);
       const drc = rcn * (1 - depPct / 100);
@@ -775,7 +780,7 @@
         capBox.classList.add("hidden");
       }
 
-      lastWaterfall = { sqft, landFmv, mvrVal, rcn, drc, depPct, fmv, realPct, distPct, spread, mvrRequired };
+      lastWaterfall = { sqft, area, unit, rate, mvr, govtBldg, bua, repl, age, life, landFmv, mvrVal, rcn, drc, depPct, fmv, realPct, distPct, spread, mvrRequired };
     }
 
     async function loadAssignments() {
@@ -854,6 +859,7 @@
         replacement_rate_sqft: +document.getElementById("lb-repl").value,
         building_age_yrs: +document.getElementById("lb-age").value,
         total_life_yrs: +document.getElementById("lb-life").value,
+        govt_building_value_inr: +document.getElementById("lb-govt-bldg").value,
         realizable_pct: realVal === "" ? null : +realVal,
         distress_pct: distVal === "" ? null : +distVal,
         mvr_audit_defense: {
@@ -1003,49 +1009,83 @@
 
       document.getElementById("a4-content").innerHTML = `
         <div class="a4-page">
-          <h2>Page 1 — Cover &amp; Executive Valuation Summary (${bank.name})</h2>
-          <p><strong>Valuer Practice:</strong> Anahat Vikram &amp; Co. (IBBI / IT Act Sec. 514 Reg: CAT-01-257/21-22 / RICS Track)</p>
-          <p><strong>Reference No:</strong> ${activeRefNo || "DRAFT-PREVIEW"} | <strong>Borrower:</strong> ${borrower} | <strong>Khata/Plot:</strong> ${khata}</p>
-          <table style="margin-top:0.75rem;">
-            <tr><th>Valuation Tier</th><th>Amount (₹)</th><th>Amount in Indian Words</th></tr>
-            <tr><td><strong>Fair Market Value (100%)</strong></td><td><strong>${formatINR(w.fmv)}</strong></td><td>${amountInIndianWords(w.fmv)}</td></tr>
-            <tr><td>Realizable Value (${w.realPct ?? "N/A"}%)</td><td>${realAmt !== null ? formatINR(realAmt) : "N/A"}</td><td>${realAmt !== null ? amountInIndianWords(realAmt) : "—"}</td></tr>
-            <tr><td>Distress Value (${w.distPct ?? "N/A"}%)</td><td>${distAmt !== null ? formatINR(distAmt) : "N/A"}</td><td>${distAmt !== null ? amountInIndianWords(distAmt) : "—"}</td></tr>
-            <tr><td>Insurable Value (RCN)</td><td>${formatINR(w.rcn)}</td><td>${amountInIndianWords(w.rcn)}</td></tr>
-            <tr><td>e-Nibandhan MVR Benchmark</td><td>${formatINR(w.mvrVal)}</td><td>${amountInIndianWords(w.mvrVal)}</td></tr>
+          <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f233c; padding-bottom:0.5rem; margin-bottom:0.75rem;">
+            <div>
+              <strong style="font-size:1.05rem; color:#0f233c;">ANAHAT VIKRAM &amp; CO.</strong><br/>
+              <span style="font-size:0.76rem; color:#475569;">Registered Valuer (IBBI / IT Act Sec. 514 Reg: CAT-01-257/21-22) • Chartered Engineer (IEI)</span><br/>
+              <span style="font-size:0.76rem; color:#0f233c; font-weight:700;">Empanelled Valuer: ${bank.name}</span>
+            </div>
+            <div style="text-align:right; font-size:0.78rem;">
+              <strong>Ref. No.:</strong> ${activeRefNo || "DRAFT-PREVIEW"}<br/>
+              <strong>Report Date:</strong> ${new Date().toLocaleDateString("en-IN")}<br/>
+              <strong>Purpose:</strong> Mortgage Collateral (Credit Facility)
+            </div>
+          </div>
+          <h2>1. EXECUTIVE VALUATION SUMMARY (AS PER IVS &amp; IBA NORMS)</h2>
+          <table>
+            <tr><th>Valuation Tier / Benchmark</th><th>Basis</th><th>Assessed Amount (₹)</th><th>Amount in Words (Indian Rupees)</th></tr>
+            <tr><td><strong>Fair Market Value (FMV)</strong></td><td>100%</td><td><strong>${formatINR(w.fmv)}</strong></td><td>${amountInIndianWords(w.fmv)}</td></tr>
+            <tr><td>Realizable Value (RV)</td><td>${w.realPct ?? "N/A"}%</td><td>${realAmt !== null ? formatINR(realAmt) : "N/A"}</td><td>${realAmt !== null ? amountInIndianWords(realAmt) : "—"}</td></tr>
+            <tr><td>Distress / Forced Sale Value (DV)</td><td>${w.distPct ?? "N/A"}%</td><td>${distAmt !== null ? formatINR(distAmt) : "N/A"}</td><td>${distAmt !== null ? amountInIndianWords(distAmt) : "—"}</td></tr>
+            <tr><td>Insurable Value (Building RCN Only)</td><td>100% RCN</td><td>${formatINR(w.rcn)}</td><td>${amountInIndianWords(w.rcn)}</td></tr>
+            <tr><td>Govt. MVR Circle Benchmark (e-Nibandhan)</td><td>Statutory</td><td>${formatINR(w.mvrVal)}</td><td>${amountInIndianWords(w.mvrVal)}</td></tr>
+          </table>
+          <h2>2. BANK, BORROWER &amp; LEGAL IDENTIFICATION DETAILS</h2>
+          <table>
+            <tr><td><strong>Bank / Statutory Profile</strong></td><td>${bank.name}</td></tr>
+            <tr><td><strong>Borrower / Applicant Name</strong></td><td>${borrower}</td></tr>
+            <tr><td><strong>Revenue / Cadastral Identifiers</strong></td><td>${khata}</td></tr>
           </table>
         </div>
         <div class="a4-page">
-          <h2>Page 2 — Physical, Boundary &amp; Technical Details</h2>
+          <h2>3. PHYSICAL CHARACTERISTICS, BOUNDARIES &amp; STRUCTURAL AUDIT</h2>
           <table>
-            <tr><th>Direction</th><th>Boundary Description (Site / Deed)</th></tr>
+            <tr><th>Direction</th><th>Boundaries (Deed / Actual Site Verified)</th></tr>
             <tr><td>North</td><td>${document.getElementById("bnd-n").value}</td></tr>
             <tr><td>South</td><td>${document.getElementById("bnd-s").value}</td></tr>
             <tr><td>East</td><td>${document.getElementById("bnd-e").value}</td></tr>
             <tr><td>West</td><td>${document.getElementById("bnd-w").value}</td></tr>
+            <tr><td><strong>Land Extent (Bihar Units)</strong></td><td>${w.area} (${w.unit}) = <strong>${w.sqft.toLocaleString("en-IN")} Sq.Ft.</strong> (${(w.sqft / 435.6).toFixed(2)} Decimals)</td></tr>
+            <tr><td><strong>Building Specifications</strong></td><td>BUA: ${w.bua.toLocaleString("en-IN")} Sq.Ft. | Age: ${w.age} Yrs | Economic Life: ${w.life} Yrs | Depreciation: ${w.depPct}%</td></tr>
           </table>
-          <p><strong>Net Plot Area:</strong> ${w.sqft.toLocaleString("en-IN")} Sq.Ft. (${(w.sqft / 435.6).toFixed(2)} Decimals) | <strong>Building Depreciation:</strong> ${w.depPct}%</p>
         </div>
         <div class="a4-page">
-          <h2>Page 3 — Step-by-Step Math &amp; MVR Audit Defense</h2>
-          <p><strong>Land FMV:</strong> ${w.sqft.toLocaleString("en-IN")} Sq.Ft. = ${formatINR(w.landFmv)}</p>
-          <p><strong>Depreciated Building Value (DRC):</strong> RCN ${formatINR(w.rcn)} − ${w.depPct}% = ${formatINR(w.drc)}</p>
-          <p style="margin-top:0.5rem;"><strong>MVR vs. Market Rate Justification (${w.mvrRequired ? `Spread ${w.spread}× MVR — Audit Defense Active` : "Within 1.5× MVR"}):</strong></p>
-          <ul style="padding-left:1.25rem; margin-top:0.35rem; font-size:0.84rem;">
-            <li>Witness 1: ${document.getElementById("w1").value || "N/A"}</li>
-            <li>Witness 2: ${document.getElementById("w2").value || "N/A"}</li>
-            <li>Witness 3: ${document.getElementById("w3").value || "N/A"}</li>
-            <li>Portal / Deed Comps: ${document.getElementById("mvr-comps").value || "N/A"}</li>
-          </ul>
+          <h2>4. STEP-BY-STEP DETERMINISTIC VALUATION CALCULATIONS</h2>
+          <table>
+            <tr><th>Particulars</th><th>Quantity / Formula</th><th>Rate / Factor</th><th>Value (₹)</th></tr>
+            <tr><td><strong>A. Land Valuation (Market Comparison)</strong></td><td>${w.sqft.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.rate)} / Sq.Ft.</td><td><strong>${formatINR(w.landFmv)}</strong></td></tr>
+            <tr><td>B. Building RCN (CPWD PAR)</td><td>${w.bua.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.repl)} / Sq.Ft.</td><td>${formatINR(w.rcn)}</td></tr>
+            <tr><td>Less: Physical Depreciation</td><td>RCN × (${w.age}/${w.life}) × 0.90</td><td>${w.depPct}%</td><td>(-) ${formatINR(w.rcn - w.drc)}</td></tr>
+            <tr><td><strong>Net Depreciated Building Value (B)</strong></td><td colspan="2">RCN − Depreciation</td><td><strong>${formatINR(w.drc)}</strong></td></tr>
+            <tr><td><strong>C. Consolidated Fair Market Value (A + B)</strong></td><td colspan="2">100%</td><td><strong>${formatINR(w.fmv)}</strong></td></tr>
+          </table>
+          <h2>5. MVR CIRCLE RATE VS. MARKET RATE AUDIT JUSTIFICATION (${w.mvrRequired ? `SPREAD ${w.spread}× MVR` : "WITHIN 1.5× MVR"})</h2>
+          <table>
+            <tr><th>S.No</th><th>Independent Witness / Source</th><th>Contact / Reference ID</th></tr>
+            <tr><td>1</td><td>Neighbor / Witness 1</td><td>${document.getElementById("w1").value || "N/A"}</td></tr>
+            <tr><td>2</td><td>Resident / Witness 2</td><td>${document.getElementById("w2").value || "N/A"}</td></tr>
+            <tr><td>3</td><td>Local Market / Witness 3</td><td>${document.getElementById("w3").value || "N/A"}</td></tr>
+            <tr><td>4</td><td>99acres / Housing.com / Deed Comps</td><td>${document.getElementById("mvr-comps").value || "N/A"}</td></tr>
+          </table>
         </div>
         <div class="a4-page">
-          <h2>Page 4 — Valuer's Integrity Letter &amp; USB Class-3 DSC Stamp</h2>
-          <p style="font-size:0.85rem;">Certified that Anahat Vikram &amp; Co. has no financial, contractual, or execution interest in the subject asset, and Valeng Engineering Services (OPC) Pvt. Ltd. has zero PMC/EPCM involvement in this property. Physical inspection and e-Nibandhan MVR verification completed.</p>
-          <p style="margin-top:1rem; font-size:0.85rem;"><strong>Digital Signature Standard:</strong> PAdES-BES-SHA256 (USB Class-3 DSC — eMudhra / Capricorn)</p>
-        </div>
-        <div class="a4-page">
-          <h2>Page 5+ — Visual &amp; Statutory Annexures</h2>
-          <p style="font-size:0.85rem;">Attach: 2×2 Geo-Tagged Photo Grid (Owner &amp; Road Frontage), Google Earth Satellite Polygon, Google Maps Landmark Map, e-Nibandhan Circle Rate Proof, and 99acres/Housing.com Screenshots.</p>
+          <h2>6. VALUER'S INTEGRITY, INDEPENDENCE &amp; COMPLIANCE LETTER</h2>
+          <ol style="padding-left:1.25rem; font-size:0.83rem; line-height:1.55;">
+            <li><strong>Physical Inspection:</strong> Personally visited and inspected the subject property and verified physical dimensions, boundaries, and surroundings.</li>
+            <li><strong>Independence &amp; No Conflict of Interest:</strong> Neither Anahat Vikram &amp; Co. nor Valeng Engineering Services (OPC) Pvt. Ltd. has any financial or EPC/PMC interest in this asset (Chinese Wall verified).</li>
+            <li><strong>Methodology &amp; Good Faith:</strong> FMV of ${formatINR(w.fmv)} determined independently using IVS 400, CPWD Plinth Area Rates, and e-Nibandhan benchmarks.</li>
+            <li><strong>Non-Contingent Fee:</strong> Professional fee is governed strictly by the Bank's approved slab schedule.</li>
+          </ol>
+          <div style="margin-top:0.85rem; padding:0.65rem; border:1px solid #0f233c; border-radius:6px; font-size:0.8rem; background:#f8fafc;">
+            <strong>DIGITALLY SIGNED (USB CLASS-3 DSC)</strong> • Standard: PAdES-BES-SHA256 • Compliance Gate: LOE Verified | Geo-Tags Verified
+          </div>
+          <h2 style="margin-top:1rem;">7. VISUAL &amp; STATUTORY EVIDENCE ANNEXURES (2×2 PROOF GRID)</h2>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; font-size:0.78rem;">
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:6px;"><strong>[GEO-TAGGED PHOTO 01]</strong><br/>Front Elevation with Owner &amp; Valuer</div>
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:6px;"><strong>[GEO-TAGGED PHOTO 02]</strong><br/>Approach Road &amp; Neighborhood Frontage</div>
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:6px;"><strong>[GOOGLE EARTH &amp; MAPS POLYGON]</strong><br/>Satellite Boundary &amp; Landmark Proximity</div>
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:6px;"><strong>[e-NIBANDHAN MVR &amp; PORTAL COMPS]</strong><br/>Circle Rate Extract + 99acres / Housing.com</div>
+          </div>
         </div>`;
       document.getElementById("a4-modal").classList.remove("hidden");
     }
