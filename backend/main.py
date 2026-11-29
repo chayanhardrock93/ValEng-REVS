@@ -1,7 +1,7 @@
 """
-ValueNexus Pro — Unified Banking Tech & Valuation ERP API
-FastAPI Gateway with SQLite persistence, Chinese Wall Conflict Gate,
-Quad-Standard Compliance Lock, and Chrome Registry Clipper Ingestion.
+ValueNexus Pro V2.0 — Immovable Property & Engineering ERP API
+Strictly Land & Building (IVS 400), Bihar Regional Land Units, CPWD PAR/DSR Cost Vetting,
+BCC 1-3 Stage Certification, IS-516 NDT, and Profile-Driven Bank Audit Compliance.
 """
 
 import os
@@ -25,7 +25,6 @@ from .engines import (
     compute_cpwd_estimate,
     compute_bcc_stage,
     evaluate_is516_ndt,
-    compute_sfa_dcf,
 )
 from .dsc_bridge import (
     BANK_HEADER_PROFILES,
@@ -115,8 +114,8 @@ def _save_outputs(conn: sqlite3.Connection, ref_no: str, outputs: Dict[str, Any]
 
 
 app = FastAPI(
-    title="ValueNexus Pro — Unified Banking Tech & Valuation ERP API",
-    version="1.0.0",
+    title="ValueNexus Pro V2.0 — Immovable Property & Engineering ERP API",
+    version="2.0.0",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -143,16 +142,23 @@ class AssignmentCreate(BaseModel):
 
 class ValuationPayload(BaseModel):
     land_area: float = Field(gt=0)
-    land_unit: str = "SQFT"
+    land_unit: str = "DECIMAL_BIHAR"
+    custom_laggi_hath: Optional[float] = None
     adopted_land_rate_sqft: float = Field(ge=0)
     mvr_circle_rate_sqft: float = Field(ge=0)
     bua_sqft: float = Field(ge=0)
     replacement_rate_sqft: float = Field(ge=0)
     building_age_yrs: int = Field(ge=0)
+    total_life_yrs: int = Field(default=60, gt=0)
+    govt_building_value_inr: float = Field(default=0.0, ge=0)
+    realizable_pct: Optional[float] = None
+    distress_pct: Optional[float] = None
     cii_base: float = 100.0
     cii_target: float = 363.0
     gps_verified: bool = True
     sha256_photos_count: int = 4
+    mvr_audit_defense: Optional[Dict[str, Any]] = None
+    property_metadata: Optional[Dict[str, Any]] = None
 
 
 class DSRItem(BaseModel):
@@ -186,14 +192,6 @@ class NDTPayload(BaseModel):
     readings: List[NDTReading]
 
 
-class SFADCFPayload(BaseModel):
-    projected_fcff: List[float]
-    wacc_pct: float = Field(gt=0)
-    terminal_growth_pct: float = Field(ge=0)
-    net_debt_inr: float = 0.0
-    total_shares: int = Field(gt=0)
-
-
 class RegistryClipPayload(BaseModel):
     assignment_ref: str
     sourceUrl: str
@@ -208,14 +206,14 @@ def serve_dashboard():
     index_path = os.path.join(STATIC_DIR, "index.html")
     if os.path.isfile(index_path):
         return FileResponse(index_path)
-    return {"message": "ValueNexus Pro API is running. Place UI at static/index.html."}
+    return {"message": "ValueNexus Pro V2.0 API is running."}
 
 
 @app.get("/api/v1/health")
 def health_check():
     return {
         "status": "OK",
-        "service": "ValueNexus Pro ERP",
+        "service": "ValueNexus Pro V2.0 (Immovable Property & Engineering ERP)",
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     }
 
@@ -282,7 +280,16 @@ def run_lb_valuation(ref_no: str, payload: ValuationPayload):
         rec = _get_assignment_or_404(conn, ref_no)
         if rec["dsc_locked"]:
             raise HTTPException(status_code=409, detail="Assignment is DSC-locked and immutable.")
-        sqft = normalize_land_to_sqft(payload.land_area, payload.land_unit)
+
+        profile = BANK_HEADER_PROFILES.get(rec["bank_or_client"], BANK_HEADER_PROFILES["HDR-CBI-CATB"])
+        r_pct = payload.realizable_pct if payload.realizable_pct is not None else profile.get("realizable_pct")
+        d_pct = payload.distress_pct if payload.distress_pct is not None else profile.get("distress_pct")
+
+        sqft = normalize_land_to_sqft(
+            payload.land_area,
+            payload.land_unit,
+            custom_laggi_hath=payload.custom_laggi_hath,
+        )
         result = compute_real_estate_waterfall(
             land_area_sqft=sqft,
             adopted_land_rate_sqft=payload.adopted_land_rate_sqft,
@@ -290,15 +297,25 @@ def run_lb_valuation(ref_no: str, payload: ValuationPayload):
             bua_sqft=payload.bua_sqft,
             replacement_rate_sqft=payload.replacement_rate_sqft,
             building_age_yrs=payload.building_age_yrs,
+            total_life_yrs=payload.total_life_yrs,
+            realizable_factor=(r_pct / 100.0) if r_pct is not None else None,
+            distress_factor=(d_pct / 100.0) if d_pct is not None else None,
+            govt_building_value_inr=payload.govt_building_value_inr,
             cii_base=payload.cii_base,
             cii_target=payload.cii_target,
+            asset_cap_inr=profile.get("asset_cap_inr"),
         )
         outputs = rec["outputs"]
         outputs["valuation_lb"] = {
             "normalized_land_sqft": sqft,
             "land_unit": payload.land_unit,
+            "custom_laggi_hath": payload.custom_laggi_hath,
+            "realizable_pct_used": r_pct,
+            "distress_pct_used": d_pct,
             "gps_verified": payload.gps_verified,
             "sha256_photos_count": payload.sha256_photos_count,
+            "mvr_audit_defense": payload.mvr_audit_defense or {},
+            "property_metadata": payload.property_metadata or {},
             **result,
         }
         return _save_outputs(conn, ref_no, outputs)
@@ -347,24 +364,6 @@ def run_ndt_evaluation(ref_no: str, payload: NDTPayload):
         result = evaluate_is516_ndt([r.model_dump() for r in payload.readings])
         outputs = rec["outputs"]
         outputs["is516_ndt"] = result
-        return _save_outputs(conn, ref_no, outputs)
-
-
-@app.post("/api/v1/assignments/{ref_no:path}/compute-sfa")
-def run_sfa_dcf(ref_no: str, payload: SFADCFPayload):
-    with get_conn() as conn:
-        rec = _get_assignment_or_404(conn, ref_no)
-        if rec["dsc_locked"]:
-            raise HTTPException(status_code=409, detail="Assignment is DSC-locked and immutable.")
-        result = compute_sfa_dcf(
-            projected_fcff=payload.projected_fcff,
-            wacc_pct=payload.wacc_pct,
-            terminal_growth_pct=payload.terminal_growth_pct,
-            net_debt_inr=payload.net_debt_inr,
-            total_shares=payload.total_shares,
-        )
-        outputs = rec["outputs"]
-        outputs["sfa_dcf"] = result
         return _save_outputs(conn, ref_no, outputs)
 
 

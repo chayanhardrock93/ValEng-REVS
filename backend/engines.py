@@ -1,27 +1,39 @@
 """
-ValueNexus Pro — Deterministic Multi-Discipline Math Kernel
-Zero-LLM Arithmetic Mandate: 100% of valuation, CPWD, BCC, NDT, and DCF
-calculations execute in auditable, deterministic Python functions.
+ValueNexus Pro V2.0 — Deterministic Immovable Property & Engineering Math Kernel
+Strictly Land & Building (IVS 400), Bihar Regional Land Units, CPWD PAR/DSR Cost Vetting,
+BCC 1-3 Stage Certification, and IS-516 Structural NDT.
+Zero-LLM Arithmetic Mandate: 100% of calculations execute in auditable Python functions.
 """
 
-from typing import List, Dict
+from typing import List, Dict, Optional
 
 STATE_LAND_TO_SQFT: Dict[str, float] = {
     "SQFT": 1.0,
     "SQM": 10.7639,
-    "DECIMAL_BIHAR": 435.6,
-    "KATTHA_BIHAR_PATNA": 1361.25,
-    "DHUR_BIHAR_PATNA": 68.0625,
+    "DECIMAL_BIHAR": 435.60,
+    "KATTHA_BIHAR_PATNA": 1361.25,     # 5.5 Hath Laggi (Patna, Gaya, Nalanda, Jehanabad, Aurangabad)
+    "KATTHA_TIRHUT_MITHILA": 1742.40,  # 6.25 Hath Laggi (Muzaffarpur, Darbhanga, Samastipur, Madhubani)
+    "DHUR_BIHAR_PATNA": 68.0625,       # 1/20th of Patna Kattha
     "GUNTHA_MH_KA": 1089.0,
-    "CENT_SOUTH": 435.6,
+    "CENT_SOUTH": 435.60,
     "KANAL_NORTH": 5445.0,
     "MARLA_NORTH": 272.25,
 }
 
 
-def normalize_land_to_sqft(area: float, unit: str) -> float:
-    """Convert regional Indian land units to standard square feet."""
-    factor = STATE_LAND_TO_SQFT.get(unit.upper(), 1.0)
+def normalize_land_to_sqft(
+    area: float,
+    unit: str,
+    custom_laggi_hath: Optional[float] = None,
+) -> float:
+    """Convert regional Indian land units (or Custom Laggi in Hath) to standard square feet."""
+    unit_key = unit.upper()
+    if unit_key == "CUSTOM_LAGGI":
+        if not custom_laggi_hath or custom_laggi_hath <= 0:
+            raise ValueError("custom_laggi_hath must be > 0 when unit is CUSTOM_LAGGI")
+        kattha_sqft = 20.0 * ((1.5 * custom_laggi_hath) ** 2)
+        return round(area * kattha_sqft, 2)
+    factor = STATE_LAND_TO_SQFT.get(unit_key, 1.0)
     return round(area * factor, 2)
 
 
@@ -34,14 +46,16 @@ def compute_real_estate_waterfall(
     building_age_yrs: int,
     total_life_yrs: int = 60,
     salvage_pct: float = 10.0,
-    realizable_factor: float = 0.90,
-    distress_factor: float = 0.75,
+    realizable_factor: Optional[float] = 0.90,
+    distress_factor: Optional[float] = 0.80,
+    govt_building_value_inr: float = 0.0,
     cii_base: float = 100.0,
     cii_target: float = 363.0,
-) -> Dict[str, float]:
-    """Compute Land & Building IVS 400 valuation waterfall & IT Act 2025 Sec. 514 indexed value."""
+    asset_cap_inr: Optional[float] = None,
+) -> Dict:
+    """Compute Land & Building IVS 400 valuation waterfall, MVR Audit Defense flag, and Category Cap check."""
     land_fmv = land_area_sqft * adopted_land_rate_sqft
-    mvr_value = land_area_sqft * mvr_circle_rate_sqft
+    mvr_value = (land_area_sqft * mvr_circle_rate_sqft) + govt_building_value_inr
     rcn = bua_sqft * replacement_rate_sqft
     depreciable_ratio = (100.0 - salvage_pct) / 100.0
     depreciation_pct = min(
@@ -50,9 +64,17 @@ def compute_real_estate_waterfall(
     drc_building = rcn * (1.0 - (depreciation_pct / 100.0))
 
     total_fmv = round(land_fmv + drc_building, 2)
-    realizable_val = round(total_fmv * realizable_factor, 2)
-    distress_val = round(total_fmv * distress_factor, 2)
+    realizable_val = round(total_fmv * realizable_factor, 2) if realizable_factor is not None else None
+    distress_val = round(total_fmv * distress_factor, 2) if distress_factor is not None else None
     indexed_tax_val = round(total_fmv * (cii_target / max(1.0, cii_base)), 2)
+
+    mvr_spread_ratio = (
+        round(adopted_land_rate_sqft / mvr_circle_rate_sqft, 2)
+        if mvr_circle_rate_sqft > 0
+        else 0.0
+    )
+    mvr_audit_defense_required = mvr_circle_rate_sqft > 0 and adopted_land_rate_sqft > (1.5 * mvr_circle_rate_sqft)
+    cap_exceeded = asset_cap_inr is not None and total_fmv > asset_cap_inr
 
     return {
         "land_fmv_inr": round(land_fmv, 2),
@@ -65,6 +87,10 @@ def compute_real_estate_waterfall(
         "distress_value_inr": distress_val,
         "insurable_value_inr": round(rcn, 2),
         "indexed_it_sec514_val_inr": indexed_tax_val,
+        "mvr_spread_ratio": mvr_spread_ratio,
+        "mvr_audit_defense_required": mvr_audit_defense_required,
+        "asset_cap_inr": asset_cap_inr,
+        "cap_exceeded_warning": cap_exceeded,
     }
 
 
@@ -91,7 +117,7 @@ def compute_cpwd_estimate(
         "vetted_cpwd_cost_inr": vetted_total,
         "borrower_claimed_inr": round(borrower_claimed_inr, 2),
         "variance_pct": variance_pct,
-        "vetting_status": "REASONABLE" if abs(variance_pct) <= 10.0 else "OVERRATED_TRIMMED",
+        "vetting_status": "INFLATED CLAIM" if variance_pct > 10.0 else ("REASONABLE" if abs(variance_pct) <= 10.0 else "OVERRATED_TRIMMED"),
     }
 
 
@@ -148,32 +174,3 @@ def evaluate_is516_ndt(readings: List[Dict]) -> Dict:
         else ("CONDITIONALLY_FIT" if min_upv >= 3.0 else "UNSAFE_RETROFIT_REQ")
     )
     return {"elements": processed, "overall_structural_status": stability}
-
-
-def compute_sfa_dcf(
-    projected_fcff: List[float],
-    wacc_pct: float,
-    terminal_growth_pct: float,
-    net_debt_inr: float,
-    total_shares: int,
-) -> Dict[str, float]:
-    """Compute Securities & Financial Assets (IVS 200) Enterprise & Equity DCF Valuation."""
-    if not projected_fcff:
-        raise ValueError("projected_fcff must contain at least one cash flow period")
-    wacc = wacc_pct / 100.0
-    g = terminal_growth_pct / 100.0
-    pv_explicit = sum(cf / ((1 + wacc) ** (idx + 1)) for idx, cf in enumerate(projected_fcff))
-    terminal_cf = projected_fcff[-1] * (1 + g)
-    terminal_val = terminal_cf / max(0.005, (wacc - g))
-    pv_terminal = terminal_val / ((1 + wacc) ** len(projected_fcff))
-    enterprise_val = round(pv_explicit + pv_terminal, 2)
-    equity_val = round(enterprise_val - net_debt_inr, 2)
-    per_share = round(equity_val / max(1, total_shares), 2)
-
-    return {
-        "pv_explicit_fcff_inr": round(pv_explicit, 2),
-        "pv_terminal_value_inr": round(pv_terminal, 2),
-        "enterprise_value_inr": enterprise_val,
-        "equity_value_inr": equity_val,
-        "fair_value_per_share_inr": per_share,
-    }

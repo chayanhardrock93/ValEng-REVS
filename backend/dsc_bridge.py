@@ -1,7 +1,5 @@
 """
-ValueNexus Pro — Bank Template Merger (.DOCX) & USB Class-3 DSC Bridge
-Handles Indian Rupee formatting, Bank Header Profiles, QR Verification Badges,
-and PAdES-BES-SHA256 signing envelopes for eMudhra / Capricorn USB tokens.
+ValueNexus Pro V2.0 — Bank Profile Rules Matrix, Template Merger (.DOCX) & USB Class-3 DSC Bridge
 """
 
 import os
@@ -24,36 +22,56 @@ except ImportError:
     QRCODE_AVAILABLE = False
 
 
-BANK_HEADER_PROFILES: Dict[str, Dict[str, str]] = {
+BANK_HEADER_PROFILES: Dict[str, Dict[str, Any]] = {
     "HDR-CBI-CATB": {
         "bank_name": "CENTRAL BANK OF INDIA",
         "panel_category": "Empanelled Valuer — Category B (W.e.f. June 2026)",
-        "exposure_cap": "Up to Rs. 5.00 Crore",
+        "exposure_cap": "Up to Rs. 50.00 Crore",
+        "asset_cap_inr": 500_000_000.0,
+        "realizable_pct": 90.0,
+        "distress_pct": 80.0,
         "format_code": "CBI-VAL-2026-R1",
+        "mandatory_notes": "Mandates Valuer's Integrity Letter, e-Nibandhan MVR comparison, and Cat B warning if FMV > Rs. 50 Cr.",
     },
     "HDR-CNB-CATD": {
         "bank_name": "CANARA BANK",
         "panel_category": "Empanelled Valuer — Category D (W.e.f. September 2026)",
-        "exposure_cap": "As per Zonal Panel Mandate",
+        "exposure_cap": "Up to Rs. 5.00 Crore",
+        "asset_cap_inr": 50_000_000.0,
+        "realizable_pct": 90.0,
+        "distress_pct": 75.0,
         "format_code": "CNB-ENG-VAL-04",
+        "mandatory_notes": "Applies IBA standard format; warns if FMV exceeds Rs. 5 Crore Cat D limit.",
     },
     "HDR-BGB-CATA": {
         "bank_name": "BIHAR GRAMEEN BANK",
         "panel_category": "Empanelled Valuer — Category A (W.e.f. June 2026)",
-        "exposure_cap": "Priority & Commercial Advances",
+        "exposure_cap": "No Upper Limit",
+        "asset_cap_inr": None,
+        "realizable_pct": 90.0,
+        "distress_pct": 80.0,
         "format_code": "BGB-TECH-VAL-01",
+        "mandatory_notes": "Enables rural/agricultural land notes, Khata/Khesra/Tauzi metadata, and 80% distress tier.",
     },
     "HDR-IT-FORM170": {
         "bank_name": "INCOME TAX DEPARTMENT — FORM NO. 170",
         "panel_category": "Registered Valuer u/s 514 of Income-Tax Act, 2025 (Reg: CAT-01-257/21-22)",
         "exposure_cap": "Statutory Tax Valuation (Rules 246–249)",
+        "asset_cap_inr": None,
+        "realizable_pct": None,
+        "distress_pct": None,
         "format_code": "ITR2026-FORM-170",
+        "mandatory_notes": "Outputs Fair Market Value + CII Indexed Cost (CII 363) with zero banking haircuts.",
     },
     "HDR-RICS-IVS": {
         "bank_name": "RICS RED BOOK (2025) & IVS (2025) COMPLIANT REPORT",
         "panel_category": "Chartered Engineer (IEI) | PE (ECI & IEI) | IOV/CEV | MRICS Track",
         "exposure_cap": "Global / Embassy / Institutional Standard",
+        "asset_cap_inr": None,
+        "realizable_pct": None,
+        "distress_pct": None,
         "format_code": "RICS-VPS3-2025",
+        "mandatory_notes": "Outputs IVS Market Value & RCN Insurable Value with RICS Red Book compliance checklist.",
     },
 }
 
@@ -115,8 +133,8 @@ def render_bank_or_statutory_docx(
         **canonical_record,
         "generated_date_ist": datetime.date.today().strftime("%d-%b-%Y"),
         "final_fmv_formatted": format_inr(float(canonical_record.get("final_fmv_inr", 0))),
-        "realizable_val_formatted": format_inr(float(canonical_record.get("realizable_value_inr", 0))),
-        "distress_val_formatted": format_inr(float(canonical_record.get("distress_value_inr", 0))),
+        "realizable_val_formatted": format_inr(float(canonical_record.get("realizable_value_inr") or 0)),
+        "distress_val_formatted": format_inr(float(canonical_record.get("distress_value_inr") or 0)),
         "it_sec514_val_formatted": format_inr(float(canonical_record.get("it_sec514_indexed_fmv_inr", 0))),
         "qr_verify_url": verify_url,
         "chinese_wall_declaration": (
