@@ -461,6 +461,10 @@
                 <input id="lb-govt-bldg" type="number" value="0" oninput="calcLBLocal()" />
               </div>
               <div>
+                <label class="lbl">Extra Amenities (₹)</label>
+                <input id="lb-amenities" type="number" value="0" oninput="calcLBLocal()" />
+              </div>
+              <div>
                 <label class="lbl">Realizable % (Override)</label>
                 <input id="lb-real-pct" type="number" step="1" value="90" oninput="calcLBLocal()" />
               </div>
@@ -497,6 +501,7 @@
               <div><label class="lbl">South Boundary</label><input id="bnd-s" type="text" value="Plot of Sri Rajeshwar Prasad" /></div>
               <div><label class="lbl">East Boundary</label><input id="bnd-e" type="text" value="20 ft Sector Link Road" /></div>
               <div><label class="lbl">West Boundary</label><input id="bnd-w" type="text" value="Vacant Commercial Plot" /></div>
+              <div><label class="lbl">GPS Coordinates (Lat, Lon)</label><input id="bnd-gps" type="text" value="24.754695° N, 85.059559° E" /></div>
             </div>
           </div>
         </div>
@@ -548,8 +553,9 @@
               </tr>
             </tbody>
           </table>
-          <div style="margin-bottom:0.9rem;">
+          <div style="margin-bottom:0.9rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
             <button class="btn btn-outline" onclick="addCpwdRow()">+ Add DSR Item</button>
+            <button class="btn btn-amber" onclick="loadStandardBiharBOQ()">Load Standard 16-Item Bihar BOQ</button>
           </div>
           <div class="grid-form">
             <div><label class="lbl">Borrower Claimed (₹)</label><input id="cpwd-claimed" type="number" value="2500000" /></div>
@@ -734,6 +740,7 @@
       const age = +document.getElementById("lb-age").value || 0;
       const life = +document.getElementById("lb-life").value || 60;
       const govtBldg = +document.getElementById("lb-govt-bldg").value || 0;
+      const amenities = +document.getElementById("lb-amenities").value || 0;
 
       const realPctVal = document.getElementById("lb-real-pct").value;
       const distPctVal = document.getElementById("lb-dist-pct").value;
@@ -747,7 +754,7 @@
       const rcn = bua * repl;
       const depPct = Math.min(90, Math.round((age / Math.max(1, life)) * 0.9 * 10000) / 100);
       const drc = rcn * (1 - depPct / 100);
-      const fmv = Math.round(landFmv + drc);
+      const fmv = Math.round(landFmv + drc + amenities);
 
       const spread = mvr > 0 ? Math.round((rate / mvr) * 10) / 10 : 0;
       const mvrRequired = mvr > 0 && rate > 1.5 * mvr;
@@ -780,7 +787,7 @@
         capBox.classList.add("hidden");
       }
 
-      lastWaterfall = { sqft, area, unit, rate, mvr, govtBldg, bua, repl, age, life, landFmv, mvrVal, rcn, drc, depPct, fmv, realPct, distPct, spread, mvrRequired };
+      lastWaterfall = { sqft, area, unit, rate, mvr, govtBldg, amenities, bua, repl, age, life, landFmv, mvrVal, rcn, drc, depPct, fmv, realPct, distPct, spread, mvrRequired };
     }
 
     async function loadAssignments() {
@@ -885,15 +892,39 @@
       showBanner(`Saved Land & Building valuation to ${ref}`, "success");
     }
 
-    function addCpwdRow() {
+    function addCpwdRow(desc = "New DSR Item", unit = "Sq.m", qty = 100, rate = 1000) {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td><input type="text" value="New DSR Item" /></td>
-        <td><input type="text" value="Sq.m" /></td>
-        <td><input type="number" value="100" /></td>
-        <td><input type="number" value="1000" /></td>
+        <td><input type="text" value="${desc}" /></td>
+        <td><input type="text" value="${unit}" /></td>
+        <td><input type="number" value="${qty}" /></td>
+        <td><input type="number" value="${rate}" /></td>
         <td><button class="btn btn-danger" onclick="this.closest('tr').remove()">✕</button></td>`;
       document.getElementById("cpwd-rows").appendChild(tr);
+    }
+
+    function loadStandardBiharBOQ() {
+      const items = [
+        ["1. Earthwork in excavation & filling in foundation trenches (upto 150mm layers)", "Cu.m", 85, 320],
+        ["2. 25mm thick Damp Proof Course (1:1.5:3) with waterproofing compound", "Sq.m", 110, 480],
+        ["3. Single Brick Flat Soling of picked jhama bricks with local sand", "Sq.m", 140, 390],
+        ["4. Artificial stone flooring CC (1:2:4) with 3mm topping & slurry", "Sq.m", 280, 720],
+        ["5. Brickwork with 1st Class bricks in cement mortar (1:6) in Foundation & Plinth", "Cu.m", 45, 6200],
+        ["6. Brickwork with 1st Class bricks in cement mortar (1:6) in Superstructure", "Cu.m", 95, 6650],
+        ["7. 125mm thick brick partition work (1:4) in Ground Floor", "Sq.m", 160, 980],
+        ["8. 75mm thick brick work (1:4) with H.B. netting in alternate layers", "Sq.m", 70, 760],
+        ["9. Plain Cement Concrete (1:4:8) in foundation bed", "Cu.m", 22, 5400],
+        ["10. Ordinary Cement Concrete (1:2:4) with graded stone chips", "Cu.m", 35, 7400],
+        ["11. Reinforcement Steel (Fe-500D TMT Bars) cutting, bending & binding", "M.T.", 8.5, 76000],
+        ["12. 12mm thick terrazzo topping finished to 9mm after grinding", "Sq.m", 90, 950],
+        ["13. Panel Shutters 40mm thick (Teak / Sishu / Local Wood)", "Sq.m", 32, 4200],
+        ["14. Wood work in door & window frame (Sal Siliguri / Teak)", "Cu.m", 1.8, 95000],
+        ["15. Cement Plaster 12mm / 20mm thick (1:6) & neat finishing", "Sq.m", 650, 290],
+        ["16. Enamel / Weathercoat painting (two coats) with putty & primer", "Sq.m", 650, 210],
+      ];
+      document.getElementById("cpwd-rows").innerHTML = "";
+      items.forEach(([d, u, q, r]) => addCpwdRow(d, u, q, r));
+      showBanner("Loaded Standard 16-Item Bihar Civil BOQ into CPWD Estimator", "success");
     }
 
     async function runCPWD() {
@@ -1035,6 +1066,7 @@
             <tr><td><strong>Bank / Statutory Profile</strong></td><td>${bank.name}</td></tr>
             <tr><td><strong>Borrower / Applicant Name</strong></td><td>${borrower}</td></tr>
             <tr><td><strong>Revenue / Cadastral Identifiers</strong></td><td>${khata}</td></tr>
+            <tr><td><strong>GPS Coordinates (Lat, Lon)</strong></td><td>${document.getElementById("bnd-gps").value}</td></tr>
           </table>
         </div>
         <div class="a4-page">
@@ -1057,7 +1089,8 @@
             <tr><td>B. Building RCN (CPWD PAR)</td><td>${w.bua.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.repl)} / Sq.Ft.</td><td>${formatINR(w.rcn)}</td></tr>
             <tr><td>Less: Physical Depreciation</td><td>RCN × (${w.age}/${w.life}) × 0.90</td><td>${w.depPct}%</td><td>(-) ${formatINR(w.rcn - w.drc)}</td></tr>
             <tr><td><strong>Net Depreciated Building Value (B)</strong></td><td colspan="2">RCN − Depreciation</td><td><strong>${formatINR(w.drc)}</strong></td></tr>
-            <tr><td><strong>C. Consolidated Fair Market Value (A + B)</strong></td><td colspan="2">100%</td><td><strong>${formatINR(w.fmv)}</strong></td></tr>
+            <tr><td><strong>C. Extra Amenities &amp; Services</strong></td><td colspan="2">Compound Wall, Gate, Borewell, OHT, Electrical</td><td><strong>${formatINR(w.amenities)}</strong></td></tr>
+            <tr><td><strong>D. Consolidated Fair Market Value (A + B + C)</strong></td><td colspan="2">100%</td><td><strong>${formatINR(w.fmv)}</strong></td></tr>
           </table>
           <h2>5. MVR CIRCLE RATE VS. MARKET RATE AUDIT JUSTIFICATION (${w.mvrRequired ? `SPREAD ${w.spread}× MVR` : "WITHIN 1.5× MVR"})</h2>
           <table>
@@ -1079,12 +1112,28 @@
           <div style="margin-top:0.85rem; padding:0.65rem; border:1px solid #0f233c; border-radius:6px; font-size:0.8rem; background:#f8fafc;">
             <strong>DIGITALLY SIGNED (USB CLASS-3 DSC)</strong> • Standard: PAdES-BES-SHA256 • Compliance Gate: LOE Verified | Geo-Tags Verified
           </div>
-          <h2 style="margin-top:1rem;">7. VISUAL &amp; STATUTORY EVIDENCE ANNEXURES (2×2 PROOF GRID)</h2>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; font-size:0.78rem;">
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:6px;"><strong>[GEO-TAGGED PHOTO 01]</strong><br/>Front Elevation with Owner &amp; Valuer</div>
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:6px;"><strong>[GEO-TAGGED PHOTO 02]</strong><br/>Approach Road &amp; Neighborhood Frontage</div>
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:6px;"><strong>[GOOGLE EARTH &amp; MAPS POLYGON]</strong><br/>Satellite Boundary &amp; Landmark Proximity</div>
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:6px;"><strong>[e-NIBANDHAN MVR &amp; PORTAL COMPS]</strong><br/>Circle Rate Extract + 99acres / Housing.com</div>
+          <h2 style="margin-top:1rem;">7. IBBI RULE 8(3) MANDATORY DISCLOSURE TABLE (ITEMS I–XI)</h2>
+          <table style="font-size:0.74rem;">
+            <tr><th>Sl.</th><th>Particulars</th><th>Valuer's Comment</th></tr>
+            <tr><td>I</td><td>Background information of the asset</td><td>Immovable property (${khata}) as detailed in Sections 1–3 above.</td></tr>
+            <tr><td>II</td><td>Purpose of Valuation &amp; appointing authority</td><td>Mortgage / Credit Facility for ${bank.name}.</td></tr>
+            <tr><td>III</td><td>Identity of valuer &amp; any expert involved</td><td>Vr. Anahat Vikram, Registered Valuer, Chartered Engineer (IEI), P.Eng.</td></tr>
+            <tr><td>IV</td><td>Disclosure of valuer interest or conflict</td><td>No conflict of interest (Chinese Wall verified clear against Valeng OPC).</td></tr>
+            <tr><td>V</td><td>Date of appointment, valuation &amp; report</td><td>Report Date: ${new Date().toLocaleDateString("en-IN")} (LOE Signed).</td></tr>
+            <tr><td>VI</td><td>Inspection &amp; investigation undertaken</td><td>Physical site inspection conducted; boundaries &amp; dimensions verified.</td></tr>
+            <tr><td>VII</td><td>Nature &amp; sources of information relied upon</td><td>Sale deed, Khata/Jamabandi, e-Nibandhan MVR, local market &amp; portal comps.</td></tr>
+            <tr><td>VIII</td><td>Procedures adopted &amp; valuation standards</td><td>Market Comparison (Land) + Depreciated Replacement Cost (Building) per IVS 400.</td></tr>
+            <tr><td>IX</td><td>Restrictions on use of the report</td><td>For ${bank.name} credit/statutory purpose only; not for public circulation.</td></tr>
+            <tr><td>X</td><td>Major factors considered</td><td>Road frontage, locality development, e-Nibandhan MVR spread, depreciation.</td></tr>
+            <tr><td>XI</td><td>Caveats, limitations &amp; disclaimers</td><td>Does not certify legal/marketable title; based on site identification by owner.</td></tr>
+          </table>
+          <h2 style="margin-top:0.85rem;">8. STATUTORY ENCLOSURES &amp; VISUAL PROOF GRID</h2>
+          <p style="font-size:0.76rem; margin-bottom:0.45rem;"><strong>Enclosures:</strong> 1. Google Earth location with Lat/Lon (${document.getElementById("bnd-gps").value}) • 2. Geotagged site photographs • 3. Govt. of Bihar MVR Revision Notification • 4. Stamp Act minimum per-decimal rate (2026–27).</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; font-size:0.76rem;">
+            <div style="border:1px dashed #94a3b8; padding:0.5rem; border-radius:6px;"><strong>[GEO-TAGGED PHOTO 01]</strong><br/>Front Elevation with Owner &amp; Valuer</div>
+            <div style="border:1px dashed #94a3b8; padding:0.5rem; border-radius:6px;"><strong>[GEO-TAGGED PHOTO 02]</strong><br/>Approach Road &amp; Neighborhood Frontage</div>
+            <div style="border:1px dashed #94a3b8; padding:0.5rem; border-radius:6px;"><strong>[GOOGLE EARTH &amp; MAPS POLYGON]</strong><br/>Satellite Boundary &amp; Landmark Proximity</div>
+            <div style="border:1px dashed #94a3b8; padding:0.5rem; border-radius:6px;"><strong>[e-NIBANDHAN MVR &amp; PORTAL COMPS]</strong><br/>Circle Rate Extract + 99acres / Housing.com</div>
           </div>
         </div>`;
       document.getElementById("a4-modal").classList.remove("hidden");
