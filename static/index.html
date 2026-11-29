@@ -461,8 +461,12 @@
                 <input id="lb-govt-bldg" type="number" value="0" oninput="calcLBLocal()" />
               </div>
               <div>
-                <label class="lbl">Extra Amenities (₹)</label>
+                <label class="lbl">Part-D Amenities (₹)</label>
                 <input id="lb-amenities" type="number" value="0" oninput="calcLBLocal()" />
+              </div>
+              <div>
+                <label class="lbl">Part-E Services (₹)</label>
+                <input id="lb-services" type="number" value="0" oninput="calcLBLocal()" />
               </div>
               <div>
                 <label class="lbl">Realizable % (Override)</label>
@@ -501,7 +505,7 @@
               <div><label class="lbl">South Boundary</label><input id="bnd-s" type="text" value="Plot of Sri Rajeshwar Prasad" /></div>
               <div><label class="lbl">East Boundary</label><input id="bnd-e" type="text" value="20 ft Sector Link Road" /></div>
               <div><label class="lbl">West Boundary</label><input id="bnd-w" type="text" value="Vacant Commercial Plot" /></div>
-              <div><label class="lbl">GPS Coordinates (Lat, Lon)</label><input id="bnd-gps" type="text" value="24.754695° N, 85.059559° E" /></div>
+              <div><label class="lbl">GPS Coordinates (Lat, Lon)</label><input id="bnd-gps" type="text" placeholder="e.g., 25.5941° N, 85.1376° E" value="" /></div>
             </div>
           </div>
         </div>
@@ -741,6 +745,7 @@
       const life = +document.getElementById("lb-life").value || 60;
       const govtBldg = +document.getElementById("lb-govt-bldg").value || 0;
       const amenities = +document.getElementById("lb-amenities").value || 0;
+      const services = +document.getElementById("lb-services").value || 0;
 
       const realPctVal = document.getElementById("lb-real-pct").value;
       const distPctVal = document.getElementById("lb-dist-pct").value;
@@ -754,7 +759,7 @@
       const rcn = bua * repl;
       const depPct = Math.min(90, Math.round((age / Math.max(1, life)) * 0.9 * 10000) / 100);
       const drc = rcn * (1 - depPct / 100);
-      const fmv = Math.round(landFmv + drc + amenities);
+      const fmv = Math.round(landFmv + drc + amenities + services);
 
       const spread = mvr > 0 ? Math.round((rate / mvr) * 10) / 10 : 0;
       const mvrRequired = mvr > 0 && rate > 1.5 * mvr;
@@ -787,7 +792,7 @@
         capBox.classList.add("hidden");
       }
 
-      lastWaterfall = { sqft, area, unit, rate, mvr, govtBldg, amenities, bua, repl, age, life, landFmv, mvrVal, rcn, drc, depPct, fmv, realPct, distPct, spread, mvrRequired };
+      lastWaterfall = { sqft, area, unit, rate, mvr, govtBldg, amenities, services, bua, repl, age, life, landFmv, mvrVal, rcn, drc, depPct, fmv, realPct, distPct, spread, mvrRequired };
     }
 
     async function loadAssignments() {
@@ -1061,16 +1066,16 @@
             <tr><td>Insurable Value (Building RCN Only)</td><td>100% RCN</td><td>${formatINR(w.rcn)}</td><td>${amountInIndianWords(w.rcn)}</td></tr>
             <tr><td>Govt. MVR Circle Benchmark (e-Nibandhan)</td><td>Statutory</td><td>${formatINR(w.mvrVal)}</td><td>${amountInIndianWords(w.mvrVal)}</td></tr>
           </table>
-          <h2>2. BANK, BORROWER &amp; LEGAL IDENTIFICATION DETAILS</h2>
+          <h2>PART-A: BASIC DATA &amp; LEGAL IDENTIFICATION</h2>
           <table>
             <tr><td><strong>Bank / Statutory Profile</strong></td><td>${bank.name}</td></tr>
             <tr><td><strong>Borrower / Applicant Name</strong></td><td>${borrower}</td></tr>
-            <tr><td><strong>Revenue / Cadastral Identifiers</strong></td><td>${khata}</td></tr>
-            <tr><td><strong>GPS Coordinates (Lat, Lon)</strong></td><td>${document.getElementById("bnd-gps").value}</td></tr>
+            <tr><td><strong>Revenue / Cadastral Identifiers (Old / New Khata &amp; Plot)</strong></td><td>${khata}</td></tr>
+            <tr><td><strong>GPS Coordinates (Lat, Lon)</strong></td><td>${document.getElementById("bnd-gps").value || "To be captured on site"}</td></tr>
           </table>
         </div>
         <div class="a4-page">
-          <h2>3. PHYSICAL CHARACTERISTICS, BOUNDARIES &amp; STRUCTURAL AUDIT</h2>
+          <h2>PART-B (LAND) &amp; PART-C (BUILDING) — BOUNDARIES &amp; TECHNICAL SPECS</h2>
           <table>
             <tr><th>Direction</th><th>Boundaries (Deed / Actual Site Verified)</th></tr>
             <tr><td>North</td><td>${document.getElementById("bnd-n").value}</td></tr>
@@ -1082,15 +1087,16 @@
           </table>
         </div>
         <div class="a4-page">
-          <h2>4. STEP-BY-STEP DETERMINISTIC VALUATION CALCULATIONS</h2>
+          <h2>ABSTRACT VALUATION (PARTS A–E CONSOLIDATED)</h2>
           <table>
             <tr><th>Particulars</th><th>Quantity / Formula</th><th>Rate / Factor</th><th>Value (₹)</th></tr>
-            <tr><td><strong>A. Land Valuation (Market Comparison)</strong></td><td>${w.sqft.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.rate)} / Sq.Ft.</td><td><strong>${formatINR(w.landFmv)}</strong></td></tr>
-            <tr><td>B. Building RCN (CPWD PAR)</td><td>${w.bua.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.repl)} / Sq.Ft.</td><td>${formatINR(w.rcn)}</td></tr>
-            <tr><td>Less: Physical Depreciation</td><td>RCN × (${w.age}/${w.life}) × 0.90</td><td>${w.depPct}%</td><td>(-) ${formatINR(w.rcn - w.drc)}</td></tr>
-            <tr><td><strong>Net Depreciated Building Value (B)</strong></td><td colspan="2">RCN − Depreciation</td><td><strong>${formatINR(w.drc)}</strong></td></tr>
-            <tr><td><strong>C. Extra Amenities &amp; Services</strong></td><td colspan="2">Compound Wall, Gate, Borewell, OHT, Electrical</td><td><strong>${formatINR(w.amenities)}</strong></td></tr>
-            <tr><td><strong>D. Consolidated Fair Market Value (A + B + C)</strong></td><td colspan="2">100%</td><td><strong>${formatINR(w.fmv)}</strong></td></tr>
+            <tr><td><strong>a. Part-B Land (Market Comparison)</strong></td><td>${w.sqft.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.rate)} / Sq.Ft.</td><td><strong>${formatINR(w.landFmv)}</strong></td></tr>
+            <tr><td>b1. Part-C Building RCN (CPWD PAR)</td><td>${w.bua.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.repl)} / Sq.Ft.</td><td>${formatINR(w.rcn)}</td></tr>
+            <tr><td>b2. Less: Physical Depreciation</td><td>RCN × (${w.age}/${w.life}) × 0.90</td><td>${w.depPct}%</td><td>(-) ${formatINR(w.rcn - w.drc)}</td></tr>
+            <tr><td><strong>b. Net Depreciated Building Value</strong></td><td colspan="2">RCN − Depreciation</td><td><strong>${formatINR(w.drc)}</strong></td></tr>
+            <tr><td><strong>c. Part-D Amenities &amp; Extra Items</strong></td><td colspan="2">Compound Wall, Gate, Borewell, OHT, Modular Works</td><td><strong>${formatINR(w.amenities)}</strong></td></tr>
+            <tr><td><strong>d. Part-E Services</strong></td><td colspan="2">Water Supply, Electrical, Sanitary &amp; Septic</td><td><strong>${formatINR(w.services)}</strong></td></tr>
+            <tr><td><strong>e/f. Total Present Market Value (Say)</strong></td><td colspan="2">100% (a + b + c + d)</td><td><strong>${formatINR(w.fmv)}</strong></td></tr>
           </table>
           <h2>5. MVR CIRCLE RATE VS. MARKET RATE AUDIT JUSTIFICATION (${w.mvrRequired ? `SPREAD ${w.spread}× MVR` : "WITHIN 1.5× MVR"})</h2>
           <table>
