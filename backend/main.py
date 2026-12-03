@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 
 from .engines import (
     STATE_LAND_TO_SQFT,
+    JHARKHAND_TENURE_RULES,
     normalize_land_to_sqft,
     compute_real_estate_waterfall,
     compute_cpwd_estimate,
@@ -114,8 +115,8 @@ def _save_outputs(conn: sqlite3.Connection, ref_no: str, outputs: Dict[str, Any]
 
 
 app = FastAPI(
-    title="ValueNexus Pro V2.0 — Immovable Property & Engineering ERP API",
-    version="2.0.0",
+    title="ValueNexus Pro V2.4 — Immovable Property & Engineering ERP API",
+    version="2.4.0",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -141,6 +142,9 @@ class AssignmentCreate(BaseModel):
 
 
 class ValuationPayload(BaseModel):
+    state: str = "BIHAR"
+    jharkhand_tenure: str = "CHHAPARBANDI_FREEHOLD"
+    spt_exemption_uploaded: bool = False
     land_area: float = Field(gt=0)
     land_unit: str = "DECIMAL_BIHAR"
     custom_laggi_hath: Optional[float] = None
@@ -150,6 +154,8 @@ class ValuationPayload(BaseModel):
     replacement_rate_sqft: float = Field(ge=0)
     building_age_yrs: int = Field(ge=0)
     total_life_yrs: int = Field(default=60, gt=0)
+    part_d_amenities_inr: float = Field(default=0.0, ge=0)
+    part_e_services_inr: float = Field(default=0.0, ge=0)
     govt_building_value_inr: float = Field(default=0.0, ge=0)
     realizable_pct: Optional[float] = None
     distress_pct: Optional[float] = None
@@ -223,6 +229,7 @@ def get_profiles():
     return {
         "bank_header_profiles": BANK_HEADER_PROFILES,
         "land_units": STATE_LAND_TO_SQFT,
+        "jharkhand_tenure_rules": JHARKHAND_TENURE_RULES,
         "epc_conflict_sample_keys": sorted(EPC_CONFLICT_REGISTRY),
     }
 
@@ -300,13 +307,22 @@ def run_lb_valuation(ref_no: str, payload: ValuationPayload):
             total_life_yrs=payload.total_life_yrs,
             realizable_factor=(r_pct / 100.0) if r_pct is not None else None,
             distress_factor=(d_pct / 100.0) if d_pct is not None else None,
+            part_d_amenities_inr=payload.part_d_amenities_inr,
+            part_e_services_inr=payload.part_e_services_inr,
             govt_building_value_inr=payload.govt_building_value_inr,
             cii_base=payload.cii_base,
             cii_target=payload.cii_target,
             asset_cap_inr=profile.get("asset_cap_inr"),
+            state=payload.state,
+            jharkhand_tenure=payload.jharkhand_tenure,
         )
+        if result.get("export_blocked") and payload.spt_exemption_uploaded:
+            result["export_blocked"] = False
         outputs = rec["outputs"]
         outputs["valuation_lb"] = {
+            "state": payload.state.upper(),
+            "jharkhand_tenure": payload.jharkhand_tenure,
+            "spt_exemption_uploaded": payload.spt_exemption_uploaded,
             "normalized_land_sqft": sqft,
             "land_unit": payload.land_unit,
             "custom_laggi_hath": payload.custom_laggi_hath,
@@ -376,6 +392,29 @@ def quad_standard_gate_and_dsc_lock(ref_no: str, signer_name: str = "Anahat Vikr
                 status_code=400,
                 detail="IBBI Rule 8(3) / RICS VPS 1 Block: Signed Terms of Engagement (LOE) missing.",
             )
+        lb = rec["outputs"].get("valuation_lb")
+        if lb:
+            if lb.get("valuation_blocked") or lb.get("total_fmv_inr", 0) <= 0:
+                raise HTTPException(
+                    status_code=400,
+                    detail="VALUATION GATE BLOCK: FMV must be > Rs. 0 and tenure must not be PROHIBITED.",
+                )
+            if lb.get("export_blocked"):
+                raise HTTPException(
+                    status_code=400,
+                    detail="SPT ACT SEC. 20 BLOCK: Standard bank mortgage export blocked without statutory exemption.",
+                )
+            if lb.get("mvr_audit_defense_required"):
+                defense = lb.get("mvr_audit_defense") or {}
+                missing = [
+                    k for k in ("witness_1", "witness_2", "witness_3", "portal_comps")
+                    if not str(defense.get(k, "")).strip()
+                ]
+                if missing:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"MVR AUDIT DEFENSE BLOCK: Adopted rate > 1.5x MVR requires {', '.join(missing)}.",
+                    )
         qr_hash = rec["qr_verification_hash"] or uuid.uuid4().hex[:24]
         ts = datetime.datetime.now(datetime.timezone.utc).isoformat()
         conn.execute(

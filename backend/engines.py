@@ -1,23 +1,67 @@
 """
-ValueNexus Pro V2.0 — Deterministic Immovable Property & Engineering Math Kernel
-Strictly Land & Building (IVS 400), Bihar Regional Land Units, CPWD PAR/DSR Cost Vetting,
-BCC 1-3 Stage Certification, and IS-516 Structural NDT.
+ValueNexus Pro V2.4 — Deterministic Immovable Property & Engineering Math Kernel
+Strictly Land & Building (IVS 400), Bihar & Jharkhand Regional Land Units,
+CNT/SPT Title Engine, CPWD PAR/DSR Cost Vetting, BCC 1-3, and IS-516 Structural NDT.
 Zero-LLM Arithmetic Mandate: 100% of calculations execute in auditable Python functions.
 """
 
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 
 STATE_LAND_TO_SQFT: Dict[str, float] = {
     "SQFT": 1.0,
     "SQM": 10.7639,
     "DECIMAL_BIHAR": 435.60,
-    "KATTHA_BIHAR_PATNA": 1361.25,     # 5.5 Hath Laggi (Patna, Gaya, Nalanda, Jehanabad, Aurangabad)
-    "KATTHA_TIRHUT_MITHILA": 1742.40,  # 6.25 Hath Laggi (Muzaffarpur, Darbhanga, Samastipur, Madhubani)
-    "DHUR_BIHAR_PATNA": 68.0625,       # 1/20th of Patna Kattha
+    "KATTHA_BIHAR_PATNA": 1361.25,       # 5.5 Hath Laggi (Patna, Gaya, Nalanda, Jehanabad, Aurangabad)
+    "KATTHA_TIRHUT_MITHILA": 1742.40,    # 6.25 Hath Laggi (Muzaffarpur, Darbhanga, Purnea, Saharsa)
+    "KATTHA_CHOTANAGPUR_RANCHI": 720.00, # Standard Ranchi / Chotanagpur Urban Kattha
+    "DHUR_BIHAR_PATNA": 68.0625,         # 1/20th of Patna Kattha
     "GUNTHA_MH_KA": 1089.0,
     "CENT_SOUTH": 435.60,
     "KANAL_NORTH": 5445.0,
     "MARLA_NORTH": 272.25,
+}
+
+JHARKHAND_TENURE_RULES: Dict[str, Dict[str, Any]] = {
+    "CHHAPARBANDI_FREEHOLD": {
+        "label": "Chhaparbandi / Municipal Freehold",
+        "mortgage_status": "ELIGIBLE",
+        "distress_override_pct": None,
+        "block_valuation": False,
+        "block_standard_export": False,
+        "warning": "Verify Chhaparbandi conversion order & current online rent receipt (Jharbhoomi).",
+    },
+    "BAKASHT_GAIRMAZRUA_KHAS": {
+        "label": "Bakasht / Gairmazrua Khas (Settled)",
+        "mortgage_status": "CONDITIONAL",
+        "distress_override_pct": None,
+        "block_valuation": False,
+        "block_standard_export": False,
+        "warning": "Require Register-II Jamabandi verification + continuous rent receipt proof; flag for Panel Advocate NEC clearance.",
+    },
+    "CNT_ACT_SEC46": {
+        "label": "CNT Act (Sec. 46 / 49) Restricted Raiyati",
+        "mortgage_status": "RESTRICTED",
+        "distress_override_pct": 0.0,
+        "block_valuation": False,
+        "block_standard_export": False,
+        "warning": "Transfer restricted u/s 46 of CNT Act without Deputy Commissioner sanction; non-marketable in open auction (Distress = 0%).",
+    },
+    "SPT_ACT_SEC20": {
+        "label": "SPT Act (Sec. 20) Santhal Pargana",
+        "mortgage_status": "NON-TRANSFERABLE",
+        "distress_override_pct": 0.0,
+        "block_valuation": False,
+        "block_standard_export": True,
+        "warning": "SPT Act Sec. 20 non-transferable land. Standard bank mortgage export blocked unless explicit statutory exemption is uploaded.",
+    },
+    "GAIRMAZRUA_AAM_FOREST": {
+        "label": "Gairmazrua Aam / Jungle-Jhari / Forest",
+        "mortgage_status": "PROHIBITED",
+        "distress_override_pct": 0.0,
+        "block_valuation": True,
+        "block_standard_export": True,
+        "warning": "PROHIBITED: Public/forest land cannot be valued as private collateral. FMV = Rs. 0 (Hard Blocked).",
+    },
 }
 
 
@@ -48,24 +92,64 @@ def compute_real_estate_waterfall(
     salvage_pct: float = 10.0,
     realizable_factor: Optional[float] = 0.90,
     distress_factor: Optional[float] = 0.80,
+    part_d_amenities_inr: float = 0.0,
+    part_e_services_inr: float = 0.0,
     govt_building_value_inr: float = 0.0,
     cii_base: float = 100.0,
     cii_target: float = 363.0,
     asset_cap_inr: Optional[float] = None,
-) -> Dict:
-    """Compute Land & Building IVS 400 valuation waterfall, MVR Audit Defense flag, and Category Cap check."""
+    state: str = "BIHAR",
+    jharkhand_tenure: str = "CHHAPARBANDI_FREEHOLD",
+) -> Dict[str, Any]:
+    """Compute Land & Building IVS 400 waterfall, Part-D/E, MVR Audit Defense, Category Cap, and CNT/SPT Gate."""
+    tenure_rule = (
+        JHARKHAND_TENURE_RULES.get(jharkhand_tenure, JHARKHAND_TENURE_RULES["CHHAPARBANDI_FREEHOLD"])
+        if state.upper() == "JHARKHAND"
+        else None
+    )
+
+    if tenure_rule and tenure_rule["block_valuation"]:
+        return {
+            "land_fmv_inr": 0.0,
+            "mvr_circle_value_inr": 0.0,
+            "building_rcn_inr": 0.0,
+            "depreciation_pct": 0.0,
+            "building_drc_inr": 0.0,
+            "part_d_amenities_inr": 0.0,
+            "part_e_services_inr": 0.0,
+            "total_fmv_inr": 0.0,
+            "realizable_value_inr": 0.0,
+            "distress_value_inr": 0.0,
+            "insurable_value_inr": 0.0,
+            "indexed_it_sec514_val_inr": 0.0,
+            "mvr_spread_ratio": 0.0,
+            "mvr_audit_defense_required": False,
+            "asset_cap_inr": asset_cap_inr,
+            "cap_exceeded_warning": False,
+            "tenure_status": tenure_rule["mortgage_status"],
+            "tenure_warning": tenure_rule["warning"],
+            "valuation_blocked": True,
+            "export_blocked": True,
+        }
+
     land_fmv = land_area_sqft * adopted_land_rate_sqft
     mvr_value = (land_area_sqft * mvr_circle_rate_sqft) + govt_building_value_inr
     rcn = bua_sqft * replacement_rate_sqft
-    depreciable_ratio = (100.0 - salvage_pct) / 100.0
+    salvage_ratio = salvage_pct / 100.0
+    depreciable_ratio = 1.0 - salvage_ratio
     depreciation_pct = min(
         90.0, round((building_age_yrs / max(1, total_life_yrs)) * depreciable_ratio * 100.0, 2)
     )
-    drc_building = rcn * (1.0 - (depreciation_pct / 100.0))
+    drc_building = max(rcn * (1.0 - (depreciation_pct / 100.0)), rcn * salvage_ratio) if rcn > 0 else 0.0
 
-    total_fmv = round(land_fmv + drc_building, 2)
+    total_fmv = round(land_fmv + drc_building + part_d_amenities_inr + part_e_services_inr, 2)
     realizable_val = round(total_fmv * realizable_factor, 2) if realizable_factor is not None else None
-    distress_val = round(total_fmv * distress_factor, 2) if distress_factor is not None else None
+
+    if tenure_rule and tenure_rule["distress_override_pct"] is not None:
+        distress_val = round(total_fmv * (tenure_rule["distress_override_pct"] / 100.0), 2)
+    else:
+        distress_val = round(total_fmv * distress_factor, 2) if distress_factor is not None else None
+
     indexed_tax_val = round(total_fmv * (cii_target / max(1.0, cii_base)), 2)
 
     mvr_spread_ratio = (
@@ -82,6 +166,8 @@ def compute_real_estate_waterfall(
         "building_rcn_inr": round(rcn, 2),
         "depreciation_pct": depreciation_pct,
         "building_drc_inr": round(drc_building, 2),
+        "part_d_amenities_inr": round(part_d_amenities_inr, 2),
+        "part_e_services_inr": round(part_e_services_inr, 2),
         "total_fmv_inr": total_fmv,
         "realizable_value_inr": realizable_val,
         "distress_value_inr": distress_val,
@@ -91,6 +177,10 @@ def compute_real_estate_waterfall(
         "mvr_audit_defense_required": mvr_audit_defense_required,
         "asset_cap_inr": asset_cap_inr,
         "cap_exceeded_warning": cap_exceeded,
+        "tenure_status": tenure_rule["mortgage_status"] if tenure_rule else "ELIGIBLE",
+        "tenure_warning": tenure_rule["warning"] if tenure_rule else None,
+        "valuation_blocked": False,
+        "export_blocked": bool(tenure_rule["block_standard_export"]) if tenure_rule else False,
     }
 
 
@@ -99,7 +189,7 @@ def compute_cpwd_estimate(
     dsr_items: List[Dict],
     cpwd_cost_index_pct: float = 8.5,
     contingencies_pct: float = 3.0,
-) -> Dict:
+) -> Dict[str, Any]:
     """Vet borrower construction estimate against CPWD DSR items, Cost Index, and contingencies."""
     base_dsr_total = sum(round(item["qty"] * item["rate"], 2) for item in dsr_items)
     index_addition = round(base_dsr_total * (cpwd_cost_index_pct / 100.0), 2)
@@ -126,7 +216,7 @@ def compute_bcc_stage(
     substructure_pct: float,
     superstructure_pct: float,
     finishing_mep_pct: float,
-) -> Dict:
+) -> Dict[str, Any]:
     """Compute weighted physical progress (25/45/30) and eligible Banker's Completion Certificate."""
     weighted_pct = round(
         (substructure_pct * 0.25) + (superstructure_pct * 0.45) + (finishing_mep_pct * 0.30),
@@ -148,7 +238,7 @@ def compute_bcc_stage(
     }
 
 
-def evaluate_is516_ndt(readings: List[Dict]) -> Dict:
+def evaluate_is516_ndt(readings: List[Dict]) -> Dict[str, Any]:
     """Evaluate IS-516 Ultrasonic Pulse Velocity (UPV) readings for structural stability."""
     if not readings:
         return {"elements": [], "overall_structural_status": "NO_READINGS"}
