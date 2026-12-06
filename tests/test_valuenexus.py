@@ -171,6 +171,49 @@ def test_mvr_audit_defense_dsc_gate():
     lock_ok = client.post(f"/api/v1/assignments/{ref_no}/compliance-gate-and-lock")
     assert lock_ok.status_code == 200
     assert lock_ok.json()["status"] == "READY_FOR_USB_CLASS3_DSC_SIGNING"
+    assert lock_ok.json()["audit_hash_id"].startswith("VALENG-SHA256-")
+
+
+def test_valeng_rev_iba_least_area_floors_and_dual_tier():
+    res = client.post(
+        "/api/v1/assignments",
+        json={
+            "bank_or_client": "HDR-CBI-CATB",
+            "borrower_name": "ValEng REV Dual-Tier Test",
+            "khata_plot_key": "RNC-KHATA-14/PLOT-2",
+            "loe_signed": True,
+        },
+    )
+    ref_no = res.json()["ref_no"]
+
+    # Deed 2400 vs Actual 2350 -> Adopts 2350; Floor-wise DRC; FMV > 5 Cr Dual-Tier
+    r_lb = client.post(
+        f"/api/v1/assignments/{ref_no}/compute-lb",
+        json={
+            "land_area": 2400,
+            "actual_land_area": 2350,
+            "land_unit": "SQFT",
+            "adopted_land_rate_sqft": 25000,
+            "mvr_circle_rate_sqft": 18000,
+            "bua_sqft": 0,
+            "replacement_rate_sqft": 0,
+            "building_age_yrs": 0,
+            "floors": [
+                {"name": "Ground Floor", "area_sqft": 1450, "repl_rate": 1800, "age_yrs": 6, "total_life_yrs": 60},
+                {"name": "First Floor", "area_sqft": 1450, "repl_rate": 1750, "age_yrs": 6, "total_life_yrs": 60},
+            ],
+            "part_d_amenities_inr": 185000,
+            "part_e_services_inr": 145000,
+        },
+    )
+    assert r_lb.status_code == 200
+    lb = r_lb.json()["outputs"]["valuation_lb"]
+    assert lb["deed_land_sqft"] == 2400.0
+    assert lb["actual_land_sqft"] == 2350.0
+    assert lb["adopted_land_sqft"] == 2350.0
+    assert len(lb["computed_floors"]) == 2
+    assert lb["high_value_dual_tier"] is True
+    assert lb["guideline_variance_20pct_required"] is True
 
 
 def test_bank_profile_haircuts_and_category_cap():

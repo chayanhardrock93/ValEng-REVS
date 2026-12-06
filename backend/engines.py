@@ -100,8 +100,10 @@ def compute_real_estate_waterfall(
     asset_cap_inr: Optional[float] = None,
     state: str = "BIHAR",
     jharkhand_tenure: str = "CHHAPARBANDI_FREEHOLD",
+    actual_land_area_sqft: Optional[float] = None,
+    floors: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    """Compute Land & Building IVS 400 waterfall, Part-D/E, MVR Audit Defense, Category Cap, and CNT/SPT Gate."""
+    """Compute Land & Building IVS 400 / IBA waterfall, Least-of-Deed-vs-Actual, Floor-wise DRC, 20% Variance, and Dual-Tier (>5Cr)."""
     tenure_rule = (
         JHARKHAND_TENURE_RULES.get(jharkhand_tenure, JHARKHAND_TENURE_RULES["CHHAPARBANDI_FREEHOLD"])
         if state.upper() == "JHARKHAND"
@@ -110,11 +112,15 @@ def compute_real_estate_waterfall(
 
     if tenure_rule and tenure_rule["block_valuation"]:
         return {
+            "deed_land_sqft": round(land_area_sqft, 2),
+            "actual_land_sqft": round(actual_land_area_sqft if actual_land_area_sqft is not None else land_area_sqft, 2),
+            "adopted_land_sqft": 0.0,
             "land_fmv_inr": 0.0,
             "mvr_circle_value_inr": 0.0,
             "building_rcn_inr": 0.0,
             "depreciation_pct": 0.0,
             "building_drc_inr": 0.0,
+            "computed_floors": [],
             "part_d_amenities_inr": 0.0,
             "part_e_services_inr": 0.0,
             "total_fmv_inr": 0.0,
@@ -124,6 +130,9 @@ def compute_real_estate_waterfall(
             "indexed_it_sec514_val_inr": 0.0,
             "mvr_spread_ratio": 0.0,
             "mvr_audit_defense_required": False,
+            "guideline_variance_pct": 0.0,
+            "guideline_variance_20pct_required": False,
+            "high_value_dual_tier": False,
             "asset_cap_inr": asset_cap_inr,
             "cap_exceeded_warning": False,
             "tenure_status": tenure_rule["mortgage_status"],
@@ -132,15 +141,46 @@ def compute_real_estate_waterfall(
             "export_blocked": True,
         }
 
-    land_fmv = land_area_sqft * adopted_land_rate_sqft
-    mvr_value = (land_area_sqft * mvr_circle_rate_sqft) + govt_building_value_inr
-    rcn = bua_sqft * replacement_rate_sqft
+    # IBA Rule: Adopt least of Deed Area vs. Actual Measured Area
+    actual_sqft = actual_land_area_sqft if (actual_land_area_sqft is not None and actual_land_area_sqft > 0) else land_area_sqft
+    adopted_sqft = round(min(land_area_sqft, actual_sqft), 2)
+
+    land_fmv = adopted_sqft * adopted_land_rate_sqft
+    mvr_value = (adopted_sqft * mvr_circle_rate_sqft) + govt_building_value_inr
     salvage_ratio = salvage_pct / 100.0
     depreciable_ratio = 1.0 - salvage_ratio
-    depreciation_pct = min(
-        90.0, round((building_age_yrs / max(1, total_life_yrs)) * depreciable_ratio * 100.0, 2)
-    )
-    drc_building = max(rcn * (1.0 - (depreciation_pct / 100.0)), rcn * salvage_ratio) if rcn > 0 else 0.0
+
+    computed_floors: List[Dict[str, Any]] = []
+    if floors:
+        rcn = 0.0
+        drc_building = 0.0
+        for fl in floors:
+            f_area = float(fl.get("area_sqft", 0))
+            f_rate = float(fl.get("repl_rate", 0))
+            f_age = int(fl.get("age_yrs", 0))
+            f_life = max(1, int(fl.get("total_life_yrs", 60)))
+            f_rcn = f_area * f_rate
+            f_dep_pct = min(90.0, round((f_age / f_life) * depreciable_ratio * 100.0, 2))
+            f_net = max(f_rcn * (1.0 - (f_dep_pct / 100.0)), f_rcn * salvage_ratio) if f_rcn > 0 else 0.0
+            rcn += f_rcn
+            drc_building += f_net
+            computed_floors.append({
+                "name": fl.get("name", "Floor"),
+                "area_sqft": f_area,
+                "repl_rate": f_rate,
+                "age_yrs": f_age,
+                "total_life_yrs": f_life,
+                "repl_cost_inr": round(f_rcn, 2),
+                "depr_pct": f_dep_pct,
+                "net_value_inr": round(f_net, 2),
+            })
+        depreciation_pct = round(((rcn - drc_building) / rcn) * 100.0, 2) if rcn > 0 else 0.0
+    else:
+        rcn = bua_sqft * replacement_rate_sqft
+        depreciation_pct = min(
+            90.0, round((building_age_yrs / max(1, total_life_yrs)) * depreciable_ratio * 100.0, 2)
+        )
+        drc_building = max(rcn * (1.0 - (depreciation_pct / 100.0)), rcn * salvage_ratio) if rcn > 0 else 0.0
 
     total_fmv = round(land_fmv + drc_building + part_d_amenities_inr + part_e_services_inr, 2)
     realizable_val = round(total_fmv * realizable_factor, 2) if realizable_factor is not None else None
@@ -158,14 +198,27 @@ def compute_real_estate_waterfall(
         else 0.0
     )
     mvr_audit_defense_required = mvr_circle_rate_sqft > 0 and adopted_land_rate_sqft > (1.5 * mvr_circle_rate_sqft)
+
+    govt_composite_benchmark = mvr_value + drc_building + part_d_amenities_inr + part_e_services_inr
+    guideline_variance_pct = (
+        round(((total_fmv - govt_composite_benchmark) / govt_composite_benchmark) * 100.0, 2)
+        if govt_composite_benchmark > 0
+        else 0.0
+    )
+    guideline_variance_20pct_required = govt_composite_benchmark > 0 and abs(guideline_variance_pct) >= 20.0
+    high_value_dual_tier = total_fmv > 50_000_000.0
     cap_exceeded = asset_cap_inr is not None and total_fmv > asset_cap_inr
 
     return {
+        "deed_land_sqft": round(land_area_sqft, 2),
+        "actual_land_sqft": round(actual_sqft, 2),
+        "adopted_land_sqft": adopted_sqft,
         "land_fmv_inr": round(land_fmv, 2),
         "mvr_circle_value_inr": round(mvr_value, 2),
         "building_rcn_inr": round(rcn, 2),
         "depreciation_pct": depreciation_pct,
         "building_drc_inr": round(drc_building, 2),
+        "computed_floors": computed_floors,
         "part_d_amenities_inr": round(part_d_amenities_inr, 2),
         "part_e_services_inr": round(part_e_services_inr, 2),
         "total_fmv_inr": total_fmv,
@@ -175,6 +228,9 @@ def compute_real_estate_waterfall(
         "indexed_it_sec514_val_inr": indexed_tax_val,
         "mvr_spread_ratio": mvr_spread_ratio,
         "mvr_audit_defense_required": mvr_audit_defense_required,
+        "guideline_variance_pct": guideline_variance_pct,
+        "guideline_variance_20pct_required": guideline_variance_20pct_required,
+        "high_value_dual_tier": high_value_dual_tier,
         "asset_cap_inr": asset_cap_inr,
         "cap_exceeded_warning": cap_exceeded,
         "tenure_status": tenure_rule["mortgage_status"] if tenure_rule else "ELIGIBLE",

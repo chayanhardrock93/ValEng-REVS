@@ -488,8 +488,12 @@
                 <label for="lb-spt-exempt">Sec. 20 Exemption Uploaded</label>
               </div>
               <div>
-                <label class="lbl">Land Extent</label>
+                <label class="lbl">Deed Land Extent</label>
                 <input id="lb-area" type="number" value="30" oninput="calcLBLocal()" />
+              </div>
+              <div>
+                <label class="lbl">Actual Measured Extent</label>
+                <input id="lb-actual-area" type="number" value="30" oninput="calcLBLocal()" />
               </div>
               <div>
                 <label class="lbl">Regional Land Unit</label>
@@ -562,6 +566,30 @@
               </div>
             </div>
             <p id="lb-meta" style="font-size:0.8rem; color:var(--slate-600); margin-top:0.85rem;"></p>
+
+            <!-- Floor-wise Building DRC (IBA Clause 14B) -->
+            <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid #eef1f4;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <strong style="font-size:0.82rem; color:var(--textMain);">Clause 14B — Floor-Wise Building DRC (Optional Override)</strong>
+                <button class="btn btn-outline" style="padding:0.3rem 0.65rem; font-size:0.75rem;" onclick="addFloorRow()">+ Add Floor</button>
+              </div>
+              <table>
+                <thead>
+                  <tr><th>Floor Name</th><th>Area (Sq.Ft.)</th><th>Repl. Rate (₹)</th><th>Age (Yrs)</th><th>Life (Yrs)</th><th>Net DRC</th><th></th></tr>
+                </thead>
+                <tbody id="floor-rows"></tbody>
+              </table>
+            </div>
+
+            <!-- Dual-Tier (>5 Cr) & 20% Guideline Variance Compliance -->
+            <div id="dual-tier-panel" class="tenure-box hidden">
+              <strong id="dual-tier-title">DUAL-TIER / GUIDELINE VARIANCE COMPLIANCE</strong>
+              <div class="grid-form" style="margin-top:0.55rem;">
+                <div><label class="lbl">SARFAESI Compliant (Y/N)</label><input id="dt-sarfaesi" type="text" value="Yes — Clear marketable access" /></div>
+                <div><label class="lbl">Entire Land Mortgaged (Y/N)</label><input id="dt-entire" type="text" value="Yes — 100% demarcated plot" /></div>
+                <div><label class="lbl">≥20% Guideline Variance Justification</label><input id="dt-var20" type="text" placeholder="e.g., Commercial frontage & recent SRO comps" /></div>
+              </div>
+            </div>
 
             <!-- Jharkhand CNT/SPT Warning Banner -->
             <div id="jh-tenure-banner" class="tenure-box hidden"></div>
@@ -884,6 +912,7 @@
       }
 
       const area = +document.getElementById("lb-area").value || 0;
+      const actualArea = +document.getElementById("lb-actual-area").value || area;
       const unit = document.getElementById("lb-unit").value;
       const laggi = +document.getElementById("lb-laggi").value || 5.5;
       const rate = +document.getElementById("lb-rate").value || 0;
@@ -902,13 +931,39 @@
       const effDistPct = (tenure && tenure.distressOverride !== null) ? tenure.distressOverride : (distPctVal === "" ? null : +distPctVal);
 
       const factor = unit === "CUSTOM_LAGGI" ? 20 * Math.pow(1.5 * laggi, 2) : (UNIT_FACTORS[unit] || 1);
-      const sqft = Math.round(area * factor * 100) / 100;
+      const deedSqft = Math.round(area * factor * 100) / 100;
+      const actualSqft = Math.round(actualArea * factor * 100) / 100;
+      const sqft = Math.round(Math.min(deedSqft, actualSqft) * 100) / 100;
 
       let landFmv = sqft * rate;
       let mvrVal = (sqft * mvr) + govtBldg;
-      let rcn = bua * repl;
-      let depPct = Math.min(90, Math.round((age / Math.max(1, life)) * 0.9 * 10000) / 100);
-      let drc = rcn > 0 ? Math.max(rcn * (1 - depPct / 100), rcn * 0.1) : 0;
+      let rcn = 0;
+      let drc = 0;
+      let depPct = 0;
+      const computedFloors = [];
+      const floorTrs = [...document.querySelectorAll("#floor-rows tr")];
+      if (floorTrs.length > 0) {
+        floorTrs.forEach((tr) => {
+          const inp = tr.querySelectorAll("input");
+          const fName = inp[0].value || "Floor";
+          const fArea = +inp[1].value || 0;
+          const fRate = +inp[2].value || 0;
+          const fAge = +inp[3].value || 0;
+          const fLife = Math.max(1, +inp[4].value || 60);
+          const fRcn = Math.round(fArea * fRate);
+          const fDep = Math.min(90, Math.round((fAge / fLife) * 0.9 * 10000) / 100);
+          const fNet = fRcn > 0 ? Math.round(Math.max(fRcn * (1 - fDep / 100), fRcn * 0.1)) : 0;
+          rcn += fRcn;
+          drc += fNet;
+          tr.querySelector(".floor-net").textContent = formatINR(fNet);
+          computedFloors.push({ name: fName, area_sqft: fArea, repl_rate: fRate, age_yrs: fAge, total_life_yrs: fLife, repl_cost_inr: fRcn, depr_pct: fDep, net_value_inr: fNet });
+        });
+        depPct = rcn > 0 ? Math.round(((rcn - drc) / rcn) * 10000) / 100 : 0;
+      } else {
+        rcn = bua * repl;
+        depPct = Math.min(90, Math.round((age / Math.max(1, life)) * 0.9 * 10000) / 100);
+        drc = rcn > 0 ? Math.max(rcn * (1 - depPct / 100), rcn * 0.1) : 0;
+      }
       let fmv = Math.round(landFmv + drc + amenities + services);
 
       if (tenure && tenure.blockVal) {
@@ -917,9 +972,22 @@
 
       const spread = mvr > 0 ? Math.round((rate / mvr) * 10) / 10 : 0;
       const mvrRequired = mvr > 0 && rate > 1.5 * mvr && !(tenure && tenure.blockVal);
+      const govtComposite = mvrVal + drc + amenities + services;
+      const var20Pct = govtComposite > 0 ? Math.round(((fmv - govtComposite) / govtComposite) * 10000) / 100 : 0;
+      const isDualTier = fmv > 50000000;
+      const isVar20 = govtComposite > 0 && Math.abs(var20Pct) >= 20;
 
       document.getElementById("lb-meta").innerHTML =
-        `Normalized Land Area: <strong>${sqft.toLocaleString("en-IN")} Sq.Ft.</strong> (${(sqft / 435.6).toFixed(2)} Decimals) | Building Depreciation: <strong>${depPct}%</strong>`;
+        `Adopted Land (min Deed vs Actual): <strong>${sqft.toLocaleString("en-IN")} Sq.Ft.</strong> (${(sqft / 435.6).toFixed(2)} Decimals) | Building Depreciation: <strong>${depPct}%</strong> | Guideline Variance: <strong>${var20Pct}%</strong>`;
+
+      const dtPanel = document.getElementById("dual-tier-panel");
+      dtPanel.classList.toggle("hidden", !isDualTier && !isVar20);
+      if (isDualTier || isVar20) {
+        const flags = [];
+        if (isDualTier) flags.push("HIGH-VALUE (>₹5 Cr) DUAL-TIER");
+        if (isVar20) flags.push(`GUIDELINE VARIANCE ${var20Pct}% (≥20%)`);
+        document.getElementById("dual-tier-title").textContent = flags.join(" • ");
+      }
 
       const defPanel = document.getElementById("mvr-defense-panel");
       defPanel.classList.toggle("hidden", !mvrRequired);
@@ -950,7 +1018,8 @@
         state, tenureKey, tenureStatus: tenure ? tenure.status : "ELIGIBLE",
         valBlocked: Boolean(tenure && tenure.blockVal),
         expBlocked: Boolean(tenure && tenure.blockExp && !sptExempt),
-        sqft, area, unit, rate, mvr, govtBldg, amenities, services, bua, repl, age, life,
+        sqft, area, actualArea, unit, rate, mvr, govtBldg, amenities, services, bua, repl, age, life,
+        computedFloors, var20Pct, isDualTier,
         landFmv, mvrVal, rcn, drc, depPct, fmv, realPct, distPct: effDistPct, spread, mvrRequired,
       };
       updateDscGate();
@@ -1080,6 +1149,20 @@
       return activeRefNo;
     }
 
+    function addFloorRow(name = "Ground Floor", area = 1450, rate = 1800, age = 6, life = 60) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" value="${name}" oninput="calcLBLocal()" /></td>
+        <td><input type="number" value="${area}" oninput="calcLBLocal()" /></td>
+        <td><input type="number" value="${rate}" oninput="calcLBLocal()" /></td>
+        <td><input type="number" value="${age}" oninput="calcLBLocal()" /></td>
+        <td><input type="number" value="${life}" oninput="calcLBLocal()" /></td>
+        <td class="floor-net">₹0</td>
+        <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcLBLocal();">✕</button></td>`;
+      document.getElementById("floor-rows").appendChild(tr);
+      calcLBLocal();
+    }
+
     async function saveLBToApi() {
       const ref = await requireAssignment();
       if (!ref) return;
@@ -1090,6 +1173,7 @@
         jharkhand_tenure: document.getElementById("lb-jh-tenure").value,
         spt_exemption_uploaded: document.getElementById("lb-spt-exempt").checked,
         land_area: +document.getElementById("lb-area").value,
+        actual_land_area: +document.getElementById("lb-actual-area").value,
         land_unit: document.getElementById("lb-unit").value,
         custom_laggi_hath: document.getElementById("lb-unit").value === "CUSTOM_LAGGI" ? +document.getElementById("lb-laggi").value : null,
         adopted_land_rate_sqft: +document.getElementById("lb-rate").value,
@@ -1098,6 +1182,7 @@
         replacement_rate_sqft: +document.getElementById("lb-repl").value,
         building_age_yrs: +document.getElementById("lb-age").value,
         total_life_yrs: +document.getElementById("lb-life").value,
+        floors: lastWaterfall.computedFloors && lastWaterfall.computedFloors.length > 0 ? lastWaterfall.computedFloors : null,
         part_d_amenities_inr: +document.getElementById("lb-amenities").value,
         part_e_services_inr: +document.getElementById("lb-services").value,
         govt_building_value_inr: +document.getElementById("lb-govt-bldg").value,
@@ -1108,6 +1193,11 @@
           witness_2: document.getElementById("w2").value,
           witness_3: document.getElementById("w3").value,
           portal_comps: document.getElementById("mvr-comps").value,
+        },
+        sarfaesi_and_dual_tier: {
+          sarfaesi_compliant: document.getElementById("dt-sarfaesi").value,
+          entire_land_mortgaged: document.getElementById("dt-entire").value,
+          variance_20pct_justification: document.getElementById("dt-var20").value,
         },
         property_metadata: {
           mouza: document.getElementById("meta-mouza").value,
@@ -1306,8 +1396,18 @@
             <tr><td>South</td><td>${document.getElementById("bnd-s").value}</td></tr>
             <tr><td>East</td><td>${document.getElementById("bnd-e").value}</td></tr>
             <tr><td>West</td><td>${document.getElementById("bnd-w").value}</td></tr>
-            <tr><td><strong>Land Extent</strong></td><td>${w.area} (${w.unit}) = <strong>${w.sqft.toLocaleString("en-IN")} Sq.Ft.</strong> (${(w.sqft / 435.6).toFixed(2)} Decimals)</td></tr>
+            <tr><td><strong>Land Extent (Least of Deed vs Actual)</strong></td><td>Deed: ${w.area} | Actual: ${w.actualArea} (${w.unit}) → Adopted: <strong>${w.sqft.toLocaleString("en-IN")} Sq.Ft.</strong> (${(w.sqft / 435.6).toFixed(2)} Decimals)</td></tr>
             <tr><td><strong>Building Specs</strong></td><td>BUA: ${w.bua.toLocaleString("en-IN")} Sq.Ft. | Age: ${w.age} Yrs | Economic Life: ${w.life} Yrs | Depreciation: ${w.depPct}%</td></tr>
+          </table>
+          ${(w.computedFloors && w.computedFloors.length > 0) ? `
+          <table style="margin-top:0.5rem; font-size:0.76rem;">
+            <tr><th>Floor (Clause 14B)</th><th>Area (Sq.Ft.)</th><th>Repl. Rate</th><th>RCN (₹)</th><th>Depr %</th><th>Net DRC (₹)</th></tr>
+            ${w.computedFloors.map(f => `<tr><td>${f.name}</td><td>${f.area_sqft}</td><td>${formatINR(f.repl_rate)}</td><td>${formatINR(f.repl_cost_inr)}</td><td>${f.depr_pct}%</td><td><strong>${formatINR(f.net_value_inr)}</strong></td></tr>`).join("")}
+          </table>` : ""}
+          <table style="margin-top:0.5rem; font-size:0.76rem;">
+            <tr><td><strong>SARFAESI Compliant</strong></td><td>${document.getElementById("dt-sarfaesi").value}</td></tr>
+            <tr><td><strong>Entire Land Mortgaged</strong></td><td>${document.getElementById("dt-entire").value}</td></tr>
+            <tr><td><strong>Guideline Variance (${w.var20Pct}%)</strong></td><td>${document.getElementById("dt-var20").value || (Math.abs(w.var20Pct) >= 20 ? "Justification required (≥20%)" : "Within 20%")}</td></tr>
           </table>
         </div>
 
@@ -1355,7 +1455,7 @@
             <tr><td>XI</td><td>Caveats &amp; disclaimers</td><td>Does not certify legal/marketable title; relies on site identification.</td></tr>
           </table>
           <div style="padding:0.6rem; border:1px solid #0f233c; border-radius:6px; font-size:0.78rem; background:#f8fafc;">
-            <strong>DIGITALLY SIGNED (USB CLASS-3 DSC)</strong> • Standard: PAdES-BES-SHA256 • Compliance Gate: LOE Verified | Geo-Tags Verified
+            <strong>DIGITALLY SIGNED (USB CLASS-3 DSC)</strong> • Standard: PAdES-BES-SHA256 • Audit Ref: VALENG-SHA256-${(activeRefNo || "DRAFT").replace(/[^A-Z0-9]/gi, "").slice(0, 12)} • LOE &amp; Geo-Tags Verified
           </div>
         </div>
 

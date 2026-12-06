@@ -7,6 +7,7 @@ BCC 1-3 Stage Certification, IS-516 NDT, and Profile-Driven Bank Audit Complianc
 import os
 import json
 import uuid
+import hashlib
 import sqlite3
 import datetime
 from typing import List, Dict, Optional, Any
@@ -146,6 +147,7 @@ class ValuationPayload(BaseModel):
     jharkhand_tenure: str = "CHHAPARBANDI_FREEHOLD"
     spt_exemption_uploaded: bool = False
     land_area: float = Field(gt=0)
+    actual_land_area: Optional[float] = None
     land_unit: str = "DECIMAL_BIHAR"
     custom_laggi_hath: Optional[float] = None
     adopted_land_rate_sqft: float = Field(ge=0)
@@ -154,6 +156,7 @@ class ValuationPayload(BaseModel):
     replacement_rate_sqft: float = Field(ge=0)
     building_age_yrs: int = Field(ge=0)
     total_life_yrs: int = Field(default=60, gt=0)
+    floors: Optional[List[Dict[str, Any]]] = None
     part_d_amenities_inr: float = Field(default=0.0, ge=0)
     part_e_services_inr: float = Field(default=0.0, ge=0)
     govt_building_value_inr: float = Field(default=0.0, ge=0)
@@ -164,6 +167,7 @@ class ValuationPayload(BaseModel):
     gps_verified: bool = True
     sha256_photos_count: int = 4
     mvr_audit_defense: Optional[Dict[str, Any]] = None
+    sarfaesi_and_dual_tier: Optional[Dict[str, Any]] = None
     property_metadata: Optional[Dict[str, Any]] = None
 
 
@@ -297,6 +301,15 @@ def run_lb_valuation(ref_no: str, payload: ValuationPayload):
             payload.land_unit,
             custom_laggi_hath=payload.custom_laggi_hath,
         )
+        actual_sqft = (
+            normalize_land_to_sqft(
+                payload.actual_land_area,
+                payload.land_unit,
+                custom_laggi_hath=payload.custom_laggi_hath,
+            )
+            if payload.actual_land_area is not None
+            else None
+        )
         result = compute_real_estate_waterfall(
             land_area_sqft=sqft,
             adopted_land_rate_sqft=payload.adopted_land_rate_sqft,
@@ -315,6 +328,8 @@ def run_lb_valuation(ref_no: str, payload: ValuationPayload):
             asset_cap_inr=profile.get("asset_cap_inr"),
             state=payload.state,
             jharkhand_tenure=payload.jharkhand_tenure,
+            actual_land_area_sqft=actual_sqft,
+            floors=payload.floors,
         )
         if result.get("export_blocked") and payload.spt_exemption_uploaded:
             result["export_blocked"] = False
@@ -323,7 +338,7 @@ def run_lb_valuation(ref_no: str, payload: ValuationPayload):
             "state": payload.state.upper(),
             "jharkhand_tenure": payload.jharkhand_tenure,
             "spt_exemption_uploaded": payload.spt_exemption_uploaded,
-            "normalized_land_sqft": sqft,
+            "normalized_land_sqft": result["adopted_land_sqft"],
             "land_unit": payload.land_unit,
             "custom_laggi_hath": payload.custom_laggi_hath,
             "realizable_pct_used": r_pct,
@@ -331,6 +346,7 @@ def run_lb_valuation(ref_no: str, payload: ValuationPayload):
             "gps_verified": payload.gps_verified,
             "sha256_photos_count": payload.sha256_photos_count,
             "mvr_audit_defense": payload.mvr_audit_defense or {},
+            "sarfaesi_and_dual_tier": payload.sarfaesi_and_dual_tier or {},
             "property_metadata": payload.property_metadata or {},
             **result,
         }
@@ -432,9 +448,20 @@ def quad_standard_gate_and_dsc_lock(ref_no: str, signer_name: str = "Anahat Vikr
             signer_name=signer_name,
             reason=f"Statutory & Bank Valuation Sign-Off ({ref_no})",
         )
+        audit_hash_id = "VALENG-SHA256-" + hashlib.sha256(
+            json.dumps(
+                {
+                    "ref": ref_no,
+                    "fmv": (lb or {}).get("total_fmv_inr", 0),
+                    "ts": ts,
+                },
+                sort_keys=True,
+            ).encode("utf-8")
+        ).hexdigest()[:20].upper()
         return {
             "status": "READY_FOR_USB_CLASS3_DSC_SIGNING",
             "ref_no": ref_no,
+            "audit_hash_id": audit_hash_id,
             "qr_verify_url": f"https://verify.valuenexus.in/r/{qr_hash}",
             "dsc_envelope": envelope,
             "canonical_merge_payload": updated,
