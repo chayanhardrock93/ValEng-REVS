@@ -1,6 +1,6 @@
-# ValueNexus Pro — Unified Banking Tech & Valuation ERP
+# ValEng REV — Immovable Property & Banking Valuation ERP
 
-Runnable starter implementation of the **ValueNexus Pro** Valuation ERP & Banking Technical Suite.
+Runnable implementation of **ValEng REV** (formerly ValueNexus Pro) — Immovable Property, Bihar/Jharkhand Regional Land Units, CPWD Quantity Vetting, BCC Stage Certification, IS-516 NDT, and IBA Bank A4 Report Engine.
 
 ## Structure
 - `backend/engines.py` — Deterministic math kernel (28-state land unit normalization, IVS 400 L&B waterfall, CPWD DSR/PAR vetting, BCC 1–3 stage certification, IS-516 NDT UPV grading, IVS 200 SFA DCF).

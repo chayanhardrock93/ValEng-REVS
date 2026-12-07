@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VALUENEXUS PRO V2.4 — Immovable Property &amp; Banking ERP</title>
+  <title>ValEng REV — Immovable Property &amp; Banking Valuation ERP</title>
   <style>
     :root {
       --shellBg: #ffffff;
@@ -398,8 +398,8 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>VALUENEXUS PRO V2.4 — Immovable Property &amp; Banking ERP</h1>
-        <p>IBBI Rules 2017 (L&amp;B) • IBA Standard Format • Income-Tax Act 2025 (Sec. 514 / Form 170) • Bihar &amp; Jharkhand CNT/SPT • CPWD &amp; IS-516 NDT</p>
+        <h1>ValEng REV — Immovable Property &amp; Banking Valuation ERP</h1>
+        <p>ValEng REV Software • IBBI Rules 2017 (L&amp;B) • IBA &amp; Format-A/1 • Income-Tax Act 2025 (Sec. 514) • Bihar &amp; Jharkhand CNT/SPT • CPWD &amp; IS-516 NDT</p>
       </div>
       <div class="header-actions">
         <span class="pill" id="wall-pill">CHINESE WALL: VERIFIED CLEAR</span>
@@ -609,6 +609,18 @@
             </div>
           </div>
 
+          <!-- Market Rate Confidence Scorecard (0-5 Pts) -->
+          <div class="card">
+            <h3>Market Rate Confidence Scorecard (<span id="conf-badge">5/5 Pts — HIGH CONFIDENCE</span>)</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.4rem;">
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Minimum 3 local / project comparables verified</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Tight price dispersion (≤15% spread)</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Anchored by SRO Sale Deed / e-Nibandhan extract</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Property area verified from Deed &amp; Plan</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Independent physical access &amp; demarcation</label>
+            </div>
+          </div>
+
           <!-- Part II & Part III Metadata -->
           <div class="card">
             <h3>Part II &amp; III — Revenue, Boundaries &amp; Building Specs</h3>
@@ -636,6 +648,7 @@
             <div class="wf-row"><span>Insurable Value (RCN):</span><span class="val" id="wf-rcn">₹0</span></div>
             <div class="wf-row"><span>Govt. MVR Benchmark:</span><span class="val" id="wf-mvr">₹0</span></div>
             <div class="wf-row"><span>IT Sec. 514 Indexed (CII 363):</span><span class="val" id="wf-cii">₹0</span></div>
+            <div class="wf-row"><span>Confidence Scorecard:</span><span class="val" id="wf-conf">5/5 Pts (HIGH)</span></div>
           </div>
           <div id="cap-warning-box" class="cap-warning hidden"></div>
           <div style="display:flex; flex-direction:column; gap:0.55rem;">
@@ -1014,12 +1027,17 @@
         capBox.classList.add("hidden");
       }
 
+      const confScore = [...document.querySelectorAll(".conf-chk")].filter((c) => c.checked).length;
+      const confTier = confScore >= 4 ? "HIGH CONFIDENCE" : (confScore >= 2 ? "MODERATE CONFIDENCE" : "LOW CONFIDENCE");
+      document.getElementById("conf-badge").textContent = `${confScore}/5 Pts — ${confTier}`;
+      document.getElementById("wf-conf").textContent = `${confScore}/5 Pts (${confTier.split(" ")[0]})`;
+
       lastWaterfall = {
         state, tenureKey, tenureStatus: tenure ? tenure.status : "ELIGIBLE",
         valBlocked: Boolean(tenure && tenure.blockVal),
         expBlocked: Boolean(tenure && tenure.blockExp && !sptExempt),
         sqft, area, actualArea, unit, rate, mvr, govtBldg, amenities, services, bua, repl, age, life,
-        computedFloors, var20Pct, isDualTier,
+        computedFloors, var20Pct, isDualTier, confScore, confTier,
         landFmv, mvrVal, rcn, drc, depPct, fmv, realPct, distPct: effDistPct, spread, mvrRequired,
       };
       updateDscGate();
@@ -1354,31 +1372,50 @@
 
       document.getElementById("a4-content").innerHTML = `
         <div class="a4-page">
-          <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f233c; padding-bottom:0.5rem; margin-bottom:0.75rem;">
+          <div style="background:linear-gradient(135deg,#0f294a 0%,#1e3a8a 100%); color:#fff; padding:10px 14px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <div>
-              <strong style="font-size:1.05rem; color:#0f233c;">ANAHAT VIKRAM &amp; CO.</strong><br/>
-              <span style="font-size:0.76rem; color:#475569;">Registered Valuer (IBBI / IT Act Sec. 514 Reg: CAT-01-257/21-22) • Chartered Engineer (IEI)</span><br/>
-              <span style="font-size:0.76rem; color:#0f233c; font-weight:700;">Empanelled Valuer: ${bank.name}</span>
+              <strong style="font-size:1.05rem;">VALENG ENGINEERING SERVICES (OPC) PVT. LTD. — ValEng REV</strong><br/>
+              <span style="font-size:0.74rem; color:#cbd5e1;">Anahat Vikram • Registered Valuer (IBBI / IT Sec. 514: CAT-01-257/21-22) • C.Eng (I) • FIV</span><br/>
+              <span style="display:inline-block; background:#0d9488; color:#fff; font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:4px; margin-top:4px;">
+                ${w.confTier} (${w.confScore}/5 Pts) • ${bank.name}
+              </span>
             </div>
-            <div style="text-align:right; font-size:0.78rem;">
+            <div style="text-align:right; font-size:0.76rem;">
               <strong>Ref. No.:</strong> ${activeRefNo || "DRAFT-PREVIEW"}<br/>
               <strong>Report Date:</strong> ${new Date().toLocaleDateString("en-IN")}<br/>
-              <strong>State Regime:</strong> ${w.state} (${w.tenureStatus})
+              <strong>GPS:</strong> ${gps}
             </div>
           </div>
+
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px;">
+            <div style="border:1px solid #cbd5e1; border-top:3px solid #0d9488; background:#f0fdfa; padding:7px; border-radius:5px;">
+              <div style="font-size:0.68rem; font-weight:700; color:#0f294a;">FAIR MARKET VALUE (100%)</div>
+              <div style="font-size:0.98rem; font-weight:800; color:#0f294a;">${formatINR(w.fmv)}</div>
+              <div style="font-size:0.65rem; color:#475569;">${amountInIndianWords(w.fmv)}</div>
+            </div>
+            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:7px; border-radius:5px;">
+              <div style="font-size:0.68rem; font-weight:700; color:#0f294a;">REALISABLE (${w.realPct ?? "N/A"}%)</div>
+              <div style="font-size:0.95rem; font-weight:800;">${realAmt !== null ? formatINR(realAmt) : "N/A"}</div>
+              <div style="font-size:0.65rem; color:#475569;">Orderly Sale Benchmark</div>
+            </div>
+            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:7px; border-radius:5px;">
+              <div style="font-size:0.68rem; font-weight:700; color:#0f294a;">DISTRESS (${w.distPct ?? "N/A"}%)</div>
+              <div style="font-size:0.95rem; font-weight:800;">${distAmt !== null ? formatINR(distAmt) : "N/A"}</div>
+              <div style="font-size:0.65rem; color:#475569;">Forced Liquidation</div>
+            </div>
+            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:7px; border-radius:5px;">
+              <div style="font-size:0.68rem; font-weight:700; color:#0f294a;">GOVT. GUIDELINE / MVR</div>
+              <div style="font-size:0.95rem; font-weight:800;">${formatINR(w.mvrVal)}</div>
+              <div style="font-size:0.65rem; color:#475569;">MVR Spread: ${w.spread}× | RCN: ${formatINR(w.rcn)}</div>
+            </div>
+          </div>
+
           <h2>PAGE 1 — EXECUTIVE SUMMARY &amp; PART I (OWNERSHIP)</h2>
-          <table>
-            <tr><th>Valuation Tier / Benchmark</th><th>Basis</th><th>Assessed Amount (₹)</th><th>Amount in Words (Indian Rupees)</th></tr>
-            <tr><td><strong>Fair Market Value (FMV)</strong></td><td>100%</td><td><strong>${formatINR(w.fmv)}</strong></td><td>${amountInIndianWords(w.fmv)}</td></tr>
-            <tr><td>Realizable Value (RV)</td><td>${w.realPct ?? "N/A"}%</td><td>${realAmt !== null ? formatINR(realAmt) : "N/A"}</td><td>${realAmt !== null ? amountInIndianWords(realAmt) : "—"}</td></tr>
-            <tr><td>Distress / Forced Sale Value (DV)</td><td>${w.distPct ?? "N/A"}%</td><td>${distAmt !== null ? formatINR(distAmt) : "N/A"}</td><td>${distAmt !== null ? amountInIndianWords(distAmt) : "—"}</td></tr>
-            <tr><td>Insurable Value (Building RCN Only)</td><td>100% RCN</td><td>${formatINR(w.rcn)}</td><td>${amountInIndianWords(w.rcn)}</td></tr>
-            <tr><td>Govt. MVR Circle Benchmark</td><td>Statutory</td><td>${formatINR(w.mvrVal)}</td><td>${amountInIndianWords(w.mvrVal)}</td></tr>
-          </table>
           <table>
             <tr><td><strong>Bank / Statutory Profile</strong></td><td>${bank.name}</td></tr>
             <tr><td><strong>Borrower / Applicant Name</strong></td><td>${borrower}</td></tr>
-            <tr><td><strong>Revenue / Cadastral Identifiers</strong></td><td>${khata}</td></tr>
+            <tr><td><strong>Revenue / Cadastral Identifiers</strong></td><td>${khata} (${w.state} — ${w.tenureStatus})</td></tr>
+            <tr><td><strong>Market Rate Confidence</strong></td><td><strong>${w.confScore}/5 Pts (${w.confTier})</strong></td></tr>
           </table>
         </div>
 
@@ -1460,14 +1497,17 @@
         </div>
 
         <div class="a4-page">
-          <h2>PAGE 5+ — VISUAL &amp; STATUTORY EVIDENCE ANNEXURES</h2>
-          <p style="font-size:0.78rem; margin-bottom:0.55rem;"><strong>Enclosures:</strong> 1. Google Earth location (${gps}) • 2. Geotagged site photos • 3. Govt. MVR Revision Notification • 4. Stamp Act per-decimal rate.</p>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; font-size:0.78rem;">
-            <div style="border:1px dashed #94a3b8; padding:0.75rem; border-radius:6px;"><strong>[GEO-TAGGED PHOTO 01]</strong><br/>Front Elevation with Owner &amp; Valuer (${gps})</div>
-            <div style="border:1px dashed #94a3b8; padding:0.75rem; border-radius:6px;"><strong>[GEO-TAGGED PHOTO 02]</strong><br/>Approach Road &amp; Neighborhood Frontage</div>
-            <div style="border:1px dashed #94a3b8; padding:0.75rem; border-radius:6px;"><strong>[GOOGLE EARTH &amp; MAPS POLYGON]</strong><br/>Satellite Boundary &amp; Landmark Proximity</div>
-            <div style="border:1px dashed #94a3b8; padding:0.75rem; border-radius:6px;"><strong>[MVR &amp; PORTAL COMPS]</strong><br/>e-Nibandhan / Jharbhoomi MVR + 99acres / Housing.com</div>
+          <h2>PAGE 5+ — 13(D) GEO-TAGGED PHOTOGRAPHS (6 NOS.) &amp; ANNEXURE-III / XIV</h2>
+          <p style="font-size:0.76rem; margin-bottom:0.5rem;"><strong>Enclosures:</strong> Annexure-III (Declaration-cum-Undertaking) • Annexure-XIV (Model Code of Conduct) • Google Earth (${gps}) • e-Nibandhan / Jharbhoomi MVR Extract.</p>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; font-size:0.74rem;">
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>1. Front Elevation</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>2. Approach Road</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>3. Valuer Selfie at Site</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>4. Owner / Borrower at Site</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>5. Internal Rooms &amp; Finishes</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>6. Neighbourhood / Boundary</strong><br/>GPS: ${gps}</div>
           </div>
+          <p style="font-size:0.72rem; color:#475569; margin-top:0.6rem;">Generated by <strong>ValEng REV Software</strong> • ValEng Engineering Services (OPC) Pvt. Ltd.</p>
         </div>`;
       document.getElementById("a4-modal").classList.remove("hidden");
     }
