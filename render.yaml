@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: valuenexus-pro
+    name: valeng-revs
     runtime: docker
     plan: starter
     healthCheckPath: /api/v1/health

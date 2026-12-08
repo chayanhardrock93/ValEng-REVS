@@ -1,6 +1,6 @@
-# ValEng REV — Immovable Property & Banking Valuation ERP
+# ValEng REVS — Immovable Property & IBA Bank Valuation ERP
 
-Runnable implementation of **ValEng REV** (formerly ValueNexus Pro) — Immovable Property, Bihar/Jharkhand Regional Land Units, CPWD Quantity Vetting, BCC Stage Certification, IS-516 NDT, and IBA Bank A4 Report Engine.
+Runnable implementation of **ValEng REVS** — Immovable Property (IVS 400), IBA Format-A & Format-A/1 (> ₹5 Cr), Bihar/Jharkhand Regional Land Units, CPWD Quantity Vetting, BCC Stage Certification, IS-516 NDT, and Final-Submission A4 PDF Engine.
 
 ## Structure
 - `backend/engines.py` — Deterministic math kernel (28-state land unit normalization, IVS 400 L&B waterfall, CPWD DSR/PAR vetting, BCC 1–3 stage certification, IS-516 NDT UPV grading, IVS 200 SFA DCF).

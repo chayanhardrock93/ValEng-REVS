@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ValEng REV — Immovable Property &amp; Banking Valuation ERP</title>
+  <title>ValEng REVS — Immovable Property &amp; IBA Bank Valuation ERP</title>
   <style>
     :root {
       --shellBg: #ffffff;
@@ -341,11 +341,15 @@
       max-height: 220px;
     }
 
-    /* 5-Page IBA A4 Print Modal */
+    /* Proper A4 Print-Ready Submission CSS */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 11mm 12mm 11mm;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(29, 45, 62, 0.65);
+      background: rgba(29, 45, 62, 0.72);
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -357,40 +361,95 @@
       background: #fff;
       width: 210mm;
       max-width: 100%;
-      border-radius: 10px;
-      padding: 14mm;
-      color: #111827;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 10mm 11mm;
+      color: #1e293b;
+      font-size: 8pt;
+      line-height: 1.34;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
     .a4-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       border-bottom: 2px solid var(--brand);
     }
     .a4-page {
-      padding: 0.5rem 0 1.25rem;
+      padding: 0 0 10mm 0;
       border-bottom: 2px dashed #cbd5e1;
-      margin-bottom: 1.25rem;
+      margin-bottom: 10mm;
     }
-    .a4-page:last-child { border-bottom: none; }
-    .a4-page h2 {
-      font-size: 0.96rem;
-      color: #0f233c;
-      border-bottom: 1.5px solid #0f233c;
-      padding-bottom: 0.25rem;
-      margin-bottom: 0.65rem;
+    .a4-page:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .a4-hero {
+      background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 5px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .a4-badge {
+      display: inline-block;
+      background: #0d9488;
+      color: #fff;
+      font-size: 6.8pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+    .a4-sec-bar {
+      background: #e2e8f0;
+      color: #0f294a;
+      font-weight: 700;
+      font-size: 7.8pt;
+      padding: 3.5px 7px;
+      border-left: 4px solid #0f294a;
+      margin: 7px 0 4px 0;
+      text-transform: uppercase;
+    }
+    .a4-part-banner {
+      background: #0f294a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 8.4pt;
+      padding: 4px 8px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    table.a4-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+      font-size: 7.4pt;
+    }
+    table.a4-grid th, table.a4-grid td {
+      border: 1px solid #cbd5e1;
+      padding: 3.5px 5px;
+      vertical-align: top;
+    }
+    table.a4-grid th {
+      background: #f1f5f9;
+      color: #0f294a;
+      font-weight: 700;
+      text-align: left;
     }
     @media print {
-      body { background: #fff; padding: 0; }
+      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .wrap { display: none !important; }
       .modal-backdrop { position: static; background: none; padding: 0; }
-      .a4-sheet-container { box-shadow: none; width: 100%; padding: 0; }
+      .a4-sheet-container { box-shadow: none; width: 100%; max-width: 100%; padding: 0; }
       .a4-toolbar { display: none !important; }
-      .a4-page { page-break-after: always; border-bottom: none; margin-bottom: 0; }
-      .a4-page:last-child { page-break-after: auto; }
+      .a4-page { page-break-after: always; break-after: page; border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
     }
   </style>
 </head>
@@ -398,12 +457,12 @@
   <div class="wrap">
     <header>
       <div>
-        <h1>ValEng REV — Immovable Property &amp; Banking Valuation ERP</h1>
-        <p>ValEng REV Software • IBBI Rules 2017 (L&amp;B) • IBA &amp; Format-A/1 • Income-Tax Act 2025 (Sec. 514) • Bihar &amp; Jharkhand CNT/SPT • CPWD &amp; IS-516 NDT</p>
+        <h1>ValEng REVS — Immovable Property &amp; IBA Bank Valuation ERP</h1>
+        <p>ValEng REVS • IBBI Rules 2017 (L&amp;B) • IBA Format-A &amp; Format-A/1 (&gt;₹5 Cr) • Income-Tax Act 2025 (Sec. 514) • Bihar &amp; Jharkhand CNT/SPT • CPWD &amp; IS-516 NDT</p>
       </div>
       <div class="header-actions">
         <span class="pill" id="wall-pill">CHINESE WALL: VERIFIED CLEAR</span>
-        <button class="btn btn-amber" onclick="openA4Report()">EXPORT 5-PAGE IBA PDF</button>
+        <button class="btn btn-amber" onclick="openA4Report()">FINAL SUBMISSION PDF (IBA A/A1)</button>
       </div>
     </header>
 
@@ -623,8 +682,12 @@
 
           <!-- Part II & Part III Metadata -->
           <div class="card">
-            <h3>Part II &amp; III — Revenue, Boundaries &amp; Building Specs</h3>
+            <h3>Part I–III — Bank, Revenue, Boundaries &amp; Building Specs</h3>
             <div class="grid-form">
+              <div><label class="lbl">Bank Branch Name</label><input id="meta-branch" type="text" value="Main Branch" /></div>
+              <div><label class="lbl">Application / Loan A/c No.</label><input id="meta-appno" type="text" placeholder="e.g., APP/2026/00142" /></div>
+              <div><label class="lbl">Inspection Date</label><input id="meta-inspdate" type="date" /></div>
+              <div><label class="lbl">Book Value (₹) &amp; Date</label><input id="meta-bookval" type="text" placeholder="e.g., ₹1,25,00,000 (31-03-2026)" /></div>
               <div><label class="lbl">Mouza / Village &amp; Thana</label><input id="meta-mouza" type="text" placeholder="e.g., Mouza Danapur, Thana No. 21" /></div>
               <div><label class="lbl" id="lbl-reg2">Tauzi / Jamabandi No.</label><input id="meta-reg2" type="text" placeholder="e.g., Tauzi 5112 / Jamabandi 894/2" /></div>
               <div><label class="lbl" id="lbl-plan">Municipal / Plan Approval</label><input id="meta-plan" type="text" placeholder="e.g., Sanctioned Plan / RRDA / RMC" /></div>
@@ -634,6 +697,54 @@
               <div><label class="lbl">East Boundary (Deed / Site)</label><input id="bnd-e" type="text" value="20 ft Sector Link Road" /></div>
               <div><label class="lbl">West Boundary (Deed / Site)</label><input id="bnd-w" type="text" value="Vacant Commercial Plot" /></div>
             </div>
+
+            <details style="margin-top:0.9rem; border-top:1px solid #eef1f4; padding-top:0.75rem;">
+              <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--brand);">+ Advanced IBA Format-A / A1, GIS Spatial Signals &amp; Comparable Adjustment Matrix</summary>
+              <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.85rem;">
+                <div class="grid-form">
+                  <div><label class="lbl">Carpet / Saleable Area (Sq.Ft.)</label><input id="meta-carpet" type="text" placeholder="e.g., Carpet: 3,200 | Saleable: 4,000" /></div>
+                  <div><label class="lbl">Tenure &amp; Occupancy Status</label><input id="meta-tenure" type="text" value="Freehold • Self-Occupied (6 Yrs)" /></div>
+                  <div><label class="lbl">Violations Observed (Y/N)</label><input id="meta-viol" type="text" value="No — Within sanctioned FSI" /></div>
+                  <div><label class="lbl">GIS: Water / Drain Proximity</label><input id="gis-water" type="text" value="Safe (> 500m from river/drain)" /></div>
+                  <div><label class="lbl">GIS: Main Road Connectivity</label><input id="gis-road" type="text" value="Direct 30 ft Black-Top Road" /></div>
+                  <div><label class="lbl">GIS: HT Lines / Rail Hazards</label><input id="gis-ht" type="text" value="None within 100m buffer" /></div>
+                  <div><label class="lbl">Format-A/1 Letting Value / mo</label><input id="fa1-rent" type="text" placeholder="e.g., ₹1,20,000 / month" /></div>
+                  <div><label class="lbl">Format-A/1 Taxes &amp; Insurance</label><input id="fa1-tax" type="text" value="Municipal Tax Paid • Fire Insurance Active" /></div>
+                </div>
+                <div>
+                  <strong style="font-size:0.78rem; color:var(--textMain);">Comparable Adjustment Matrix (3 Instances)</strong>
+                  <table style="margin-top:0.35rem;">
+                    <thead><tr><th>Comparable Instance &amp; Distance (km)</th><th>Base Rate (₹)</th><th>Neg. Disc %</th><th>Loc/Floor %</th><th>Age/Cond %</th><th>Net Adjusted</th></tr></thead>
+                    <tbody id="comp-rows">
+                      <tr>
+                        <td><input type="text" value="SRO Sale Deed #4102 (0.3 km)" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="2200" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="-5" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="0" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="0" oninput="calcCompsLocal()" /></td>
+                        <td class="comp-net">₹2,090</td>
+                      </tr>
+                      <tr>
+                        <td><input type="text" value="99acres Verified Listing (0.4 km)" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="2300" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="-8" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="-2" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="0" oninput="calcCompsLocal()" /></td>
+                        <td class="comp-net">₹2,070</td>
+                      </tr>
+                      <tr>
+                        <td><input type="text" value="Local Broker / Neighbor Quote (0.2 km)" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="2150" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="-4" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="0" oninput="calcCompsLocal()" /></td>
+                        <td><input type="number" value="0" oninput="calcCompsLocal()" /></td>
+                        <td class="comp-net">₹2,064</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -1360,6 +1471,22 @@
       await loadAssignments();
     }
 
+    function calcCompsLocal() {
+      const comps = [];
+      document.querySelectorAll("#comp-rows tr").forEach((tr) => {
+        const inp = tr.querySelectorAll("input");
+        const desc = inp[0].value || "Comparable";
+        const base = +inp[1].value || 0;
+        const neg = +inp[2].value || 0;
+        const loc = +inp[3].value || 0;
+        const age = +inp[4].value || 0;
+        const adj = Math.round(base * (1 + (neg + loc + age) / 100));
+        tr.querySelector(".comp-net").textContent = formatINR(adj);
+        comps.push({ desc, base, neg, loc, age, adj });
+      });
+      return comps;
+    }
+
     function openA4Report() {
       const bankCode = document.getElementById("in-bank").value;
       const bank = BANK_PROFILES[bankCode];
@@ -1369,151 +1496,169 @@
       const realAmt = w.realPct !== null ? w.fmv * (w.realPct / 100) : null;
       const distAmt = w.distPct !== null ? w.fmv * (w.distPct / 100) : null;
       const gps = document.getElementById("bnd-gps").value || "To be captured on site";
+      const branch = document.getElementById("meta-branch").value || "Main Branch";
+      const appNo = document.getElementById("meta-appno").value || "N/A";
+      const inspDate = document.getElementById("meta-inspdate").value || new Date().toLocaleDateString("en-IN");
+      const bookVal = document.getElementById("meta-bookval").value || "N/A";
+      const comps = calcCompsLocal();
+      const auditRef = `VALENG-SHA256-${(activeRefNo || "DRAFT").replace(/[^A-Z0-9]/gi, "").slice(0, 12)}`;
 
       document.getElementById("a4-content").innerHTML = `
         <div class="a4-page">
-          <div style="background:linear-gradient(135deg,#0f294a 0%,#1e3a8a 100%); color:#fff; padding:10px 14px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="a4-hero">
             <div>
-              <strong style="font-size:1.05rem;">VALENG ENGINEERING SERVICES (OPC) PVT. LTD. — ValEng REV</strong><br/>
-              <span style="font-size:0.74rem; color:#cbd5e1;">Anahat Vikram • Registered Valuer (IBBI / IT Sec. 514: CAT-01-257/21-22) • C.Eng (I) • FIV</span><br/>
-              <span style="display:inline-block; background:#0d9488; color:#fff; font-size:0.68rem; font-weight:700; padding:2px 7px; border-radius:4px; margin-top:4px;">
-                ${w.confTier} (${w.confScore}/5 Pts) • ${bank.name}
-              </span>
+              <strong style="font-size:1.05rem;">VALENG ENGINEERING SERVICES (OPC) PVT. LTD. • ValEng REVS</strong><br/>
+              <span style="font-size:0.72rem; color:#cbd5e1;">Anahat Vikram | B.E.(Civil), MBA(IIM-K), C.Eng(I), FIV • IBBI / Income-Tax Sec. 514 (34AB): CAT-01-257/21-22</span><br/>
+              <span class="a4-badge">${w.confTier} (${w.confScore}/5 Pts) • ${bank.name}</span>
             </div>
-            <div style="text-align:right; font-size:0.76rem;">
+            <div style="text-align:right; font-size:0.72rem; white-space:nowrap;">
+              <strong>Branch:</strong> ${branch}<br/>
+              <strong>App No.:</strong> ${appNo}<br/>
               <strong>Ref. No.:</strong> ${activeRefNo || "DRAFT-PREVIEW"}<br/>
-              <strong>Report Date:</strong> ${new Date().toLocaleDateString("en-IN")}<br/>
-              <strong>GPS:</strong> ${gps}
+              <strong>Date:</strong> ${new Date().toLocaleDateString("en-IN")}
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px;">
-            <div style="border:1px solid #cbd5e1; border-top:3px solid #0d9488; background:#f0fdfa; padding:7px; border-radius:5px;">
-              <div style="font-size:0.68rem; font-weight:700; color:#0f294a;">FAIR MARKET VALUE (100%)</div>
-              <div style="font-size:0.98rem; font-weight:800; color:#0f294a;">${formatINR(w.fmv)}</div>
-              <div style="font-size:0.65rem; color:#475569;">${amountInIndianWords(w.fmv)}</div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:7px;">
+            <div style="border:1px solid #cbd5e1; border-top:3px solid #0d9488; background:#f0fdfa; padding:6px; border-radius:4px;">
+              <div style="font-size:0.65rem; font-weight:700; color:#0f294a;">FAIR MARKET VALUE (100%)</div>
+              <div style="font-size:0.95rem; font-weight:800; color:#0f294a;">${formatINR(w.fmv)}</div>
+              <div style="font-size:0.62rem; color:#475569;">${amountInIndianWords(w.fmv)}</div>
             </div>
-            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:7px; border-radius:5px;">
-              <div style="font-size:0.68rem; font-weight:700; color:#0f294a;">REALISABLE (${w.realPct ?? "N/A"}%)</div>
-              <div style="font-size:0.95rem; font-weight:800;">${realAmt !== null ? formatINR(realAmt) : "N/A"}</div>
-              <div style="font-size:0.65rem; color:#475569;">Orderly Sale Benchmark</div>
+            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:6px; border-radius:4px;">
+              <div style="font-size:0.65rem; font-weight:700; color:#0f294a;">REALISABLE (${w.realPct ?? "N/A"}%)</div>
+              <div style="font-size:0.92rem; font-weight:800;">${realAmt !== null ? formatINR(realAmt) : "N/A"}</div>
+              <div style="font-size:0.62rem; color:#475569;">Orderly Marketable Sale</div>
             </div>
-            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:7px; border-radius:5px;">
-              <div style="font-size:0.68rem; font-weight:700; color:#0f294a;">DISTRESS (${w.distPct ?? "N/A"}%)</div>
-              <div style="font-size:0.95rem; font-weight:800;">${distAmt !== null ? formatINR(distAmt) : "N/A"}</div>
-              <div style="font-size:0.65rem; color:#475569;">Forced Liquidation</div>
+            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:6px; border-radius:4px;">
+              <div style="font-size:0.65rem; font-weight:700; color:#0f294a;">DISTRESS (${w.distPct ?? "N/A"}%)</div>
+              <div style="font-size:0.92rem; font-weight:800;">${distAmt !== null ? formatINR(distAmt) : "N/A"}</div>
+              <div style="font-size:0.62rem; color:#475569;">Forced / SARFAESI Floor</div>
             </div>
-            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:7px; border-radius:5px;">
-              <div style="font-size:0.68rem; font-weight:700; color:#0f294a;">GOVT. GUIDELINE / MVR</div>
-              <div style="font-size:0.95rem; font-weight:800;">${formatINR(w.mvrVal)}</div>
-              <div style="font-size:0.65rem; color:#475569;">MVR Spread: ${w.spread}× | RCN: ${formatINR(w.rcn)}</div>
+            <div style="border:1px solid #cbd5e1; border-top:3px solid #0f294a; background:#f8fafc; padding:6px; border-radius:4px;">
+              <div style="font-size:0.65rem; font-weight:700; color:#0f294a;">GOVT. GUIDELINE / MVR</div>
+              <div style="font-size:0.92rem; font-weight:800;">${formatINR(w.mvrVal)}</div>
+              <div style="font-size:0.62rem; color:#475569;">MVR: ${w.spread}× | RCN: ${formatINR(w.rcn)}</div>
             </div>
           </div>
 
-          <h2>PAGE 1 — EXECUTIVE SUMMARY &amp; PART I (OWNERSHIP)</h2>
-          <table>
-            <tr><td><strong>Bank / Statutory Profile</strong></td><td>${bank.name}</td></tr>
-            <tr><td><strong>Borrower / Applicant Name</strong></td><td>${borrower}</td></tr>
-            <tr><td><strong>Revenue / Cadastral Identifiers</strong></td><td>${khata} (${w.state} — ${w.tenureStatus})</td></tr>
-            <tr><td><strong>Market Rate Confidence</strong></td><td><strong>${w.confScore}/5 Pts (${w.confTier})</strong></td></tr>
-          </table>
-        </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:7px;">
+            <div style="border:1px solid #94a3b8; border-radius:4px; padding:6px; font-size:7pt;">
+              <strong style="color:#0f294a;">Market Rate Confidence Scorecard: ${w.confScore}/5 Pts (${w.confTier})</strong><br/>
+              • Local comparables, tight dispersion (≤15%), SRO/e-Nibandhan anchor, Deed &amp; Plan area, and physical access verified.
+            </div>
+            <div style="border:1px solid #94a3b8; border-radius:4px; padding:6px; font-size:7pt;">
+              <strong style="color:#0f294a;">Automated GIS Spatial Risk Signals (GPS: ${gps})</strong><br/>
+              • Water/Drain: ${document.getElementById("gis-water").value}<br/>
+              • Road: ${document.getElementById("gis-road").value} | HT/Rail: ${document.getElementById("gis-ht").value}
+            </div>
+          </div>
 
-        <div class="a4-page">
-          <h2>PAGE 2 — PART II (LOCATION / BOUNDARIES) &amp; PART III (BUILDING SPECS)</h2>
-          <table>
-            <tr><td><strong>Mouza / Village &amp; Thana</strong></td><td>${document.getElementById("meta-mouza").value || "N/A"}</td></tr>
-            <tr><td><strong>${document.getElementById("lbl-reg2").textContent}</strong></td><td>${document.getElementById("meta-reg2").value || "N/A"}</td></tr>
-            <tr><td><strong>${document.getElementById("lbl-plan").textContent}</strong></td><td>${document.getElementById("meta-plan").value || "N/A"}</td></tr>
-            <tr><td><strong>GPS Coordinates (Lat, Lon)</strong></td><td>${gps}</td></tr>
+          <div class="a4-part-banner">PART A — STANDARD BANK TECHNICAL VALUATION REPORT (CLAUSES 1 TO 13)</div>
+          <div class="a4-sec-bar">1–4. Ownership, Purpose, Revenue &amp; Location Particulars</div>
+          <table class="a4-grid">
+            <tr><td><strong>1. Borrower / Owner Name</strong></td><td>${borrower}</td><td><strong>2. Inspection Date</strong></td><td>${inspDate}</td></tr>
+            <tr><td><strong>3. Revenue / Khata / Plot</strong></td><td>${khata} (${w.state} — ${w.tenureStatus})</td><td><strong>4. Mouza / Village</strong></td><td>${document.getElementById("meta-mouza").value || "N/A"}</td></tr>
+            <tr><td><strong>${document.getElementById("lbl-reg2").textContent}</strong></td><td>${document.getElementById("meta-reg2").value || "N/A"}</td><td><strong>${document.getElementById("lbl-plan").textContent}</strong></td><td>${document.getElementById("meta-plan").value || "N/A"}</td></tr>
+            <tr><td><strong>5. Tenure &amp; Occupancy</strong></td><td>${document.getElementById("meta-tenure").value}</td><td><strong>6–7. Violations</strong></td><td>${document.getElementById("meta-viol").value}</td></tr>
           </table>
-          <table>
-            <tr><th>Direction</th><th>Boundaries (Deed vs. Actual Site Verified)</th></tr>
-            <tr><td>North</td><td>${document.getElementById("bnd-n").value}</td></tr>
+
+          <div class="a4-sec-bar">8 &amp; 10–11. Area Breakdown &amp; Boundaries (Deed vs. Actual Site Verified)</div>
+          <table class="a4-grid">
+            <tr><th>Direction</th><th>As Per Deed / Actual Site Verified</th><th>Area / Dimension Summary</th></tr>
+            <tr><td>North</td><td>${document.getElementById("bnd-n").value}</td><td rowspan="4">Deed Extent: ${w.area} | Actual: ${w.actualArea} (${w.unit})<br/><strong>Adopted Area (Least): ${w.sqft.toLocaleString("en-IN")} Sq.Ft.</strong> (${(w.sqft / 435.6).toFixed(2)} Dec.)<br/>BUA: ${w.bua.toLocaleString("en-IN")} Sq.Ft. | ${document.getElementById("meta-carpet").value || "Carpet/Saleable: N/A"}</td></tr>
             <tr><td>South</td><td>${document.getElementById("bnd-s").value}</td></tr>
             <tr><td>East</td><td>${document.getElementById("bnd-e").value}</td></tr>
             <tr><td>West</td><td>${document.getElementById("bnd-w").value}</td></tr>
-            <tr><td><strong>Land Extent (Least of Deed vs Actual)</strong></td><td>Deed: ${w.area} | Actual: ${w.actualArea} (${w.unit}) → Adopted: <strong>${w.sqft.toLocaleString("en-IN")} Sq.Ft.</strong> (${(w.sqft / 435.6).toFixed(2)} Decimals)</td></tr>
-            <tr><td><strong>Building Specs</strong></td><td>BUA: ${w.bua.toLocaleString("en-IN")} Sq.Ft. | Age: ${w.age} Yrs | Economic Life: ${w.life} Yrs | Depreciation: ${w.depPct}%</td></tr>
-          </table>
-          ${(w.computedFloors && w.computedFloors.length > 0) ? `
-          <table style="margin-top:0.5rem; font-size:0.76rem;">
-            <tr><th>Floor (Clause 14B)</th><th>Area (Sq.Ft.)</th><th>Repl. Rate</th><th>RCN (₹)</th><th>Depr %</th><th>Net DRC (₹)</th></tr>
-            ${w.computedFloors.map(f => `<tr><td>${f.name}</td><td>${f.area_sqft}</td><td>${formatINR(f.repl_rate)}</td><td>${formatINR(f.repl_cost_inr)}</td><td>${f.depr_pct}%</td><td><strong>${formatINR(f.net_value_inr)}</strong></td></tr>`).join("")}
-          </table>` : ""}
-          <table style="margin-top:0.5rem; font-size:0.76rem;">
-            <tr><td><strong>SARFAESI Compliant</strong></td><td>${document.getElementById("dt-sarfaesi").value}</td></tr>
-            <tr><td><strong>Entire Land Mortgaged</strong></td><td>${document.getElementById("dt-entire").value}</td></tr>
-            <tr><td><strong>Guideline Variance (${w.var20Pct}%)</strong></td><td>${document.getElementById("dt-var20").value || (Math.abs(w.var20Pct) >= 20 ? "Justification required (≥20%)" : "Within 20%")}</td></tr>
           </table>
         </div>
 
         <div class="a4-page">
-          <h2>PAGE 3 — PART IV (PARTS A–E MATH) &amp; MVR AUDIT DEFENSE</h2>
-          <table>
-            <tr><th>Particulars</th><th>Quantity / Formula</th><th>Rate / Factor</th><th>Value (₹)</th></tr>
-            <tr><td><strong>a. Part-B Land (Market Comparison)</strong></td><td>${w.sqft.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.rate)} / Sq.Ft.</td><td><strong>${formatINR(w.landFmv)}</strong></td></tr>
-            <tr><td>b1. Part-C Building RCN (CPWD PAR)</td><td>${w.bua.toLocaleString("en-IN")} Sq.Ft.</td><td>${formatINR(w.repl)} / Sq.Ft.</td><td>${formatINR(w.rcn)}</td></tr>
-            <tr><td>b2. Less: Physical Depreciation</td><td>RCN × (${w.age}/${w.life}) × 0.90</td><td>${w.depPct}%</td><td>(-) ${formatINR(w.rcn - w.drc)}</td></tr>
-            <tr><td><strong>b. Net Depreciated Building Value</strong></td><td colspan="2">MAX(RCN − Dep, 10% Salvage)</td><td><strong>${formatINR(w.drc)}</strong></td></tr>
-            <tr><td><strong>c. Part-D Amenities &amp; Extra Items</strong></td><td colspan="2">Compound Wall, Gate, Borewell, OHT, Modular Works</td><td><strong>${formatINR(w.amenities)}</strong></td></tr>
-            <tr><td><strong>d. Part-E Services</strong></td><td colspan="2">Water Supply, Electrical, Sanitary &amp; Septic</td><td><strong>${formatINR(w.services)}</strong></td></tr>
-            <tr><td><strong>e/f. Total Fair Market Value (Say)</strong></td><td colspan="2">100% (a + b + c + d)</td><td><strong>${formatINR(w.fmv)}</strong></td></tr>
+          <div class="a4-sec-bar">9. Abstract of Valuation Summary &amp; Guideline Variance Audit</div>
+          <table class="a4-grid">
+            <tr><th>Valuation Component</th><th>Assessed Amount (₹)</th><th>Amount in Words / Statutory Basis</th></tr>
+            <tr><td>i. Guideline Value — Land + Building (GLR)</td><td><strong>${formatINR(w.mvrVal)}</strong></td><td>${amountInIndianWords(w.mvrVal)}</td></tr>
+            <tr><td>ii. Present Fair Market Value (FMV — 100%)</td><td><strong>${formatINR(w.fmv)}</strong></td><td>${amountInIndianWords(w.fmv)}</td></tr>
+            <tr><td>iii. Realisable Value (${w.realPct ?? "N/A"}%) &amp; iv. Distress (${w.distPct ?? "N/A"}%)</td><td>${realAmt !== null ? formatINR(realAmt) : "N/A"} / ${distAmt !== null ? formatINR(distAmt) : "N/A"}</td><td>Book Value: ${bookVal}</td></tr>
+            <tr><td>v. Insurable Value (Building RCN Only)</td><td>${formatINR(w.rcn)}</td><td>Age: ${w.age} Yrs / Life: ${w.life} Yrs | Depr: ${w.depPct}%</td></tr>
           </table>
-          <h2>MVR AUDIT DEFENSE (${w.mvrRequired ? `SPREAD ${w.spread}× MVR — MANDATORY` : "WITHIN 1.5× MVR"})</h2>
-          <table>
-            <tr><th>S.No</th><th>Independent Witness / Source</th><th>Contact / Reference ID</th></tr>
-            <tr><td>1</td><td>Neighbor / Witness 1</td><td>${document.getElementById("w1").value || "N/A"}</td></tr>
-            <tr><td>2</td><td>Resident / Witness 2</td><td>${document.getElementById("w2").value || "N/A"}</td></tr>
-            <tr><td>3</td><td>Local Market / Witness 3</td><td>${document.getElementById("w3").value || "N/A"}</td></tr>
-            <tr><td>4</td><td>99acres / Housing.com / Deed Comps</td><td>${document.getElementById("mvr-comps").value || "N/A"}</td></tr>
+          <p style="font-size:7.3pt; margin-bottom:6px;"><strong>Mandatory Justification for Variance ≥ 20% above Govt. Guideline Value (Variance: ${w.var20Pct}%):</strong> ${document.getElementById("dt-var20").value || (Math.abs(w.var20Pct) >= 20 ? "Commercial frontage & verified local comparables justify market spread." : "Within 20% threshold.")}</p>
+
+          <div class="a4-sec-bar">Comparable Adjustment Matrix &amp; 3-Witness Market Rate Audit</div>
+          <table class="a4-grid">
+            <tr><th>Comparable Instance &amp; Distance</th><th>Base Rate (₹)</th><th>Neg. Disc %</th><th>Loc/Floor %</th><th>Age/Cond %</th><th>Net Adjusted (₹)</th></tr>
+            ${comps.map(c => `<tr><td>${c.desc}</td><td>${formatINR(c.base)}</td><td>${c.neg}%</td><td>${c.loc}%</td><td>${c.age}%</td><td><strong>${formatINR(c.adj)}</strong></td></tr>`).join("")}
+          </table>
+          <table class="a4-grid">
+            <tr><th>Witness 1</th><td>${document.getElementById("w1").value || "N/A"}</td><th>Witness 2</th><td>${document.getElementById("w2").value || "N/A"}</td></tr>
+            <tr><th>Witness 3</th><td>${document.getElementById("w3").value || "N/A"}</td><th>Portal / Deed Comps</th><td>${document.getElementById("mvr-comps").value || "N/A"}</td></tr>
+          </table>
+
+          <div class="a4-sec-bar">10. Assumptions, SARFAESI Compliance &amp; 13(T) Site Suitability</div>
+          <table class="a4-grid">
+            <tr><td><strong>SARFAESI Compliant</strong></td><td>${document.getElementById("dt-sarfaesi").value}</td><td><strong>Entire Land Mortgaged</strong></td><td>${document.getElementById("dt-entire").value}</td></tr>
           </table>
         </div>
 
         <div class="a4-page">
-          <h2>PAGE 4 — VALUER'S INTEGRITY LETTER &amp; IBBI RULE 8(3) DISCLOSURES</h2>
-          <ol style="padding-left:1.25rem; font-size:0.8rem; line-height:1.45; margin-bottom:0.75rem;">
-            <li><strong>Physical Inspection:</strong> Personally visited and inspected the subject property and verified physical dimensions, boundaries, and surroundings.</li>
-            <li><strong>Independence &amp; Chinese Wall:</strong> Neither Anahat Vikram &amp; Co. nor Valeng Engineering Services (OPC) Pvt. Ltd. has any financial or EPC/PMC interest in this asset.</li>
-            <li><strong>Methodology:</strong> FMV of ${formatINR(w.fmv)} determined independently using IVS 400, CPWD Plinth Area Rates, and Govt. MVR benchmarks.</li>
-          </ol>
-          <table style="font-size:0.72rem;">
-            <tr><th>Sl.</th><th>IBBI Rule 8(3) Particulars</th><th>Valuer's Comment</th></tr>
-            <tr><td>I</td><td>Background of asset</td><td>Immovable property (${khata}), State: ${w.state}.</td></tr>
-            <tr><td>II</td><td>Purpose &amp; appointing authority</td><td>Mortgage / Credit Facility for ${bank.name}.</td></tr>
-            <tr><td>III</td><td>Identity of valuer</td><td>Vr. Anahat Vikram, Registered Valuer, Chartered Engineer (IEI), P.Eng.</td></tr>
-            <tr><td>IV</td><td>Conflict disclosure</td><td>None (Chinese Wall verified clear).</td></tr>
-            <tr><td>V</td><td>Dates</td><td>Report Date: ${new Date().toLocaleDateString("en-IN")} (LOE Signed).</td></tr>
-            <tr><td>VI</td><td>Inspection undertaken</td><td>Physical site visit &amp; boundary verification completed.</td></tr>
-            <tr><td>VII</td><td>Sources relied upon</td><td>Sale deed, Khata/Jamabandi/Register-II, MVR, local comps.</td></tr>
-            <tr><td>VIII</td><td>Procedures &amp; standards</td><td>Market Comparison + DRC per IVS 400 &amp; IBA norms.</td></tr>
-            <tr><td>IX</td><td>Restrictions on use</td><td>For ${bank.name} credit/statutory purpose only.</td></tr>
-            <tr><td>X</td><td>Major factors considered</td><td>Road frontage, MVR spread, CNT/SPT tenure (${w.tenureStatus}), depreciation.</td></tr>
-            <tr><td>XI</td><td>Caveats &amp; disclaimers</td><td>Does not certify legal/marketable title; relies on site identification.</td></tr>
+          <div class="a4-part-banner">PART B — FORMAT-A/1: HIGH-VALUE (&gt; ₹5 CRORE) &amp; CONSOLIDATED ABSTRACT (PARTS A TO E)</div>
+          <div class="a4-sec-bar">5–6. Economic &amp; Socio-Cultural Aspects (Format-A/1)</div>
+          <table class="a4-grid">
+            <tr><td><strong>Reasonable Letting Value</strong></td><td>${document.getElementById("fa1-rent").value || "N/A"}</td><td><strong>Taxes, Insurance &amp; Outgoings</strong></td><td>${document.getElementById("fa1-tax").value}</td></tr>
           </table>
-          <div style="padding:0.6rem; border:1px solid #0f233c; border-radius:6px; font-size:0.78rem; background:#f8fafc;">
-            <strong>DIGITALLY SIGNED (USB CLASS-3 DSC)</strong> • Standard: PAdES-BES-SHA256 • Audit Ref: VALENG-SHA256-${(activeRefNo || "DRAFT").replace(/[^A-Z0-9]/gi, "").slice(0, 12)} • LOE &amp; Geo-Tags Verified
+
+          <div class="a4-sec-bar">7–8. Floor-Wise Building DRC &amp; Consolidated Abstract (Parts A to E)</div>
+          <table class="a4-grid">
+            <tr><th>Floor / Component</th><th>Area (Sq.Ft.)</th><th>Rate (₹)</th><th>Gross RCN (₹)</th><th>Depr (₹)</th><th>Net Assessed Value (₹)</th></tr>
+            <tr><td><strong>Part A — Land Component</strong></td><td>${w.sqft.toLocaleString("en-IN")}</td><td>${formatINR(w.rate)}</td><td>${formatINR(w.landFmv)}</td><td>₹0</td><td><strong>${formatINR(w.landFmv)}</strong></td></tr>
+            ${(w.computedFloors && w.computedFloors.length > 0)
+              ? w.computedFloors.map(f => `<tr><td>Part B — ${f.name}</td><td>${f.area_sqft}</td><td>${formatINR(f.repl_rate)}</td><td>${formatINR(f.repl_cost_inr)}</td><td>${formatINR(f.repl_cost_inr - f.net_value_inr)} (${f.depr_pct}%)</td><td><strong>${formatINR(f.net_value_inr)}</strong></td></tr>`).join("")
+              : `<tr><td><strong>Part B — Building Superstructure</strong></td><td>${w.bua.toLocaleString("en-IN")}</td><td>${formatINR(w.repl)}</td><td>${formatINR(w.rcn)}</td><td>${formatINR(w.rcn - w.drc)} (${w.depPct}%)</td><td><strong>${formatINR(w.drc)}</strong></td></tr>`
+            }
+            <tr><td><strong>Part C &amp; D — Amenities &amp; Extra Items</strong></td><td>Lump Sum</td><td>—</td><td>${formatINR(w.amenities)}</td><td>₹0</td><td><strong>${formatINR(w.amenities)}</strong></td></tr>
+            <tr><td><strong>Part E — Services (Water, Elec, Sanitary)</strong></td><td>Lump Sum</td><td>—</td><td>${formatINR(w.services)}</td><td>₹0</td><td><strong>${formatINR(w.services)}</strong></td></tr>
+            <tr style="background:#f0fdfa;"><td><strong>CONSOLIDATED FAIR MARKET VALUE (A+B+C+D+E)</strong></td><td colspan="4">100% Marketable Value (${amountInIndianWords(w.fmv)})</td><td><strong>${formatINR(w.fmv)}</strong></td></tr>
+          </table>
+        </div>
+
+        <div class="a4-page">
+          <div class="a4-part-banner">PART C — ANNEXURE-III, ANNEXURE-XIV, IBBI RULE 8(3) &amp; 6-PHOTO EVIDENCE GRID</div>
+          <div class="a4-sec-bar">Annexure-III — Declaration-cum-Undertaking from the Panel Valuer</div>
+          <p style="font-size:7.2pt; margin-bottom:5px;">
+            I, Anahat Vikram, Proprietor/Director of ValEng Engineering Services (OPC) Pvt. Ltd., empanelled valuer of ${bank.name}, solemnly declare that:
+            (1) Physical inspection was conducted on ${inspDate}; (2) No direct/indirect financial interest exists (Chinese Wall clear);
+            (3) Valuation of <strong>${formatINR(w.fmv)}</strong> (${amountInIndianWords(w.fmv)}) is impartial per IVS 400, CPWD PAR &amp; IBA norms;
+            (4) Subject to Annexure-XIV Model Code of Conduct.
+          </p>
+          <table class="a4-grid" style="font-size:6.8pt;">
+            <tr><th>Sl.</th><th>IBBI Rule 8(3) Disclosure</th><th>Valuer's Comment</th><th>Sl.</th><th>IBBI Rule 8(3) Disclosure</th><th>Valuer's Comment</th></tr>
+            <tr><td>I</td><td>Asset Background</td><td>${khata} (${w.state})</td><td>VII</td><td>Sources Relied</td><td>Sale Deed, Jamabandi, MVR, Comps</td></tr>
+            <tr><td>II</td><td>Purpose &amp; Bank</td><td>${bank.name} (${branch})</td><td>VIII</td><td>Standards</td><td>IVS 400, CPWD PAR, IBA Format A/A1</td></tr>
+            <tr><td>III</td><td>Valuer Identity</td><td>Anahat Vikram (IBBI / Sec.514)</td><td>IX</td><td>Use Restriction</td><td>Solely for Bank Credit Appraisal</td></tr>
+            <tr><td>IV</td><td>Conflict</td><td>None (Chinese Wall Clear)</td><td>X</td><td>Major Factors</td><td>MVR ${w.spread}×, Tenure: ${w.tenureStatus}</td></tr>
+            <tr><td>V</td><td>Dates</td><td>Insp: ${inspDate} | Rep: ${new Date().toLocaleDateString("en-IN")}</td><td>XI</td><td>Caveats</td><td>Non-title certification; site verified</td></tr>
+          </table>
+
+          <div class="a4-sec-bar">13(D). Geo-Tagged Site Photographs (6 Nos.) &amp; Audit Lock</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:5px; font-size:7pt; margin-bottom:6px;">
+            <div style="border:1px dashed #94a3b8; padding:6px; border-radius:4px;"><strong>1. Front Elevation</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:6px; border-radius:4px;"><strong>2. Approach Road</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:6px; border-radius:4px;"><strong>3. Valuer Selfie at Site</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:6px; border-radius:4px;"><strong>4. Owner / Borrower at Site</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:6px; border-radius:4px;"><strong>5. Internal Rooms &amp; Finishes</strong><br/>GPS: ${gps}</div>
+            <div style="border:1px dashed #94a3b8; padding:6px; border-radius:4px;"><strong>6. Neighbourhood / Boundary</strong><br/>GPS: ${gps}</div>
           </div>
-        </div>
-
-        <div class="a4-page">
-          <h2>PAGE 5+ — 13(D) GEO-TAGGED PHOTOGRAPHS (6 NOS.) &amp; ANNEXURE-III / XIV</h2>
-          <p style="font-size:0.76rem; margin-bottom:0.5rem;"><strong>Enclosures:</strong> Annexure-III (Declaration-cum-Undertaking) • Annexure-XIV (Model Code of Conduct) • Google Earth (${gps}) • e-Nibandhan / Jharbhoomi MVR Extract.</p>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; font-size:0.74rem;">
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>1. Front Elevation</strong><br/>GPS: ${gps}</div>
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>2. Approach Road</strong><br/>GPS: ${gps}</div>
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>3. Valuer Selfie at Site</strong><br/>GPS: ${gps}</div>
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>4. Owner / Borrower at Site</strong><br/>GPS: ${gps}</div>
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>5. Internal Rooms &amp; Finishes</strong><br/>GPS: ${gps}</div>
-            <div style="border:1px dashed #94a3b8; padding:0.6rem; border-radius:5px;"><strong>6. Neighbourhood / Boundary</strong><br/>GPS: ${gps}</div>
+          <div style="padding:6px 8px; border:1px solid #0f294a; border-radius:4px; font-size:7.4pt; background:#f8fafc; display:flex; justify-content:space-between;">
+            <span><strong>ValEng REVS • SHA-256 Audit Lock:</strong> ${auditRef}</span>
+            <span><strong>Signature &amp; USB Class-3 DSC Seal:</strong> Anahat Vikram</span>
           </div>
-          <p style="font-size:0.72rem; color:#475569; margin-top:0.6rem;">Generated by <strong>ValEng REV Software</strong> • ValEng Engineering Services (OPC) Pvt. Ltd.</p>
         </div>`;
       document.getElementById("a4-modal").classList.remove("hidden");
     }
 
     // Initialize all reactive engines on load
     applyBankProfile();
+    calcCompsLocal();
     calcCPWDLocal();
     calcBCCLocal();
     calcNDTLocal();

@@ -116,8 +116,8 @@ def _save_outputs(conn: sqlite3.Connection, ref_no: str, outputs: Dict[str, Any]
 
 
 app = FastAPI(
-    title="ValEng REV — Immovable Property & Banking Valuation ERP API",
-    version="2.5.0",
+    title="ValEng REVS — Immovable Property & IBA Bank Valuation ERP API",
+    version="2.6.0",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -223,7 +223,7 @@ def serve_dashboard():
 def health_check():
     return {
         "status": "OK",
-        "service": "ValEng REV (Immovable Property & Banking Valuation ERP)",
+        "service": "ValEng REVS (Immovable Property & IBA Bank Valuation ERP)",
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     }
 
