@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ValEng REVS — Immovable Property &amp; IBA Bank Valuation ERP</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" />
   <style>
     :root {
       --shellBg: #ffffff;
@@ -456,12 +457,19 @@
       display: flex;
       flex-direction: column;
       height: 296mm;
-      padding: 9mm 12mm 8mm 12mm;
+      padding: 10mm 14mm 8mm 14mm;
       box-sizing: border-box;
-      font-family: Calibri, Arial, sans-serif;
-      font-size: 8.6pt;
+      font-family: Calibri, "Carlito", "Segoe UI", Arial, sans-serif;
+      font-size: 9pt;
       line-height: 1.28;
       color: #000;
+    }
+    .tvr-p1 table.tvr-grid {
+      font-size: 8.9pt;
+      flex: 1;
+    }
+    .tvr-p1 table.tvr-grid td {
+      padding: 4.5px 6px;
     }
     .tvr-letterhead {
       border-bottom: 1.5px solid #000;
@@ -1611,7 +1619,7 @@
 
       document.getElementById("a4-content").innerHTML = `
         <!-- PAGE 1: LETTERHEAD + PART-A BASIC DATA & DESCRIPTION OF PROPERTY -->
-        <div class="a4-page tvr-page">
+        <div class="a4-page tvr-page tvr-p1">
           <div class="tvr-letterhead">
             <div>
               <div style="font-size:11pt; font-weight:800; color:#0f294a; letter-spacing:0.3px;">ANAHAT VIKRAM CO. • VALENG ENGINEERING SERVICES (OPC) PVT. LTD.</div>
