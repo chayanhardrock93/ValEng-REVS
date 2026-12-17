@@ -764,7 +764,7 @@
               <div><label class="lbl">Mouza / Village &amp; Thana</label><input id="meta-mouza" type="text" placeholder="e.g., Mouza Danapur, Thana No. 21" /></div>
               <div><label class="lbl" id="lbl-reg2">Tauzi / Jamabandi No.</label><input id="meta-reg2" type="text" placeholder="e.g., Tauzi 5112 / Jamabandi 894/2" /></div>
               <div><label class="lbl" id="lbl-plan">Municipal / Plan Approval</label><input id="meta-plan" type="text" placeholder="e.g., Sanctioned Plan / RRDA / RMC" /></div>
-              <div><label class="lbl">GPS Coordinates (Lat, Lon)</label><input id="bnd-gps" type="text" placeholder="e.g., 25.5941° N, 85.1376° E" /></div>
+              <div><label class="lbl">GPS Coordinates (Lat, Lon)</label><input id="bnd-gps" type="text" placeholder="e.g., 25.5941° N, 85.1376° E" onchange="if(parseLatLon(this.value)) generateSatelliteSnapshot(true)" /></div>
               <div><label class="lbl">North Boundary (Deed / Site)</label><input id="bnd-n" type="text" value="30 ft Wide Main Road" /></div>
               <div><label class="lbl">South Boundary (Deed / Site)</label><input id="bnd-s" type="text" value="Adjacent Residential Plot" /></div>
               <div><label class="lbl">East Boundary (Deed / Site)</label><input id="bnd-e" type="text" value="20 ft Sector Link Road" /></div>
@@ -830,12 +830,11 @@
             <!-- Google Earth / Satellite Snapshot Box -->
             <div style="border:1px solid #cbd5e1; border-radius:6px; padding:0.7rem; background:#f8fafc; margin-bottom:0.85rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.5rem;">
-                <strong style="font-size:0.8rem; color:#0f294a;">Google Earth / Satellite Location Snapshot (Page 8 — Enclosure 1)</strong>
+                <strong style="font-size:0.8rem; color:#0f294a;">Satellite Location Snapshot (Page 8 — Enclosure 1)</strong>
                 <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-primary" style="padding:0.28rem 0.65rem; font-size:0.73rem;" onclick="generateSatelliteSnapshot()">🛰 Auto-Capture Satellite</button>
-                  <button type="button" class="btn btn-outline" style="padding:0.28rem 0.65rem; font-size:0.73rem;" onclick="openGoogleEarth()">🌍 Open Google Earth</button>
+                  <button type="button" class="btn btn-primary" style="padding:0.28rem 0.65rem; font-size:0.73rem;" onclick="generateSatelliteSnapshot(false)">🛰 Refresh Satellite</button>
                   <label class="btn btn-outline" style="padding:0.28rem 0.65rem; font-size:0.73rem; cursor:pointer; margin:0;">
-                    📁 Upload Snapshot<input type="file" accept="image/*" style="display:none;" onchange="handleSatelliteUpload(this)" />
+                    📁 Upload<input type="file" accept="image/*" style="display:none;" onchange="handleSatelliteUpload(this)" />
                   </label>
                 </div>
               </div>
@@ -2255,6 +2254,7 @@
       const exifGps = extractExifGps(buf);
       if (exifGps && !document.getElementById("bnd-gps").value) {
         document.getElementById("bnd-gps").value = exifGps;
+        generateSatelliteSnapshot(true);
       }
       const reader = new FileReader();
       reader.onload = async (e) => {
@@ -2310,14 +2310,6 @@
       document.getElementById("sat-paste-zone").innerHTML = `<img src="${dataUrl}" style="max-height:170px; max-width:100%; object-fit:contain;" />`;
     }
 
-    function openGoogleEarth() {
-      const parsed = parseLatLon(document.getElementById("bnd-gps").value);
-      const url = parsed
-        ? `https://earth.google.com/web/@${parsed.lat},${parsed.lon},150a,450d,35y,0h,0t,0r`
-        : "https://earth.google.com/web/";
-      window.open(url, "_blank", "noopener");
-    }
-
     function handleSatelliteUpload(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -2326,11 +2318,11 @@
       reader.readAsDataURL(file);
     }
 
-    async function generateSatelliteSnapshot() {
+    async function generateSatelliteSnapshot(silent = false) {
       const gpsRaw = document.getElementById("bnd-gps").value;
       const parsed = parseLatLon(gpsRaw);
       if (!parsed) {
-        alert("Please enter valid GPS Coordinates (e.g., 25.5941° N, 85.1376° E) or click Capture Live GPS first.");
+        if (!silent) alert("Please enter valid GPS Coordinates (e.g., 25.5941° N, 85.1376° E) or click Capture Live GPS first.");
         return;
       }
       const { lat, lon } = parsed;
