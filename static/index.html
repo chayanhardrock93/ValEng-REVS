@@ -344,7 +344,7 @@
     /* Proper A4 Print-Ready Submission CSS */
     @page {
       size: A4 portrait;
-      margin: 10mm 11mm 12mm 11mm;
+      margin: 0;
     }
     .modal-backdrop {
       position: fixed;
@@ -455,16 +455,18 @@
     .tvr-page {
       display: flex;
       flex-direction: column;
-      min-height: 271mm;
+      height: 296mm;
+      padding: 9mm 12mm 8mm 12mm;
+      box-sizing: border-box;
       font-family: Calibri, Arial, sans-serif;
-      font-size: 7.6pt;
-      line-height: 1.24;
+      font-size: 8.6pt;
+      line-height: 1.28;
       color: #000;
     }
     .tvr-letterhead {
-      border-bottom: 2px solid #0f294a;
+      border-bottom: 1.5px solid #000;
       padding-bottom: 5px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -472,38 +474,47 @@
     .tvr-run-hdr {
       display: flex;
       justify-content: space-between;
-      font-size: 7.4pt;
+      font-size: 8.2pt;
       font-weight: 700;
       margin-bottom: 6px;
     }
     .tvr-footer {
       margin-top: auto;
-      padding-top: 4px;
+      padding-top: 6px;
       text-align: center;
-      font-size: 7.6pt;
+      font-size: 8.4pt;
       font-weight: 700;
     }
     table.tvr-grid {
       width: 100%;
       border-collapse: collapse;
-      font-size: 7.3pt;
-      margin-bottom: 4px;
+      font-size: 8.1pt;
+      margin-bottom: 5px;
     }
     table.tvr-grid th, table.tvr-grid td {
       border: 1px solid #000;
-      padding: 2px 4px;
+      padding: 3.4px 5px;
       vertical-align: top;
       text-align: left;
     }
+    table.tvr-grid th {
+      font-weight: 400;
+      background: #fff;
+    }
     table.tvr-grid td.num, table.tvr-grid th.num { text-align: right; }
     table.tvr-grid td.ctr, table.tvr-grid th.ctr { text-align: center; }
+    .tvr-ul { text-decoration: underline; font-weight: 700; }
     .tvr-sec { font-weight: 700; text-transform: uppercase; background: #fff; }
     .tvr-sig-row {
       display: flex;
       justify-content: space-between;
-      margin: 6px 0;
-      font-size: 7.4pt;
+      margin: 8px 0;
+      font-size: 8.3pt;
       font-weight: 700;
+    }
+    .tvr-sig-right {
+      width: 48%;
+      text-align: left;
     }
   </style>
 </head>
@@ -1822,7 +1833,7 @@
             <tr><td>9</td><td>Any Other Items</td><td colspan="4">-</td></tr>
             <tr><td>10</td><td><strong>Total</strong></td><td colspan="4" class="num"><strong>${formatINR(w.services)}</strong></td></tr>
             <tr><td>B</td><td colspan="5" class="tvr-sec ctr">PART-B (REASONABLE VALUATION OF PROPOSED BUILDING)</td></tr>
-            <tr><td>a</td><th>Floors</th><th class="num">Area (sq.ft.)</th><th class="num">Rate (Rs.)</th><th class="num">Dep. (Accum.)</th><th class="num">Amount</th></tr>
+            <tr><td>a</td><th class="tvr-ul">Floors</th><th class="num tvr-ul">Area (sq.ft.)</th><th class="num tvr-ul">Rate (Rs.)</th><th class="num tvr-ul">Dep. (Accum.)</th><th class="num tvr-ul">Amount</th></tr>
             ${bldRowsHtml}
             <tr><td></td><td rowspan="2">(Proof is attached with the Report)</td><td class="num">-</td><td class="num">-</td><td></td><td></td></tr>
             <tr><td></td><td class="num">-</td><td class="num">-</td><td></td><td></td></tr>
@@ -1859,7 +1870,7 @@
 
           <div class="tvr-sig-row">
             <div>Place: ${placeStr}<br/>Date: ${todayStr}</div>
-            <div style="text-align:right;">Signature<br/>Panel Valuer</div>
+            <div class="tvr-sig-right">Signature<br/>Panel Valuer</div>
           </div>
 
           <div style="border:1.5px solid #000; padding:5px 7px; font-size:7.4pt; font-weight:700; margin-bottom:6px;">
@@ -1884,7 +1895,7 @@
 
           <div class="tvr-sig-row">
             <div>Place: ${placeStr}<br/>Date: ${todayStr}</div>
-            <div style="text-align:right;">Signature<br/>Panel Valuer</div>
+            <div class="tvr-sig-right">Signature<br/>Panel Valuer</div>
           </div>
 
           <div style="font-weight:700; font-size:7.5pt; margin-bottom:3px;">Further, I hereby provide the following informations:</div>
@@ -1915,7 +1926,7 @@
 
           <div class="tvr-sig-row" style="margin-top:12px;">
             <div>Place: ${placeStr}<br/>Date: ${todayStr}</div>
-            <div style="text-align:right;">Signature<br/>Panel Valuer</div>
+            <div class="tvr-sig-right">Signature<br/>Panel Valuer</div>
           </div>
 
           <div style="margin-top:10px; font-size:7.8pt; line-height:1.45;">
@@ -1933,51 +1944,57 @@
         <!-- SEPARATE PAGE AFTER THE 7-PAGE REPORT: GPS LOCATION & GEO-TAGGED PHOTOGRAPHS -->
         <div class="a4-page tvr-page">
           ${runHdr}
-          <div class="a4-part-banner">ENCLOSURE — GOOGLE EARTH GPS LOCATION &amp; GEO-TAGGED SITE PHOTOGRAPHS</div>
+          <div style="border:1.5px solid #000; padding:4px 8px; text-align:center; font-weight:700; font-size:9pt; margin-bottom:6px;">
+            ENCLOSURE — GOOGLE EARTH GPS LOCATION &amp; GEO-TAGGED SITE PHOTOGRAPHS
+          </div>
 
-          <div class="a4-sec-bar">Enclosure 1 — Google Earth Location with Latitude &amp; Longitude</div>
-          <table class="tvr-grid" style="margin-bottom:8px;">
-            <tr><th style="width:28%;">Ref. No. / Borrower</th><td>${activeRefNo || "DRAFT-PREVIEW"} — ${borrower}</td><th style="width:22%;">Inspection Date</th><td>${inspDate}</td></tr>
-            <tr><th>GPS Coordinates (Lat, Lon)</th><td><strong>${gps}</strong></td><th>Property / Khata</th><td>${khata} (${mouza || stateName})</td></tr>
-            <tr><th>GIS Spatial Signals</th><td colspan="3">Water/Drain: ${document.getElementById("gis-water").value} | Road: ${document.getElementById("gis-road").value} | HT/Rail: ${document.getElementById("gis-ht").value}</td></tr>
+          <div style="font-weight:700; font-size:8pt; margin-bottom:3px; text-decoration:underline;">
+            Enclosure 1 — Google Earth Location with Latitude &amp; Longitude
+          </div>
+          <table class="tvr-grid" style="margin-bottom:6px;">
+            <tr><th style="width:26%; font-weight:700;">Ref. No. / Borrower</th><td>${activeRefNo || "DRAFT-PREVIEW"} — ${borrower}</td><th style="width:20%; font-weight:700;">Inspection Date</th><td>${inspDate}</td></tr>
+            <tr><th style="font-weight:700;">GPS Coordinates (Lat, Lon)</th><td><strong>${gps}</strong></td><th style="font-weight:700;">Property / Khata</th><td>${khata} (${mouza || stateName})</td></tr>
+            <tr><th style="font-weight:700;">GIS Spatial Signals</th><td colspan="3">Water/Drain: ${document.getElementById("gis-water").value} | Road: ${document.getElementById("gis-road").value} | HT/Rail: ${document.getElementById("gis-ht").value}</td></tr>
           </table>
-          <div style="border:1.5px dashed #64748b; border-radius:4px; height:62mm; display:flex; align-items:center; justify-content:center; background:#f8fafc; margin-bottom:10px; text-align:center; padding:10px;">
+          <div style="border:1px solid #000; height:58mm; display:flex; align-items:center; justify-content:center; margin-bottom:8px; text-align:center; padding:8px;">
             <div>
-              <strong style="font-size:8.5pt; color:#0f294a;">GOOGLE EARTH / SATELLITE LOCATION SNAPSHOT</strong><br/>
-              <span style="font-size:7.6pt; color:#475569;">Coordinates: <strong>${gps}</strong></span><br/>
-              <span style="font-size:7pt; color:#64748b;">Attach / paste Google Earth satellite pin view for ${khata}</span>
+              <strong style="font-size:8.6pt;">GOOGLE EARTH / SATELLITE LOCATION SNAPSHOT</strong><br/>
+              <span style="font-size:7.8pt;">Latitude &amp; Longitude: <strong>${gps}</strong></span><br/>
+              <span style="font-size:7.2pt; color:#334155;">Attach / paste Google Earth satellite pin view for ${khata}</span>
             </div>
           </div>
 
-          <div class="a4-sec-bar">Enclosure 2 — Geo-Tagged Photographs of the Site Taken During Inspection (6 Nos.)</div>
-          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:10px;">
-            <div style="border:1px solid #000; border-radius:3px; height:42mm; padding:6px; display:flex; flex-direction:column; justify-content:space-between; background:#fafafa;">
-              <strong style="font-size:7.4pt;">1. Front Elevation</strong>
-              <span style="font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
+          <div style="font-weight:700; font-size:8pt; margin-bottom:4px; text-decoration:underline;">
+            Enclosure 2 — Geo-Tagged Photographs of the Site Taken During Inspection (6 Nos.)
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:8px;">
+            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
+              <strong style="font-size:7.6pt;">1. Front Elevation</strong>
+              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
             </div>
-            <div style="border:1px solid #000; border-radius:3px; height:42mm; padding:6px; display:flex; flex-direction:column; justify-content:space-between; background:#fafafa;">
-              <strong style="font-size:7.4pt;">2. Approach Road</strong>
-              <span style="font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
+            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
+              <strong style="font-size:7.6pt;">2. Approach Road</strong>
+              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
             </div>
-            <div style="border:1px solid #000; border-radius:3px; height:42mm; padding:6px; display:flex; flex-direction:column; justify-content:space-between; background:#fafafa;">
-              <strong style="font-size:7.4pt;">3. Valuer Selfie at Site</strong>
-              <span style="font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
+            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
+              <strong style="font-size:7.6pt;">3. Valuer Selfie at Site</strong>
+              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
             </div>
-            <div style="border:1px solid #000; border-radius:3px; height:42mm; padding:6px; display:flex; flex-direction:column; justify-content:space-between; background:#fafafa;">
-              <strong style="font-size:7.4pt;">4. Owner / Borrower at Site</strong>
-              <span style="font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
+            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
+              <strong style="font-size:7.6pt;">4. Owner / Borrower at Site</strong>
+              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
             </div>
-            <div style="border:1px solid #000; border-radius:3px; height:42mm; padding:6px; display:flex; flex-direction:column; justify-content:space-between; background:#fafafa;">
-              <strong style="font-size:7.4pt;">5. Internal Rooms &amp; Finishes / Plot View</strong>
-              <span style="font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
+            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
+              <strong style="font-size:7.6pt;">5. Internal Rooms &amp; Finishes / Plot View</strong>
+              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
             </div>
-            <div style="border:1px solid #000; border-radius:3px; height:42mm; padding:6px; display:flex; flex-direction:column; justify-content:space-between; background:#fafafa;">
-              <strong style="font-size:7.4pt;">6. Neighbourhood / Boundary View</strong>
-              <span style="font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
+            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
+              <strong style="font-size:7.6pt;">6. Neighbourhood / Boundary View</strong>
+              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
             </div>
           </div>
 
-          <div style="padding:5px 8px; border:1px solid #0f294a; border-radius:3px; font-size:7.2pt; background:#f8fafc; display:flex; justify-content:space-between;">
+          <div style="padding:4px 8px; border:1px solid #000; font-size:7.4pt; display:flex; justify-content:space-between;">
             <span><strong>ValEng REVS • SHA-256 Audit Lock:</strong> ${auditRef}</span>
             <span><strong>Signature &amp; USB Class-3 DSC Seal:</strong> Vr. Anahat Vikram</span>
           </div>
