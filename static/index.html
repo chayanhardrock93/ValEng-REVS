@@ -819,6 +819,95 @@
               </div>
             </details>
           </div>
+
+          <!-- Part IV: GPS Camera (6 Site Photos) & Google Earth / Satellite Snapshot -->
+          <div class="card" id="gps-media-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+              <h3 style="margin:0;">Part IV — GPS Camera (6 Site Photos) &amp; Google Earth Snapshot</h3>
+              <button type="button" class="btn btn-outline" style="padding:0.3rem 0.7rem; font-size:0.75rem;" onclick="captureLiveGPS()">📍 Capture Live GPS</button>
+            </div>
+
+            <!-- Google Earth / Satellite Snapshot Box -->
+            <div style="border:1px solid #cbd5e1; border-radius:6px; padding:0.7rem; background:#f8fafc; margin-bottom:0.85rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.5rem;">
+                <strong style="font-size:0.8rem; color:#0f294a;">Google Earth / Satellite Location Snapshot (Page 8 — Enclosure 1)</strong>
+                <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" style="padding:0.28rem 0.65rem; font-size:0.73rem;" onclick="generateSatelliteSnapshot()">🛰 Auto-Capture Satellite</button>
+                  <button type="button" class="btn btn-outline" style="padding:0.28rem 0.65rem; font-size:0.73rem;" onclick="openGoogleEarth()">🌍 Open Google Earth</button>
+                  <label class="btn btn-outline" style="padding:0.28rem 0.65rem; font-size:0.73rem; cursor:pointer; margin:0;">
+                    📁 Upload Snapshot<input type="file" accept="image/*" style="display:none;" onchange="handleSatelliteUpload(this)" />
+                  </label>
+                </div>
+              </div>
+              <div id="sat-paste-zone" tabindex="0" style="border:1.5px dashed #94a3b8; border-radius:5px; min-height:110px; display:flex; align-items:center; justify-content:center; background:#fff; text-align:center; padding:8px; cursor:pointer; overflow:hidden;" onclick="this.focus()">
+                <span style="font-size:0.76rem; color:#64748b;">Click here &amp; press <strong>Ctrl+V</strong> to paste a Google Earth screenshot, upload an image, or click <strong>Auto-Capture Satellite</strong> using GPS Coordinates above.</span>
+              </div>
+            </div>
+
+            <!-- Live Webcam Capture Strip (hidden until triggered) -->
+            <div id="webcam-box" class="hidden" style="border:1.5px solid #0f294a; border-radius:6px; padding:0.65rem; background:#0f172a; color:#fff; margin-bottom:0.85rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                <strong id="webcam-title" style="font-size:0.8rem;">Live GPS Camera</strong>
+                <div style="display:flex; gap:0.4rem;">
+                  <button type="button" class="btn btn-amber" style="padding:0.28rem 0.7rem; font-size:0.74rem;" onclick="snapWebcamPhoto()">📸 Snap GPS Photo</button>
+                  <button type="button" class="btn btn-outline" style="padding:0.28rem 0.65rem; font-size:0.74rem; color:#fff; border-color:#64748b;" onclick="closeWebcam()">Close</button>
+                </div>
+              </div>
+              <video id="webcam-video" autoplay playsinline style="width:100%; max-height:220px; border-radius:4px; background:#000;"></video>
+            </div>
+
+            <!-- 6 GPS Camera Photo Slots -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.6rem;" id="gps-photo-grid">
+              <div class="gps-slot" data-idx="0" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">1. Front Elevation</div>
+                <div id="photo-prev-0" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(0, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(0)">🎥 Live</button>
+                </div>
+              </div>
+              <div class="gps-slot" data-idx="1" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">2. Approach Road</div>
+                <div id="photo-prev-1" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(1, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(1)">🎥 Live</button>
+                </div>
+              </div>
+              <div class="gps-slot" data-idx="2" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">3. Valuer Selfie at Site</div>
+                <div id="photo-prev-2" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="user" style="display:none;" onchange="handleSitePhoto(2, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(2)">🎥 Live</button>
+                </div>
+              </div>
+              <div class="gps-slot" data-idx="3" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">4. Owner / Borrower at Site</div>
+                <div id="photo-prev-3" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(3, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(3)">🎥 Live</button>
+                </div>
+              </div>
+              <div class="gps-slot" data-idx="4" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">5. Internal Rooms / Plot View</div>
+                <div id="photo-prev-4" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(4, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(4)">🎥 Live</button>
+                </div>
+              </div>
+              <div class="gps-slot" data-idx="5" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">6. Neighbourhood / Boundary</div>
+                <div id="photo-prev-5" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
+                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(5, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(5)">🎥 Live</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Reactive Institutional Value Waterfall -->
@@ -1964,42 +2053,38 @@
             <tr><th style="font-weight:700;">GPS Coordinates (Lat, Lon)</th><td><strong>${gps}</strong></td><th style="font-weight:700;">Property / Khata</th><td>${khata} (${mouza || stateName})</td></tr>
             <tr><th style="font-weight:700;">GIS Spatial Signals</th><td colspan="3">Water/Drain: ${document.getElementById("gis-water").value} | Road: ${document.getElementById("gis-road").value} | HT/Rail: ${document.getElementById("gis-ht").value}</td></tr>
           </table>
-          <div style="border:1px solid #000; height:58mm; display:flex; align-items:center; justify-content:center; margin-bottom:8px; text-align:center; padding:8px;">
-            <div>
-              <strong style="font-size:8.6pt;">GOOGLE EARTH / SATELLITE LOCATION SNAPSHOT</strong><br/>
-              <span style="font-size:7.8pt;">Latitude &amp; Longitude: <strong>${gps}</strong></span><br/>
-              <span style="font-size:7.2pt; color:#334155;">Attach / paste Google Earth satellite pin view for ${khata}</span>
-            </div>
+          <div style="border:1px solid #000; height:58mm; display:flex; align-items:center; justify-content:center; margin-bottom:8px; text-align:center; padding:${satelliteSnapshotDataUrl ? "2px" : "8px"}; overflow:hidden;">
+            ${satelliteSnapshotDataUrl
+              ? `<img src="${satelliteSnapshotDataUrl}" alt="Google Earth Satellite Snapshot" style="width:100%; height:100%; object-fit:contain;" />`
+              : `<div>
+                  <strong style="font-size:8.6pt;">GOOGLE EARTH / SATELLITE LOCATION SNAPSHOT</strong><br/>
+                  <span style="font-size:7.8pt;">Latitude &amp; Longitude: <strong>${gps}</strong></span><br/>
+                  <span style="font-size:7.2pt; color:#334155;">Use Part IV (Auto-Capture Satellite / Paste Google Earth Screenshot) to embed map</span>
+                </div>`
+            }
           </div>
 
           <div style="font-weight:700; font-size:8pt; margin-bottom:4px; text-decoration:underline;">
             Enclosure 2 — Geo-Tagged Photographs of the Site Taken During Inspection (6 Nos.)
           </div>
           <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:8px;">
-            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
-              <strong style="font-size:7.6pt;">1. Front Elevation</strong>
-              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
-            </div>
-            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
-              <strong style="font-size:7.6pt;">2. Approach Road</strong>
-              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
-            </div>
-            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
-              <strong style="font-size:7.6pt;">3. Valuer Selfie at Site</strong>
-              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
-            </div>
-            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
-              <strong style="font-size:7.6pt;">4. Owner / Borrower at Site</strong>
-              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
-            </div>
-            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
-              <strong style="font-size:7.6pt;">5. Internal Rooms &amp; Finishes / Plot View</strong>
-              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
-            </div>
-            <div style="border:1px solid #000; height:38mm; padding:5px; display:flex; flex-direction:column; justify-content:space-between;">
-              <strong style="font-size:7.6pt;">6. Neighbourhood / Boundary View</strong>
-              <span style="font-size:7pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>
-            </div>
+            ${[
+              "1. Front Elevation",
+              "2. Approach Road",
+              "3. Valuer Selfie at Site",
+              "4. Owner / Borrower at Site",
+              "5. Internal Rooms & Finishes / Plot View",
+              "6. Neighbourhood / Boundary View",
+            ].map((lbl, idx) => {
+              const p = sitePhotos[idx];
+              return `<div style="border:1px solid #000; height:38mm; padding:3px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
+                <strong style="font-size:7.4pt;">${lbl}</strong>
+                ${p
+                  ? `<img src="${p.dataUrl}" alt="${lbl}" style="width:100%; height:30mm; object-fit:cover; border-radius:2px;" />`
+                  : `<span style="font-size:6.8pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>`
+                }
+              </div>`;
+            }).join("")}
           </div>
 
           <div style="padding:4px 8px; border:1px solid #000; font-size:7.4pt; display:flex; justify-content:space-between;">
@@ -2010,6 +2095,328 @@
         </div>`;
       document.getElementById("a4-modal").classList.remove("hidden");
     }
+
+    // =========================================================================
+    // GPS Camera (6 Site Photos + EXIF) & Google Earth / Satellite Snapshot
+    // =========================================================================
+    const sitePhotos = [null, null, null, null, null, null];
+    let satelliteSnapshotDataUrl = null;
+    let activeWebcamSlot = null;
+    let webcamStream = null;
+
+    function parseLatLon(str) {
+      if (!str) return null;
+      const matches = str.match(/-?\d+(?:\.\d+)?/g);
+      if (!matches || matches.length < 2) return null;
+      let lat = parseFloat(matches[0]);
+      let lon = parseFloat(matches[1]);
+      if (/S/i.test(str) && lat > 0) lat = -lat;
+      if (/W/i.test(str) && lon > 0) lon = -lon;
+      if (isNaN(lat) || isNaN(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+      return { lat, lon };
+    }
+
+    function formatGpsCoords(lat, lon) {
+      const ns = lat >= 0 ? "N" : "S";
+      const ew = lon >= 0 ? "E" : "W";
+      return `${Math.abs(lat).toFixed(6)}° ${ns}, ${Math.abs(lon).toFixed(6)}° ${ew}`;
+    }
+
+    function captureLiveGPS() {
+      if (!navigator.geolocation) {
+        alert("Geolocation is not supported by this browser.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const gpsStr = formatGpsCoords(pos.coords.latitude, pos.coords.longitude);
+          document.getElementById("bnd-gps").value = gpsStr;
+          generateSatelliteSnapshot();
+        },
+        (err) => alert("Unable to read live GPS: " + err.message),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    // Pure-JS EXIF GPS extractor for JPEG photos from GPS Map Camera / mobile cameras
+    function extractExifGps(buf) {
+      try {
+        const view = new DataView(buf);
+        if (view.getUint16(0, false) !== 0xFFD8) return null;
+        let offset = 2;
+        while (offset < view.byteLength) {
+          const marker = view.getUint16(offset, false);
+          offset += 2;
+          if (marker === 0xFFE1) {
+            if (view.getUint32(offset + 2, false) !== 0x45786966) break;
+            const tiff = offset + 8;
+            const le = view.getUint16(tiff, false) === 0x4949;
+            const firstIfd = view.getUint32(tiff + 4, le);
+            const entries = view.getUint16(tiff + firstIfd, le);
+            let gpsIfdOffset = null;
+            for (let i = 0; i < entries; i++) {
+              const e = tiff + firstIfd + 2 + i * 12;
+              if (view.getUint16(e, le) === 0x8825) {
+                gpsIfdOffset = tiff + view.getUint32(e + 8, le);
+                break;
+              }
+            }
+            if (!gpsIfdOffset) return null;
+            const gEntries = view.getUint16(gpsIfdOffset, le);
+            let latRef = "N", lonRef = "E", latArr = null, lonArr = null;
+            const readRat3 = (off) => {
+              const arr = [];
+              for (let k = 0; k < 3; k++) {
+                const n = view.getUint32(off + k * 8, le);
+                const d = view.getUint32(off + k * 8 + 4, le) || 1;
+                arr.push(n / d);
+              }
+              return arr[0] + arr[1] / 60 + arr[2] / 3600;
+            };
+            for (let i = 0; i < gEntries; i++) {
+              const e = gpsIfdOffset + 2 + i * 12;
+              const tag = view.getUint16(e, le);
+              const valOff = tiff + view.getUint32(e + 8, le);
+              if (tag === 1) latRef = String.fromCharCode(view.getUint8(e + 8));
+              if (tag === 3) lonRef = String.fromCharCode(view.getUint8(e + 8));
+              if (tag === 2) latArr = readRat3(valOff);
+              if (tag === 4) lonArr = readRat3(valOff);
+            }
+            if (latArr !== null && lonArr !== null) {
+              const lat = latRef === "S" ? -latArr : latArr;
+              const lon = lonRef === "W" ? -lonArr : lonArr;
+              return formatGpsCoords(lat, lon);
+            }
+            return null;
+          } else if ((marker & 0xFF00) !== 0xFF00) {
+            break;
+          } else {
+            offset += view.getUint16(offset, false);
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function renderPhotoWithGpsMapStamp(imgSrc, gpsText, placeText, addStamp) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          if (addStamp) {
+            const barH = Math.max(48, Math.round(h * 0.16));
+            ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+            ctx.fillRect(10, h - barH - 10, w - 20, barH);
+            // Mini map pin badge on left
+            ctx.fillStyle = "#f59e0b";
+            ctx.beginPath();
+            ctx.arc(34, h - barH / 2 - 10, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 12px Calibri, Arial, sans-serif";
+            ctx.fillText("GPS", 22, h - barH / 2 - 6);
+            // Text details
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold ${Math.max(12, Math.round(barH * 0.24))}px Calibri, Arial, sans-serif`;
+            ctx.fillText(`GPS Map Camera • ${placeText || "Site Inspection"}`, 58, h - barH + 8);
+            ctx.font = `${Math.max(11, Math.round(barH * 0.21))}px Calibri, Arial, sans-serif`;
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillText(`Lat / Lon: ${gpsText || "Captured at Site"}`, 58, h - barH + 26);
+            ctx.fillText(`Date: ${new Date().toLocaleString("en-IN")}`, 58, h - barH + 43);
+          }
+          resolve(canvas.toDataURL("image/jpeg", 0.86));
+        };
+        img.src = imgSrc;
+      });
+    }
+
+    async function setSlotPhoto(idx, imgSrc, gpsOverride, addStamp) {
+      const gpsVal = gpsOverride || document.getElementById("bnd-gps").value || "To be captured on site";
+      const placeVal = document.getElementById("meta-mouza").value || document.getElementById("in-khata").value;
+      const stamped = await renderPhotoWithGpsMapStamp(imgSrc, gpsVal, placeVal, addStamp);
+      sitePhotos[idx] = { dataUrl: stamped, gps: gpsVal, date: new Date().toLocaleDateString("en-IN") };
+      const prev = document.getElementById(`photo-prev-${idx}`);
+      prev.innerHTML = `<img src="${stamped}" style="width:100%; height:100%; object-fit:cover;" />`;
+    }
+
+    async function handleSitePhoto(idx, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const exifGps = extractExifGps(buf);
+      if (exifGps && !document.getElementById("bnd-gps").value) {
+        document.getElementById("bnd-gps").value = exifGps;
+      }
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        // If photo has EXIF GPS from a GPS Camera app, keep original stamp; otherwise add GPS Map Camera overlay
+        await setSlotPhoto(idx, e.target.result, exifGps, !exifGps);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function openWebcamForSlot(idx) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert("Live webcam is not available in this browser.");
+        return;
+      }
+      activeWebcamSlot = idx;
+      const labels = ["1. Front Elevation", "2. Approach Road", "3. Valuer Selfie", "4. Owner / Borrower", "5. Internal / Plot", "6. Neighbourhood"];
+      document.getElementById("webcam-title").textContent = `Live GPS Camera — ${labels[idx]}`;
+      document.getElementById("webcam-box").classList.remove("hidden");
+      try {
+        webcamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: idx === 2 ? "user" : "environment" } });
+        document.getElementById("webcam-video").srcObject = webcamStream;
+        if (!document.getElementById("bnd-gps").value && navigator.geolocation) {
+          captureLiveGPS();
+        }
+      } catch (err) {
+        alert("Camera access error: " + err.message);
+        closeWebcam();
+      }
+    }
+
+    async function snapWebcamPhoto() {
+      if (activeWebcamSlot === null) return;
+      const video = document.getElementById("webcam-video");
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth || 800;
+      canvas.height = video.videoHeight || 600;
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      await setSlotPhoto(activeWebcamSlot, canvas.toDataURL("image/jpeg", 0.9), null, true);
+      closeWebcam();
+    }
+
+    function closeWebcam() {
+      if (webcamStream) {
+        webcamStream.getTracks().forEach((t) => t.stop());
+        webcamStream = null;
+      }
+      activeWebcamSlot = null;
+      document.getElementById("webcam-box").classList.add("hidden");
+    }
+
+    function setSatellitePreview(dataUrl) {
+      satelliteSnapshotDataUrl = dataUrl;
+      document.getElementById("sat-paste-zone").innerHTML = `<img src="${dataUrl}" style="max-height:170px; max-width:100%; object-fit:contain;" />`;
+    }
+
+    function openGoogleEarth() {
+      const parsed = parseLatLon(document.getElementById("bnd-gps").value);
+      const url = parsed
+        ? `https://earth.google.com/web/@${parsed.lat},${parsed.lon},150a,450d,35y,0h,0t,0r`
+        : "https://earth.google.com/web/";
+      window.open(url, "_blank", "noopener");
+    }
+
+    function handleSatelliteUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => setSatellitePreview(e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    async function generateSatelliteSnapshot() {
+      const gpsRaw = document.getElementById("bnd-gps").value;
+      const parsed = parseLatLon(gpsRaw);
+      if (!parsed) {
+        alert("Please enter valid GPS Coordinates (e.g., 25.5941° N, 85.1376° E) or click Capture Live GPS first.");
+        return;
+      }
+      const { lat, lon } = parsed;
+      const zoom = 17;
+      const n = Math.pow(2, zoom);
+      const xExact = ((lon + 180) / 360) * n;
+      const latRad = (lat * Math.PI) / 180;
+      const yExact = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
+      const cx = Math.floor(xExact);
+      const cy = Math.floor(yExact);
+
+      const rawCanvas = document.createElement("canvas");
+      rawCanvas.width = 768;
+      rawCanvas.height = 768;
+      const rctx = rawCanvas.getContext("2d");
+      rctx.fillStyle = "#0f172a";
+      rctx.fillRect(0, 0, 768, 768);
+
+      const loadTile = (tx, ty) =>
+        new Promise((resolve) => {
+          const im = new Image();
+          im.crossOrigin = "anonymous";
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${ty}/${tx}`;
+        });
+
+      const jobs = [];
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          const tx = cx + dx;
+          const ty = cy + dy;
+          jobs.push(
+            loadTile(tx, ty).then((im) => {
+              if (im) rctx.drawImage(im, (dx + 1) * 256, (dy + 1) * 256, 256, 256);
+            })
+          );
+        }
+      }
+      await Promise.all(jobs);
+
+      // Crop 768x512 centered on exact Lat/Lon so pin is dead-center
+      const rawPinX = (1 + (xExact - cx)) * 256;
+      const rawPinY = (1 + (yExact - cy)) * 256;
+      const canvas = document.createElement("canvas");
+      canvas.width = 768;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      const srcY = Math.max(0, Math.min(256, Math.round(rawPinY - 256)));
+      ctx.drawImage(rawCanvas, 0, srcY, 768, 512, 0, 0, 768, 512);
+
+      const pinX = rawPinX;
+      const pinY = rawPinY - srcY;
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(pinX, pinY, 18, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(pinX, pinY, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bottom coordinate bar
+      ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
+      ctx.fillRect(0, 480, 768, 32);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 13px Calibri, Arial, sans-serif";
+      ctx.fillText(`Satellite Location Pin • Lat/Lon: ${formatGpsCoords(lat, lon)} • Khata/Plot: ${document.getElementById("in-khata").value}`, 12, 500);
+
+      setSatellitePreview(canvas.toDataURL("image/jpeg", 0.9));
+    }
+
+    document.getElementById("sat-paste-zone").addEventListener("paste", (e) => {
+      const items = (e.clipboardData || window.clipboardData).items;
+      for (const item of items) {
+        if (item.type.indexOf("image") !== -1) {
+          const blob = item.getAsFile();
+          const reader = new FileReader();
+          reader.onload = (ev) => setSatellitePreview(ev.target.result);
+          reader.readAsDataURL(blob);
+          e.preventDefault();
+          break;
+        }
+      }
+    });
 
     // Initialize all reactive engines on load
     applyBankProfile();
