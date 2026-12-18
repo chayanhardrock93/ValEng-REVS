@@ -655,6 +655,10 @@
                 <input id="lb-mvr" type="number" value="229.57" oninput="calcLBLocal()" />
               </div>
               <div>
+                <label class="lbl">MVR Audit Threshold (× MVR, 0 = Off)</label>
+                <input id="lb-mvr-mult" type="number" step="0.5" min="0" value="1.5" oninput="calcLBLocal()" />
+              </div>
+              <div>
                 <label class="lbl">Built-Up Area (Sq.Ft.)</label>
                 <input id="lb-bua" type="number" value="0" oninput="calcLBLocal()" />
               </div>
@@ -729,8 +733,8 @@
             <!-- Mandatory MVR Audit Defense Gate -->
             <div id="mvr-defense-panel" class="mvr-defense hidden">
               <h4 id="mvr-defense-title">⚠ MVR AUDIT DEFENSE ACTIVE</h4>
-              <p style="font-size:0.79rem; color:var(--textMuted); margin-bottom:0.65rem;">
-                Adopted Market Rate exceeds 1.5× Govt. MVR Circle Rate. Capture 3 local neighbor witnesses (Name + 10-digit mobile) &amp; portal/deed comparables to unlock PDF/DSC:
+              <p id="mvr-defense-desc" style="font-size:0.79rem; color:var(--textMuted); margin-bottom:0.65rem;">
+                Adopted Market Rate exceeds Govt. MVR Circle Rate threshold. Capture 3 local neighbor witnesses (Name + 10-digit mobile) &amp; portal/deed comparables to unlock PDF/DSC:
               </p>
               <div class="grid-form">
                 <div><label class="lbl">Witness 1 (Name &amp; Mobile)</label><input id="w1" type="text" placeholder="e.g., Ramesh Sharma — 98350xxxxx" oninput="updateDscGate()" /></div>
@@ -1233,7 +1237,8 @@
         const w3 = document.getElementById("w3").value.trim();
         const comps = document.getElementById("mvr-comps").value.trim();
         if (!w1 || !w2 || !w3 || !comps) {
-          reasons.push("MVR > 1.5×: Fill all 3 Witnesses & Comps");
+          const mvrMult = +document.getElementById("lb-mvr-mult").value || 1.5;
+          reasons.push(`MVR > ${mvrMult}×: Fill all 3 Witnesses & Comps`);
         }
       }
 
@@ -1315,8 +1320,9 @@
         landFmv = 0; mvrVal = 0; rcn = 0; drc = 0; fmv = 0;
       }
 
+      const mvrMult = +document.getElementById("lb-mvr-mult").value;
       const spread = mvr > 0 ? Math.round((rate / mvr) * 10) / 10 : 0;
-      const mvrRequired = mvr > 0 && rate > 1.5 * mvr && !(tenure && tenure.blockVal);
+      const mvrRequired = mvrMult > 0 && mvr > 0 && rate > mvrMult * mvr && !(tenure && tenure.blockVal);
       const govtComposite = mvrVal + drc + amenities + services;
       const var20Pct = govtComposite > 0 ? Math.round(((fmv - govtComposite) / govtComposite) * 10000) / 100 : 0;
       const isDualTier = fmv > 50000000;
@@ -1338,6 +1344,7 @@
       defPanel.classList.toggle("hidden", !mvrRequired);
       if (mvrRequired) {
         document.getElementById("mvr-defense-title").textContent = `⚠ MVR AUDIT DEFENSE ACTIVE (Adopted = ${spread}× MVR)`;
+        document.getElementById("mvr-defense-desc").textContent = `Adopted Market Rate exceeds ${mvrMult}× Govt. MVR Circle Rate. Capture 3 local neighbor witnesses (Name + 10-digit mobile) & portal/deed comparables to unlock PDF/DSC:`;
       }
 
       document.getElementById("wf-fmv").textContent = formatINR(fmv);
