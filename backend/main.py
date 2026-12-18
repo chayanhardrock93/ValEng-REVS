@@ -215,7 +215,7 @@ class RegistryClipPayload(BaseModel):
 def serve_dashboard():
     index_path = os.path.join(STATIC_DIR, "index.html")
     if os.path.isfile(index_path):
-        return FileResponse(index_path)
+        return FileResponse(index_path, headers={"Cache-Control": "no-store, max-age=0"})
     return {"message": "ValueNexus Pro V2.0 API is running."}
 
 
