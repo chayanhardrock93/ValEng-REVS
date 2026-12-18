@@ -2590,7 +2590,7 @@
           const parsed = parseLatLon(p ? p.gps : gps);
           const latStr = parsed ? `${Math.abs(parsed.lat).toFixed(6)}° ${parsed.lat >= 0 ? "N" : "S"}` : (p ? p.gps : gps);
           const lonStr = parsed ? `${Math.abs(parsed.lon).toFixed(6)}° ${parsed.lon >= 0 ? "E" : "W"}` : "—";
-          const locStr = (p && p.location) ? p.location : (mouza || khata);
+          const locStr = (p && p.location) ? p.location : (document.getElementById("meta-postal").value || resolvedGpsAddress || mouza || khata);
           const dtStr = (p && p.capturedAt) ? p.capturedAt : inspDate;
           return `<div style="border:1px solid #000; height:38mm; padding:2px 3px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
                 <strong style="font-size:7.2pt; line-height:1.1;">${lbl}</strong>
@@ -2619,8 +2619,24 @@
     // =========================================================================
     const sitePhotos = [null, null, null, null, null, null];
     let satelliteSnapshotDataUrl = null;
+    let resolvedGpsAddress = "";
     let activeWebcamSlot = null;
     let webcamStream = null;
+
+    async function reverseGeocode(lat, lon) {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&accept-language=en`);
+        if (!res.ok) return "";
+        const data = await res.json();
+        if (data && data.display_name) {
+          resolvedGpsAddress = data.display_name;
+          const postalEl = document.getElementById("meta-postal");
+          if (postalEl && !postalEl.value.trim()) postalEl.value = resolvedGpsAddress;
+          return resolvedGpsAddress;
+        }
+      } catch (_) {}
+      return "";
+    }
 
     function parseLatLon(str) {
       if (!str) return null;
@@ -2763,7 +2779,11 @@
 
     async function setSlotPhoto(idx, imgSrc, gpsOverride, addStamp, capturedAtOverride) {
       const gpsVal = gpsOverride || document.getElementById("bnd-gps").value || "To be captured on site";
-      const placeVal = document.getElementById("meta-mouza").value || document.getElementById("in-khata").value || "Site Location";
+      const parsed = parseLatLon(gpsVal);
+      if (parsed && !document.getElementById("meta-postal").value.trim() && !resolvedGpsAddress) {
+        await reverseGeocode(parsed.lat, parsed.lon);
+      }
+      const placeVal = document.getElementById("meta-postal").value.trim() || resolvedGpsAddress || document.getElementById("meta-mouza").value.trim() || document.getElementById("in-khata").value || "Site Location";
       const capturedAt = capturedAtOverride || new Date().toLocaleString("en-IN");
       const stamped = await renderPhotoWithGpsMapStamp(imgSrc, gpsVal, placeVal, capturedAt, addStamp);
       sitePhotos[idx] = { dataUrl: stamped, gps: gpsVal, location: placeVal, capturedAt };
@@ -2846,10 +2866,10 @@
       zone.style.position = "relative";
       zone.style.padding = "0";
       const gps = document.getElementById("bnd-gps").value || "To be captured on site";
-      const khata = document.getElementById("in-khata").value || "";
+      const loc = document.getElementById("meta-postal").value.trim() || resolvedGpsAddress || document.getElementById("meta-mouza").value.trim() || document.getElementById("in-khata").value || "";
       zone.innerHTML = `<img src="${dataUrl}" style="width:100%; height:190px; object-fit:cover; display:block;" />
         <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(15,23,42,0.86); color:#fff; padding:3px 8px; font-size:0.72rem; font-weight:700; text-align:left;">
-          Satellite Location Pin • Lat/Lon: ${gps} • Khata/Plot: ${khata}
+          ${loc ? `Location: ${loc} • ` : ""}Lat/Lon: ${gps}
         </div>`;
     }
 
@@ -2869,6 +2889,12 @@
         return;
       }
       const { lat, lon } = parsed;
+      reverseGeocode(lat, lon).then((addr) => {
+        if (addr && satelliteSnapshotDataUrl) {
+          const bar = document.querySelector("#sat-paste-zone div");
+          if (bar) bar.textContent = `Location: ${addr} • Lat/Lon: ${formatGpsCoords(lat, lon)}`;
+        }
+      });
       const zoom = 17;
       const n = Math.pow(2, zoom);
       const xExact = ((lon + 180) / 360) * n;
