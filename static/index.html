@@ -2768,8 +2768,9 @@
       const stamped = await renderPhotoWithGpsMapStamp(imgSrc, gpsVal, placeVal, capturedAt, addStamp);
       sitePhotos[idx] = { dataUrl: stamped, gps: gpsVal, location: placeVal, capturedAt };
       const prev = document.getElementById(`photo-prev-${idx}`);
-      prev.style.background = "#0f172a";
-      prev.innerHTML = `<img src="${stamped}" style="width:100%; height:100%; object-fit:contain;" />`;
+      prev.style.height = "auto";
+      prev.style.background = "transparent";
+      prev.innerHTML = `<img src="${stamped}" style="width:100%; height:auto; display:block;" />`;
       const parsed = parseLatLon(gpsVal);
       const latTxt = parsed ? `${Math.abs(parsed.lat).toFixed(6)}° ${parsed.lat >= 0 ? "N" : "S"}` : gpsVal;
       const lonTxt = parsed ? `${Math.abs(parsed.lon).toFixed(6)}° ${parsed.lon >= 0 ? "E" : "W"}` : "—";
