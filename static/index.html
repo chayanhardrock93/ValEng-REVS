@@ -818,6 +818,60 @@
                 </div>
               </div>
             </details>
+
+            <details style="margin-top:0.75rem; border-top:1px solid #eef1f4; padding-top:0.75rem;">
+              <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--brand);">+ Complete 7-Page Report Inputs (Owner, Location, Site Characteristics, Building &amp; Enclosures)</summary>
+              <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.75rem;">
+                <div class="grid-form">
+                  <div><label class="lbl">Report Ref. No. (Override)</label><input id="meta-refno" type="text" placeholder="Auto or e.g. AV&C/CBI/001/26-27" /></div>
+                  <div><label class="lbl">Date of Appointment</label><input id="meta-apptdate" type="date" /></div>
+                  <div><label class="lbl">Valuation / Report Date</label><input id="meta-valdate" type="date" /></div>
+                  <div><label class="lbl">Purpose of Valuation</label><input id="meta-purpose" type="text" value="Bank Credit / Mortgage Valuation" /></div>
+                  <div><label class="lbl">Owner Address, Phone &amp; Share Details</label><input id="meta-owner-addr" type="text" placeholder="Address, Mobile & Joint Share %" /></div>
+                  <div><label class="lbl">Documents Produced for Perusal</label><input id="meta-docs" type="text" value="Sale Deed / Jamabandi / Revenue Record" /></div>
+                  <div><label class="lbl">Postal Address of Property</label><input id="meta-postal" type="text" placeholder="Full postal address of property" /></div>
+                  <div><label class="lbl">City / Town &amp; Place</label><input id="meta-city" type="text" value="Gaya- 823001" /></div>
+                  <div><label class="lbl">Mandal / District</label><input id="meta-district" type="text" placeholder="e.g., Gaya / Patna" /></div>
+                  <div><label class="lbl">Area Type (Res / Comm / Ind)</label><input id="meta-areatype" type="text" value="Residential / Commercial" /></div>
+                  <div><label class="lbl">Area Class &amp; Socio-Economic</label><input id="meta-areaclass" type="text" value="Middle / Developing" /></div>
+                  <div><label class="lbl">High / Middle / Poor</label><input id="meta-socio" type="text" value="Middle" /></div>
+                  <div><label class="lbl">Urban / Semi-Urban / Rural</label><input id="meta-urban" type="text" value="Urban / Semi-Urban" /></div>
+                  <div><label class="lbl">Local Body (Corp / Mun / Panchayat)</label><input id="meta-localbody" type="text" value="Municipality / Corporation" /></div>
+                  <div><label class="lbl">Agri Land Conversion Status</label><input id="meta-agiconv" type="text" value="Not Applicable / Residential-Commercial Plot" /></div>
+                  <div><label class="lbl">Boundary Verification Status</label><input id="bnd-verify" type="text" value="Verified" /></div>
+                  <div><label class="lbl">Dimensions (N-S / S-N) Deed</label><input id="dim-ns-deed" type="text" placeholder="e.g., 60 ft" /></div>
+                  <div><label class="lbl">Dimensions (E-W / W-E) Deed</label><input id="dim-ew-deed" type="text" placeholder="e.g., 218 ft" /></div>
+                  <div><label class="lbl">Dimensions (N-S / S-N) Actual</label><input id="dim-ns-act" type="text" placeholder="e.g., 60 ft" /></div>
+                  <div><label class="lbl">Dimensions (E-W / W-E) Actual</label><input id="dim-ew-act" type="text" placeholder="e.g., 218 ft" /></div>
+                  <div><label class="lbl">Character of Locality</label><input id="site-char" type="text" value="Residential / Mixed Commercial" /></div>
+                  <div><label class="lbl">Classification of Locality</label><input id="site-class" type="text" value="Middle Class Developing Locality" /></div>
+                  <div><label class="lbl">Development of Surrounding Area</label><input id="site-dev" type="text" value="Well Developed" /></div>
+                  <div><label class="lbl">Civic Amenities Feasibility</label><input id="site-civic" type="text" value="Available within 1–2 km radius" /></div>
+                  <div><label class="lbl">Level / Topographical Condition</label><input id="site-level" type="text" value="Even / Plain Level" /></div>
+                  <div><label class="lbl">Shape of Land</label><input id="site-shape" type="text" value="Regular / Rectangular" /></div>
+                  <div><label class="lbl">Corner / Intermittent Land</label><input id="site-corner" type="text" value="Intermittent / Road Facing" /></div>
+                  <div><label class="lbl">Type of Road Available</label><input id="site-roadtype" type="text" value="Black-Top / PCC Road" /></div>
+                  <div><label class="lbl">Land Locked Land? (Yes/No)</label><input id="site-landlocked" type="text" value="No (Direct Road Access)" /></div>
+                  <div><label class="lbl">Water Potentiality</label><input id="site-water" type="text" value="Good (Municipal / Borewell)" /></div>
+                  <div><label class="lbl">Underground Sewerage System</label><input id="site-sewer" type="text" value="Available / Septic Tank" /></div>
+                  <div><label class="lbl">Power Supply Available?</label><input id="site-power" type="text" value="Yes" /></div>
+                  <div><label class="lbl">Advantages of Site</label><input id="site-adv" type="text" value="Clear road frontage &amp; civic proximity" /></div>
+                  <div><label class="lbl">Disadvantages of Site</label><input id="site-disadv" type="text" value="None observed" /></div>
+                  <div><label class="lbl">Building Type &amp; Construction</label><input id="bld-type" type="text" placeholder="Auto (Vacant Land / RCC)" /></div>
+                  <div><label class="lbl">Quality / Year / Floors / Height</label><input id="bld-specs" type="text" placeholder="e.g., Good • 2020 • G+1 • 10 ft" /></div>
+                  <div><label class="lbl">Construction Specifications (1–10)</label><input id="spec-desc" type="text" placeholder="Auto (Vacant Land / RCC Framed)" /></div>
+                  <div><label class="lbl">Additional Factor Add (+) / Less (-)</label><input id="abs-factors" type="text" placeholder="e.g., +0 / -0" /></div>
+                </div>
+                <div>
+                  <label class="lbl">Page 7 Enclosures List (1 per line)</label>
+                  <textarea id="meta-enclosures" rows="4" style="width:100%; font-family:inherit; font-size:0.78rem; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px;">1. Google earth location with latitude and longitude
+2. Geotagged photographs of the site taken during inspection.
+3. MVR Revision Notification issued by Government of Bihar
+4. The minimum per decimal rate of the land fixes under stamp (Year 2025-26)
+5. MVR taken from e- Nibandhan Website for land as well as for structures.</textarea>
+                </div>
+              </div>
+            </details>
           </div>
 
           <!-- Part IV: GPS Camera (6 Site Photos) & Google Earth / Satellite Snapshot -->
@@ -1648,6 +1702,15 @@
       return comps;
     }
 
+    function fmtReportDate(val, fallback) {
+      if (!val) return fallback;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        const [y, m, d] = val.split("-");
+        return `${d}/${m}/${y}`;
+      }
+      return val;
+    }
+
     function openA4Report() {
       const bankCode = document.getElementById("in-bank").value;
       const bank = BANK_PROFILES[bankCode];
@@ -1658,19 +1721,56 @@
       const distAmt = w.distPct !== null ? w.fmv * (w.distPct / 100) : Math.round(w.fmv * 0.80);
       const gps = document.getElementById("bnd-gps").value || "To be captured on site";
       const branch = document.getElementById("meta-branch").value || "XXX Branch";
-      const inspDate = document.getElementById("meta-inspdate").value || new Date().toLocaleDateString("en-IN");
-      const todayStr = new Date().toLocaleDateString("en-IN");
+      const todayStr = fmtReportDate(document.getElementById("meta-valdate").value, new Date().toLocaleDateString("en-IN"));
+      const inspDate = fmtReportDate(document.getElementById("meta-inspdate").value, todayStr);
+      const apptDate = fmtReportDate(document.getElementById("meta-apptdate").value, inspDate);
+      const refNoDisplay = document.getElementById("meta-refno").value || activeRefNo || "AV&C/XXX/000/FY-FY";
+      const purposeVal = document.getElementById("meta-purpose").value || "Bank Credit / Mortgage Valuation";
+      const ownerAddr = document.getElementById("meta-owner-addr").value;
+      const ownerDisplay = ownerAddr ? `<strong>${borrower}</strong><br/>${ownerAddr}` : `<strong>${borrower}</strong>`;
+      const docsPerusal = document.getElementById("meta-docs").value || "Sale Deed / Jamabandi / Revenue Record";
       const mouza = document.getElementById("meta-mouza").value || "";
       const reg2 = document.getElementById("meta-reg2").value || "";
       const tenure = document.getElementById("meta-tenure").value || "Freehold";
       const stateName = w.state || "BIHAR";
+      const districtVal = document.getElementById("meta-district").value || stateName;
+      const postalVal = document.getElementById("meta-postal").value || `${mouza || khata}, ${districtVal}`;
+      const placeStr = document.getElementById("meta-city").value || (stateName === "JHARKHAND" ? "Ranchi" : "Gaya- 823001");
+      const areaType = document.getElementById("meta-areatype").value || "Residential / Commercial";
+      const areaClass = document.getElementById("meta-areaclass").value || "Middle / Developing";
+      const socioClass = document.getElementById("meta-socio").value || "Middle";
+      const urbanClass = document.getElementById("meta-urban").value || "Urban / Semi-Urban";
+      const localBody = document.getElementById("meta-localbody").value || "Municipality / Corporation";
+      const agiConv = document.getElementById("meta-agiconv").value || "Not Applicable / Residential-Commercial Plot";
+      const bndVerify = document.getElementById("bnd-verify").value || "Verified";
+      const dimNsDeed = document.getElementById("dim-ns-deed").value;
+      const dimEwDeed = document.getElementById("dim-ew-deed").value;
+      const dimNsAct = document.getElementById("dim-ns-act").value;
+      const dimEwAct = document.getElementById("dim-ew-act").value;
+      const siteChar = document.getElementById("site-char").value || "Residential / Mixed Commercial";
+      const siteClass = document.getElementById("site-class").value || "Middle Class Developing Locality";
+      const siteDev = document.getElementById("site-dev").value || "Well Developed";
+      const siteCivic = document.getElementById("site-civic").value || "Available within 1–2 km radius";
+      const siteLevel = document.getElementById("site-level").value || "Even / Plain Level";
+      const siteShape = document.getElementById("site-shape").value || "Regular / Rectangular";
+      const siteCorner = document.getElementById("site-corner").value || "Intermittent / Road Facing";
+      const siteRoadType = document.getElementById("site-roadtype").value || "Black-Top / PCC Road";
+      const siteLandlocked = document.getElementById("site-landlocked").value || "No (Direct Road Access)";
+      const siteWater = document.getElementById("site-water").value || "Good (Municipal / Borewell)";
+      const siteSewer = document.getElementById("site-sewer").value || "Available / Septic Tank";
+      const sitePower = document.getElementById("site-power").value || "Yes";
+      const siteAdv = document.getElementById("site-adv").value || "Clear road frontage & civic proximity";
+      const siteDisadv = document.getElementById("site-disadv").value || "None observed";
       const decArea = (w.sqft / 435.6).toFixed(2);
       const ratePerDec = Math.round(w.rate * 435.6);
       const glrRatePerDec = w.sqft > 0 ? Math.round((w.mvrVal / w.sqft) * 435.6) : 0;
       const isVacant = w.bua <= 0;
-      const specText = isVacant ? "Vacant Land" : "RCC Framed / Masonry Structure";
+      const bldType = document.getElementById("bld-type").value || (isVacant ? "Vacant Land (No Building)" : "Residential / Commercial Building");
+      const bldSpecs = document.getElementById("bld-specs").value || (isVacant ? "N/A" : `BUA: ${w.bua.toLocaleString("en-IN")} Sq.Ft. | Age: ${w.age} Yrs / Life: ${w.life} Yrs`);
+      const specText = document.getElementById("spec-desc").value || (isVacant ? "Vacant Land" : "RCC Framed / Masonry Structure");
+      const absFactors = document.getElementById("abs-factors").value || "-";
+      const enclosuresList = (document.getElementById("meta-enclosures").value || "").split(/\r?\n/).filter(Boolean);
       const auditRef = `VALENG-SHA256-${(activeRefNo || "DRAFT").replace(/[^A-Z0-9]/gi, "").slice(0, 12)}`;
-      const placeStr = stateName === "JHARKHAND" ? "Ranchi" : "Gaya- 823001";
       const runHdr = `
         <div class="tvr-run-hdr">
           <div>Report generated on ${todayStr}</div>
@@ -1735,7 +1835,7 @@
           </div>
 
           <div style="display:flex; justify-content:space-between; font-size:7.8pt; font-weight:700; margin-bottom:5px;">
-            <span>Ref. No.: ${activeRefNo || "AV&C/XXX/000/FY-FY"}</span>
+            <span>Ref. No.: ${refNoDisplay}</span>
             <span>Date: ${todayStr}</span>
           </div>
 
@@ -1743,11 +1843,11 @@
             <colgroup><col style="width:7%"/><col style="width:41%"/><col style="width:52%"/></colgroup>
             <tr><td colspan="3" class="tvr-sec">PART-A BASIC DATA</td></tr>
             <tr><td colspan="3" class="tvr-sec">GENERAL</td></tr>
-            <tr><td>1</td><td>Purpose of valuation</td><td>Bank Credit / Mortgage Valuation</td></tr>
+            <tr><td>1</td><td>Purpose of valuation</td><td>${purposeVal}</td></tr>
             <tr><td>2. a.</td><td>Date of inspection</td><td>${inspDate}</td></tr>
             <tr><td>b.</td><td>Date on which valuation is made</td><td>${todayStr}</td></tr>
-            <tr><td>3</td><td>Name of the reported owner(s) and his/their address(es) with phone number (Detail of share of each owner in case of joint ownership) and address with phone number.</td><td><strong>${borrower}</strong></td></tr>
-            <tr><td>4</td><td>Document Produced for perusal</td><td>Sale Deed / Jamabandi / ${reg2 || "Revenue Record"}</td></tr>
+            <tr><td>3</td><td>Name of the reported owner(s) and his/their address(es) with phone number (Detail of share of each owner in case of joint ownership) and address with phone number.</td><td>${ownerDisplay}</td></tr>
+            <tr><td>4</td><td>Document Produced for perusal</td><td>${docsPerusal}</td></tr>
             <tr><td>5</td><td>Brief description of the property taken for valuation (including leasehold/ freehold, etc)</td><td>${tenure} • ${isVacant ? "Vacant Land" : "Land & Building"} (${decArea} Dec. / ${w.sqft.toLocaleString("en-IN")} Sq.Ft.)</td></tr>
             <tr><td>6</td><td>Scope of Valuation</td><td>Fair Market Value, Realizable Value &amp; Distress Value</td></tr>
             <tr><td>7</td><td>Is this report is to be used for any bank purpose, state the name of the bank, branch. (If Known)</td><td>Yes — ${bank.name}, ${branch}</td></tr>
@@ -1767,38 +1867,38 @@
           ${runHdr}
           <table class="tvr-grid">
             <colgroup><col style="width:7%"/><col style="width:39%"/><col style="width:18%"/><col style="width:18%"/><col style="width:18%"/></colgroup>
-            <tr><td class="num">f</td><td>Mandal/District</td><td colspan="3">${stateName}</td></tr>
-            <tr><td>2</td><td>Postal Address of the Property</td><td colspan="3">${mouza || khata}, ${stateName}</td></tr>
+            <tr><td class="num">f</td><td>Mandal/District</td><td colspan="3">${districtVal}</td></tr>
+            <tr><td>2</td><td>Postal Address of the Property</td><td colspan="3">${postalVal}</td></tr>
             <tr><td>3</td><td>City/ Town</td><td colspan="3">${placeStr}</td></tr>
-            <tr><td>4</td><td>Residential/ Commercial/ Industrial Area</td><td colspan="3">Residential / Commercial</td></tr>
-            <tr><td>5. .a.</td><td>Classification of Area</td><td colspan="3">Middle / Developing</td></tr>
-            <tr><td>b.</td><td>High/ Middle/ Poor</td><td colspan="3">Middle</td></tr>
-            <tr><td>c.</td><td>Urban/ Semi Urban/ Rural</td><td colspan="3">Urban / Semi-Urban</td></tr>
-            <tr><td>6</td><td>Coming under corporation limit/ village/ Panchayat/ Municipality</td><td colspan="3">${document.getElementById("meta-plan").value || "Municipality / Corporation"}</td></tr>
+            <tr><td>4</td><td>Residential/ Commercial/ Industrial Area</td><td colspan="3">${areaType}</td></tr>
+            <tr><td>5. .a.</td><td>Classification of Area</td><td colspan="3">${areaClass}</td></tr>
+            <tr><td>b.</td><td>High/ Middle/ Poor</td><td colspan="3">${socioClass}</td></tr>
+            <tr><td>c.</td><td>Urban/ Semi Urban/ Rural</td><td colspan="3">${urbanClass}</td></tr>
+            <tr><td>6</td><td>Coming under corporation limit/ village/ Panchayat/ Municipality</td><td colspan="3">${localBody}</td></tr>
             <tr><td>7</td><td>Whether covered under any state/ central Govt. encatchment (eg. Urban land ceiling Act) or notified agency area/ scheduled area/ Cantonment Area</td><td colspan="3">No (${w.tenureStatus})</td></tr>
-            <tr><td>8</td><td>In case it is an agricultural land, any conversion to house site plot is contemplated.</td><td colspan="3">Not Applicable / Residential-Commercial Plot</td></tr>
+            <tr><td>8</td><td>In case it is an agricultural land, any conversion to house site plot is contemplated.</td><td colspan="3">${agiConv}</td></tr>
             <tr><td>9</td><td>Boundaries of the properties</td><th class="ctr">As per Deed</th><th class="ctr">Actual</th><th class="ctr">Verification</th></tr>
-            <tr><td></td><td>North</td><td>${document.getElementById("bnd-n").value}</td><td>${document.getElementById("bnd-n").value}</td><td>Verified</td></tr>
-            <tr><td></td><td>South</td><td>${document.getElementById("bnd-s").value}</td><td>${document.getElementById("bnd-s").value}</td><td>Verified</td></tr>
-            <tr><td></td><td>East</td><td>${document.getElementById("bnd-e").value}</td><td>${document.getElementById("bnd-e").value}</td><td>Verified</td></tr>
-            <tr><td></td><td>West</td><td>${document.getElementById("bnd-w").value}</td><td>${document.getElementById("bnd-w").value}</td><td>Verified</td></tr>
+            <tr><td></td><td>North</td><td>${document.getElementById("bnd-n").value}</td><td>${document.getElementById("bnd-n").value}</td><td>${bndVerify}</td></tr>
+            <tr><td></td><td>South</td><td>${document.getElementById("bnd-s").value}</td><td>${document.getElementById("bnd-s").value}</td><td>${bndVerify}</td></tr>
+            <tr><td></td><td>East</td><td>${document.getElementById("bnd-e").value}</td><td>${document.getElementById("bnd-e").value}</td><td>${bndVerify}</td></tr>
+            <tr><td></td><td>West</td><td>${document.getElementById("bnd-w").value}</td><td>${document.getElementById("bnd-w").value}</td><td>${bndVerify}</td></tr>
             <tr><td colspan="5" class="tvr-sec">PROCEDURE OF VALUATION</td></tr>
             <tr><td colspan="5" class="tvr-sec">PART-B (LAND)</td></tr>
             <tr><td>1</td><td><strong>Dimensions of the property</strong></td><th colspan="2" class="ctr">As per Deed</th><th class="ctr">Actuals</th></tr>
-            <tr><td class="num">a</td><td>North to South</td><td colspan="2" rowspan="4" class="ctr">Extent: ${w.area} (${w.unit})</td><td rowspan="4" class="ctr">Actual: ${w.actualArea} (${w.unit})</td></tr>
-            <tr><td class="num">b</td><td>South to North</td></tr>
-            <tr><td class="num">c</td><td>East to West</td></tr>
-            <tr><td class="num">d</td><td>West to east</td></tr>
+            <tr><td class="num">a</td><td>North to South</td><td colspan="2" ${dimNsDeed ? "" : 'rowspan="4"'} class="ctr">${dimNsDeed || `Extent: ${w.area} (${w.unit})`}</td><td ${dimNsAct ? "" : 'rowspan="4"'} class="ctr">${dimNsAct || `Actual: ${w.actualArea} (${w.unit})`}</td></tr>
+            <tr><td class="num">b</td><td>South to North</td>${dimNsDeed ? `<td colspan="2" class="ctr">${dimNsDeed}</td><td class="ctr">${dimNsAct || dimNsDeed}</td>` : ""}</tr>
+            <tr><td class="num">c</td><td>East to West</td>${dimEwDeed ? `<td colspan="2" class="ctr">${dimEwDeed}</td><td class="ctr">${dimEwAct || dimEwDeed}</td>` : ""}</tr>
+            <tr><td class="num">d</td><td>West to east</td>${dimEwDeed ? `<td colspan="2" class="ctr">${dimEwDeed}</td><td class="ctr">${dimEwAct || dimEwDeed}</td>` : ""}</tr>
             <tr><td>2</td><td>Extent of Site</td><td colspan="3">Total land area = ${decArea} Decimal (${w.sqft.toLocaleString("en-IN")} Sq.Ft.)</td></tr>
             <tr><td>3</td><td>Whether occupied by owner/tenant. If occupied by tenant how long ? Rent received per month</td><td colspan="3">${tenure}</td></tr>
             <tr><td></td><td><strong>Characteristics of site</strong></td><td colspan="3"></td></tr>
-            <tr><td class="num">a</td><td>Character of locality</td><td colspan="3">Residential / Mixed Commercial</td></tr>
-            <tr><td class="num">b</td><td>Classification of locality</td><td colspan="3">Middle Class Developing Locality</td></tr>
-            <tr><td class="num">c</td><td>Development of surrounding area</td><td colspan="3">Well Developed</td></tr>
-            <tr><td class="num">d</td><td>Feasibility to the civic amenities like school, Hospital, Bus Stop, Market, etc.</td><td colspan="3">Available within 1–2 km radius</td></tr>
-            <tr><td class="num">e</td><td>Level of the land with topographical condition</td><td colspan="3">Even / Plain Level</td></tr>
-            <tr><td class="num">f</td><td>Shape of land</td><td colspan="3">Regular / Rectangular</td></tr>
-            <tr><td class="num">g</td><td>Type of use which it can be put</td><td colspan="3">Residential / Commercial</td></tr>
+            <tr><td class="num">a</td><td>Character of locality</td><td colspan="3">${siteChar}</td></tr>
+            <tr><td class="num">b</td><td>Classification of locality</td><td colspan="3">${siteClass}</td></tr>
+            <tr><td class="num">c</td><td>Development of surrounding area</td><td colspan="3">${siteDev}</td></tr>
+            <tr><td class="num">d</td><td>Feasibility to the civic amenities like school, Hospital, Bus Stop, Market, etc.</td><td colspan="3">${siteCivic}</td></tr>
+            <tr><td class="num">e</td><td>Level of the land with topographical condition</td><td colspan="3">${siteLevel}</td></tr>
+            <tr><td class="num">f</td><td>Shape of land</td><td colspan="3">${siteShape}</td></tr>
+            <tr><td class="num">g</td><td>Type of use which it can be put</td><td colspan="3">${areaType}</td></tr>
             <tr><td class="num">h</td><td>Any usage restriction</td><td colspan="3">${w.tenureStatus === "CLEAR" ? "None" : w.tenureStatus}</td></tr>
             <tr><td class="num">i</td><td>Tenure of land</td><td colspan="3">${tenure}</td></tr>
           </table>
@@ -1811,34 +1911,34 @@
           <table class="tvr-grid">
             <colgroup><col style="width:7%"/><col style="width:39%"/><col style="width:18%"/><col style="width:18%"/><col style="width:18%"/></colgroup>
             <tr><td class="num">j</td><td>Plot in town planning approved layout ?</td><td colspan="3">${document.getElementById("meta-plan").value || "Yes / Demarcated"}</td></tr>
-            <tr><td class="num">k</td><td>Corner or intermittent land ?</td><td colspan="3">Intermittent / Road Facing</td></tr>
+            <tr><td class="num">k</td><td>Corner or intermittent land ?</td><td colspan="3">${siteCorner}</td></tr>
             <tr><td class="num">l</td><td>Road facilities</td><td colspan="3">${document.getElementById("gis-road").value}</td></tr>
-            <tr><td class="num">m</td><td>Type of road available at present</td><td colspan="3">Black-Top / PCC Road</td></tr>
+            <tr><td class="num">m</td><td>Type of road available at present</td><td colspan="3">${siteRoadType}</td></tr>
             <tr><td class="num">n</td><td>Width of road ?</td><td colspan="3">${document.getElementById("gis-road").value}</td></tr>
-            <tr><td class="num">o</td><td>Is it a land locked land ?</td><td colspan="3">No (Direct Road Access)</td></tr>
-            <tr><td class="num">p</td><td>Water Potentiality</td><td colspan="3">Good (Municipal / Borewell)</td></tr>
-            <tr><td class="num">q</td><td>Underground sewerage system</td><td colspan="3">Available / Septic Tank</td></tr>
-            <tr><td class="num">r</td><td>Power supply is available in the site ?</td><td colspan="3">Yes</td></tr>
-            <tr><td class="num">s</td><td>Advantages of the site</td><td colspan="3">Clear road frontage &amp; civic proximity</td></tr>
-            <tr><td class="num">t</td><td>Disadvantages of the site</td><td colspan="3">None observed</td></tr>
+            <tr><td class="num">o</td><td>Is it a land locked land ?</td><td colspan="3">${siteLandlocked}</td></tr>
+            <tr><td class="num">p</td><td>Water Potentiality</td><td colspan="3">${siteWater}</td></tr>
+            <tr><td class="num">q</td><td>Underground sewerage system</td><td colspan="3">${siteSewer}</td></tr>
+            <tr><td class="num">r</td><td>Power supply is available in the site ?</td><td colspan="3">${sitePower}</td></tr>
+            <tr><td class="num">s</td><td>Advantages of the site</td><td colspan="3">${siteAdv}</td></tr>
+            <tr><td class="num">t</td><td>Disadvantages of the site</td><td colspan="3">${siteDisadv}</td></tr>
             <tr><td>4</td><td><strong>Reasonable Estimate</strong></td><td colspan="3"></td></tr>
             <tr><td>A</td><td colspan="4" class="tvr-sec ctr">PART-A (VALUATION OF LAND)</td></tr>
             <tr><td class="num">a</td><td>Size of plot</td><td colspan="3" class="ctr">Total land area = ${decArea} Decimal</td></tr>
-            <tr><td></td><td>North to South and South to North</td><td colspan="3">As per Deed / Site</td></tr>
-            <tr><td></td><td>East &amp; West</td><td colspan="3">As per Deed / Site</td></tr>
-            <tr><td></td><td>West to east</td><td colspan="3">As per Deed / Site</td></tr>
+            <tr><td></td><td>North to South and South to North</td><td colspan="3">${dimNsAct || dimNsDeed || "As per Deed / Site"}</td></tr>
+            <tr><td></td><td>East &amp; West</td><td colspan="3">${dimEwAct || dimEwDeed || "As per Deed / Site"}</td></tr>
+            <tr><td></td><td>West to east</td><td colspan="3">${dimEwAct || dimEwDeed || "As per Deed / Site"}</td></tr>
             <tr><td class="num">b</td><td>Total extent of plot</td><td colspan="3" class="ctr">Total land area = ${decArea} Decimal (${w.sqft.toLocaleString("en-IN")} Sq.Ft.)</td></tr>
             <tr><td class="num">c</td><td>Prevailing market rate</td><td colspan="3" class="ctr">The PMR in this locality is ${formatINR(ratePerDec)} per decimal (${formatINR(w.rate)}/sq.ft.).</td></tr>
             <tr><td class="num">d</td><td>Guideline rate obtained from the Registrar's office (an evidence thereof to be enclosed)</td><td colspan="3" class="ctr">The GLR in this locality is ${formatINR(glrRatePerDec)}/decimal. Cost = ${decArea} x ${formatINR(glrRatePerDec)} = ${formatINR(w.mvrVal)}</td></tr>
             <tr><td class="num">e</td><td>Assessed/adopted rate of valuation</td><td colspan="3" class="ctr">${formatINR(ratePerDec)} / decimal (${formatINR(w.rate)} / sq.ft.)</td></tr>
             <tr><td class="num">f</td><td>Value of land</td><td colspan="3" class="ctr">${decArea} x ${formatINR(ratePerDec)} = <strong>${formatINR(w.landFmv)}</strong></td></tr>
             <tr><td colspan="5" class="tvr-sec">PART-C BUILDING</td></tr>
-            <tr><td>1</td><td>Type of Building</td><td colspan="3" rowspan="5" class="ctr">${isVacant ? "Vacant Land (No Building)" : "Residential / Commercial Building"}</td></tr>
+            <tr><td>1</td><td>Type of Building</td><td colspan="3" rowspan="5" class="ctr">${bldType}</td></tr>
             <tr><td>2</td><td>Type of Construction</td></tr>
             <tr><td>3</td><td>Quality of Construction</td></tr>
             <tr><td>4</td><td>Year of Construction</td></tr>
             <tr><td>5</td><td>Residual Age</td></tr>
-            <tr><td>6</td><td>Plinth Area (As per IS 3861-1975)</td><td colspan="3" rowspan="4" class="ctr">${isVacant ? "N/A" : `BUA: ${w.bua.toLocaleString("en-IN")} Sq.Ft. | Age: ${w.age} Yrs / Life: ${w.life} Yrs`}</td></tr>
+            <tr><td>6</td><td>Plinth Area (As per IS 3861-1975)</td><td colspan="3" rowspan="4" class="ctr">${bldSpecs}</td></tr>
             <tr><td>7</td><td>Condition of Building</td></tr>
             <tr><td>8</td><td>Number of Floors</td></tr>
             <tr><td>9</td><td>Height of Floor</td></tr>
@@ -1943,8 +2043,8 @@
             <tr><td>d</td><td>Services</td><td colspan="2" class="num">-</td><td colspan="2" class="num">${formatINR(w.services)}</td></tr>
             <tr><td>e</td><td>Total</td><td colspan="2" class="num">${formatINR(w.mvrVal)}</td><td colspan="2" class="num">${formatINR(w.fmv)}</td></tr>
             <tr><td>f</td><td>Total (Say)</td><td colspan="2" class="num">${formatINR(w.mvrVal)}</td><td colspan="2" class="num">${formatINR(w.fmv)}</td></tr>
-            <tr><td></td><td>Factor favouring for an additional value Add (+)</td><td colspan="4">-</td></tr>
-            <tr><td></td><td>Factor favouring for an less value Add (-)</td><td colspan="4">-</td></tr>
+            <tr><td></td><td>Factor favouring for an additional value Add (+)</td><td colspan="4">${absFactors}</td></tr>
+            <tr><td></td><td>Factor favouring for an less value Add (-)</td><td colspan="4">${absFactors}</td></tr>
             <tr><td>I</td><td>The Present Market Value of Land</td><td colspan="4" class="num"><strong>${formatINR(w.landFmv)}</strong></td></tr>
             <tr><td>II</td><td>Present Value of Building</td><td colspan="4" class="num">${formatINR(w.drc + w.amenities)}</td></tr>
             <tr><td>III</td><td>Services</td><td colspan="4" class="num">${formatINR(w.services)}</td></tr>
@@ -2002,7 +2102,7 @@
             <tr><td class="ctr">II</td><td>Purpose of Valuation &amp; appointing authority</td><td><strong>Valuation for ${bank.name}. For bank purpose only.</strong></td></tr>
             <tr><td class="ctr">III</td><td>Identity of valuer &amp; any expert involved in the valuation</td><td><strong>Vr. Anahat Vikram</strong>, Registered Valuer, Chartered Engineer, Professional Engineer &amp; Panel Valuer. B.Eng(Civil), M.Sc. (Real Estate Valuation), MBA (IIM-Kozhikode), AMIE, AIV, C.Eng, P.Eng. (IEI &amp; ECI)</td></tr>
             <tr><td class="ctr">IV</td><td>Disclosure of the valuer interest or conflict, if any</td><td>No</td></tr>
-            <tr><td class="ctr">V</td><td>Date of appointment, Valuation date &amp; date of report</td><td>Date of appointment: ${inspDate}, Date of Inspection/ Valuation: ${inspDate}, Date of report: ${todayStr}</td></tr>
+            <tr><td class="ctr">V</td><td>Date of appointment, Valuation date &amp; date of report</td><td>Date of appointment: ${apptDate}, Date of Inspection/ Valuation: ${inspDate}, Date of report: ${todayStr}</td></tr>
             <tr><td class="ctr">VI</td><td>Inspection &amp; investigation undertaken</td><td>Data of valuation is as per site identification by the purchaser/mortgager/representatives during site visit conducted and local real estate agent, local person as well as various real estate website browsed to arrive at fair market value of the subject property under valuation.</td></tr>
           </table>
           <div class="tvr-footer">6</div>
@@ -2028,11 +2128,7 @@
           <div style="margin-top:10px; font-size:7.8pt; line-height:1.45;">
             <div><strong>Note: This report contains 7 pages.</strong></div>
             <div style="margin-top:4px;"><strong>Enclosures:</strong></div>
-            <div>1. Google earth location with latitude and longitude</div>
-            <div>2. Geotagged photographs of the site taken during inspection.</div>
-            <div>3. MVR Revision Notification issued by Government of Bihar</div>
-            <div>4. The minimum per decimal rate of the land fixes under stamp (Year 2025-26)</div>
-            <div>5. MVR taken from e- Nibandhan Website for land as well as for structures.</div>
+            ${enclosuresList.map(line => `<div>${line}</div>`).join("")}
           </div>
           <div class="tvr-footer">7</div>
         </div>
