@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,7 +29,13 @@
       --errorBorder: #f5b2b2;
       --cardShadow: 0 0 0 1px rgba(29, 45, 62, 0.05), 0 2px 8px rgba(29, 45, 62, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: "72", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bgCanvas);
@@ -36,7 +43,12 @@
       padding: 0 0 2rem 0;
       line-height: 1.5;
     }
-    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 1.25rem; }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
 
     header {
       background: var(--shellBg);
@@ -53,9 +65,25 @@
       box-shadow: var(--cardShadow);
       margin-bottom: 1rem;
     }
-    header h1 { font-size: 1.12rem; font-weight: 700; color: var(--textMain); }
-    header p { font-size: 0.76rem; color: var(--textMuted); margin-top: 0.2rem; }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+
+    header h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--textMain);
+    }
+
+    header p {
+      font-size: 0.76rem;
+      color: var(--textMuted);
+      margin-top: 0.2rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
 
     .pill {
       font-size: 0.73rem;
@@ -66,8 +94,18 @@
       color: var(--success);
       border: 1px solid #b5dfc7;
     }
-    .pill.blocked { background: var(--errorBg); color: var(--error); border-color: var(--errorBorder); }
-    .pill.locked { background: var(--brandSoft); color: var(--brand); border-color: #b8dcff; }
+
+    .pill.blocked {
+      background: var(--errorBg);
+      color: var(--error);
+      border-color: var(--errorBorder);
+    }
+
+    .pill.locked {
+      background: var(--brandSoft);
+      color: var(--brand);
+      border-color: #b8dcff;
+    }
 
     .intake-panel {
       background: var(--cardBg);
@@ -77,6 +115,7 @@
       margin-bottom: 1rem;
       box-shadow: var(--cardShadow);
     }
+
     .intake-head {
       display: flex;
       flex-wrap: wrap;
@@ -87,13 +126,20 @@
       padding-bottom: 0.65rem;
       border-bottom: 1px solid #eef1f4;
     }
-    .intake-head h2 { font-size: 0.94rem; font-weight: 700; color: var(--textMain); }
+
+    .intake-head h2 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--textMain);
+    }
+
     .grid-form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 0.75rem;
       align-items: end;
     }
+
     label.lbl {
       display: block;
       font-size: 0.72rem;
@@ -101,7 +147,10 @@
       color: var(--textMuted);
       margin-bottom: 0.24rem;
     }
-    input, select, textarea {
+
+    input,
+    select,
+    textarea {
       width: 100%;
       padding: 0.46rem 0.65rem;
       border: 1px solid var(--fieldBorder);
@@ -112,7 +161,10 @@
       font-family: inherit;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    input:focus, select:focus, textarea:focus {
+
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--brand);
       box-shadow: 0 0 0 2px rgba(0, 112, 242, 0.2);
@@ -127,23 +179,41 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary, .btn-amber {
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary,
+    .btn-amber {
       background: var(--brand);
       color: #fff;
       border-color: var(--brand);
     }
-    .btn-primary:hover:not(:disabled), .btn-amber:hover:not(:disabled) {
+
+    .btn-primary:hover:not(:disabled),
+    .btn-amber:hover:not(:disabled) {
       background: var(--brandHover);
       border-color: var(--brandHover);
     }
+
     .btn-outline {
       background: #fff;
       border: 1px solid var(--fieldBorder);
       color: var(--brand);
     }
-    .btn-outline:hover:not(:disabled) { background: var(--brandSoft); border-color: var(--brand); }
-    .btn-danger { background: var(--errorBg); color: var(--error); border: 1px solid var(--errorBorder); }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--brandSoft);
+      border-color: var(--brand);
+    }
+
+    .btn-danger {
+      background: var(--errorBg);
+      color: var(--error);
+      border: 1px solid var(--errorBorder);
+    }
 
     .tabs {
       background: var(--cardBg);
@@ -156,6 +226,7 @@
       margin-bottom: 1rem;
       box-shadow: var(--cardShadow);
     }
+
     .tab-btn {
       padding: 0.78rem 1rem;
       border: none;
@@ -167,7 +238,11 @@
       color: var(--textMuted);
       transition: all 0.15s ease;
     }
-    .tab-btn:hover { color: var(--brand); }
+
+    .tab-btn:hover {
+      color: var(--brand);
+    }
+
     .tab-btn.active {
       color: var(--brand);
       border-bottom-color: var(--brand);
@@ -180,7 +255,12 @@
       gap: 1.25rem;
       align-items: start;
     }
-    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .card {
       background: var(--cardBg);
@@ -190,6 +270,7 @@
       box-shadow: var(--cardShadow);
       margin-bottom: 1rem;
     }
+
     .card h3 {
       font-size: 0.96rem;
       font-weight: 700;
@@ -211,6 +292,7 @@
       gap: 1rem;
       box-shadow: var(--cardShadow);
     }
+
     .dark-card h4 {
       font-size: 0.76rem;
       text-transform: uppercase;
@@ -219,6 +301,7 @@
       font-weight: 700;
       margin-bottom: 0.6rem;
     }
+
     .wf-row {
       display: flex;
       justify-content: space-between;
@@ -228,8 +311,18 @@
       font-size: 0.85rem;
       gap: 0.5rem;
     }
-    .wf-row .val { font-weight: 700; text-align: right; color: var(--textMain); }
-    .wf-row.highlight .val { font-size: 1.2rem; color: var(--brand); }
+
+    .wf-row .val {
+      font-weight: 700;
+      text-align: right;
+      color: var(--textMain);
+    }
+
+    .wf-row.highlight .val {
+      font-size: 1.2rem;
+      color: var(--brand);
+    }
+
     .words-sub {
       font-size: 0.76rem;
       color: var(--textMuted);
@@ -246,12 +339,14 @@
       padding: 1rem 1.15rem;
       margin-top: 1rem;
     }
+
     .mvr-defense h4 {
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--brand);
       margin-bottom: 0.5rem;
     }
+
     .mvr-defense .grid-form {
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     }
@@ -266,6 +361,7 @@
       font-size: 0.82rem;
       color: #004080;
     }
+
     .tenure-box.danger {
       background: var(--errorBg);
       border-color: var(--errorBorder);
@@ -296,11 +392,14 @@
       font-size: 0.82rem;
       margin-bottom: 0.85rem;
     }
-    th, td {
+
+    th,
+    td {
       text-align: left;
       padding: 0.48rem 0.5rem;
       border-bottom: 1px solid #eef1f4;
     }
+
     th {
       font-size: 0.71rem;
       text-transform: uppercase;
@@ -316,11 +415,27 @@
       margin-bottom: 1rem;
       display: none;
     }
-    .status-banner.show { display: block; }
-    .status-banner.error { background: var(--errorBg); color: var(--error); border: 1px solid var(--errorBorder); }
-    .status-banner.success { background: var(--successBg); color: var(--success); border: 1px solid #b5dfc7; }
 
-    .hidden { display: none !important; }
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner.error {
+      background: var(--errorBg);
+      color: var(--error);
+      border: 1px solid var(--errorBorder);
+    }
+
+    .status-banner.success {
+      background: var(--successBg);
+      color: var(--success);
+      border: 1px solid #b5dfc7;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     .checkbox-row {
       display: flex;
       align-items: center;
@@ -329,7 +444,10 @@
       font-weight: 600;
       padding-bottom: 0.4rem;
     }
-    .checkbox-row input { width: auto; }
+
+    .checkbox-row input {
+      width: auto;
+    }
 
     pre.json-box {
       background: #f8f9fa;
@@ -347,6 +465,7 @@
       size: A4 portrait;
       margin: 0;
     }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -358,6 +477,7 @@
       overflow-y: auto;
       z-index: 1000;
     }
+
     .a4-sheet-container {
       background: #fff;
       width: 210mm;
@@ -369,6 +489,7 @@
       line-height: 1.34;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
+
     .a4-toolbar {
       display: flex;
       justify-content: space-between;
@@ -377,12 +498,19 @@
       margin-bottom: 0.85rem;
       border-bottom: 2px solid var(--brand);
     }
+
     .a4-page {
       padding: 0 0 10mm 0;
       border-bottom: 2px dashed #cbd5e1;
       margin-bottom: 10mm;
     }
-    .a4-page:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .a4-page:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
     .a4-hero {
       background: linear-gradient(135deg, #0f294a 0%, #1e3a8a 100%);
       color: #fff;
@@ -394,6 +522,7 @@
       align-items: flex-start;
       gap: 10px;
     }
+
     .a4-badge {
       display: inline-block;
       background: #0d9488;
@@ -405,6 +534,7 @@
       margin-top: 4px;
       text-transform: uppercase;
     }
+
     .a4-sec-bar {
       background: #e2e8f0;
       color: #0f294a;
@@ -415,6 +545,7 @@
       margin: 7px 0 4px 0;
       text-transform: uppercase;
     }
+
     .a4-part-banner {
       background: #0f294a;
       color: #fff;
@@ -426,32 +557,71 @@
       text-align: center;
       text-transform: uppercase;
     }
+
     table.a4-grid {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 6px;
       font-size: 7.4pt;
     }
-    table.a4-grid th, table.a4-grid td {
+
+    table.a4-grid th,
+    table.a4-grid td {
       border: 1px solid #cbd5e1;
       padding: 3.5px 5px;
       vertical-align: top;
     }
+
     table.a4-grid th {
       background: #f1f5f9;
       color: #0f294a;
       font-weight: 700;
       text-align: left;
     }
+
     @media print {
-      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .wrap { display: none !important; }
-      .modal-backdrop { position: static; background: none; padding: 0; }
-      .a4-sheet-container { box-shadow: none; width: 100%; max-width: 100%; padding: 0; }
-      .a4-toolbar { display: none !important; }
-      .a4-page { page-break-after: always; break-after: page; border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+      body {
+        background: #fff;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .wrap {
+        display: none !important;
+      }
+
+      .modal-backdrop {
+        position: static;
+        background: none;
+        padding: 0;
+      }
+
+      .a4-sheet-container {
+        box-shadow: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .a4-toolbar {
+        display: none !important;
+      }
+
+      .a4-page {
+        page-break-after: always;
+        break-after: page;
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
     }
+
     /* 7-Page Technical Valuation Report Exact Format */
     .tvr-page {
       display: flex;
@@ -464,13 +634,16 @@
       line-height: 1.18;
       color: #000;
     }
+
     .tvr-p1 table.tvr-grid {
       font-size: 11pt;
       flex: 1;
     }
+
     .tvr-p1 table.tvr-grid td {
       padding: 2.5px 5px;
     }
+
     .tvr-letterhead {
       border-bottom: 1.5px solid #000;
       padding-bottom: 5px;
@@ -479,6 +652,7 @@
       justify-content: space-between;
       align-items: flex-end;
     }
+
     .tvr-run-hdr {
       display: flex;
       justify-content: space-between;
@@ -486,6 +660,7 @@
       font-weight: 700;
       margin-bottom: 6px;
     }
+
     .tvr-footer {
       margin-top: auto;
       padding-top: 6px;
@@ -493,26 +668,48 @@
       font-size: 8.4pt;
       font-weight: 700;
     }
+
     table.tvr-grid {
       width: 100%;
       border-collapse: collapse;
       font-size: 11pt;
       margin-bottom: 4px;
     }
-    table.tvr-grid th, table.tvr-grid td {
+
+    table.tvr-grid th,
+    table.tvr-grid td {
       border: 1px solid #000;
       padding: 1.8px 4px;
       vertical-align: top;
       text-align: left;
     }
+
     table.tvr-grid th {
       font-weight: 400;
       background: #fff;
     }
-    table.tvr-grid td.num, table.tvr-grid th.num { text-align: right; }
-    table.tvr-grid td.ctr, table.tvr-grid th.ctr { text-align: center; }
-    .tvr-ul { text-decoration: underline; font-weight: 700; }
-    .tvr-sec { font-weight: 700; text-transform: uppercase; background: #fff; }
+
+    table.tvr-grid td.num,
+    table.tvr-grid th.num {
+      text-align: right;
+    }
+
+    table.tvr-grid td.ctr,
+    table.tvr-grid th.ctr {
+      text-align: center;
+    }
+
+    .tvr-ul {
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .tvr-sec {
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #fff;
+    }
+
     .tvr-sig-row {
       display: flex;
       justify-content: space-between;
@@ -520,18 +717,21 @@
       font-size: 8.3pt;
       font-weight: 700;
     }
+
     .tvr-sig-right {
       width: 48%;
       text-align: left;
     }
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <header>
       <div>
         <h1>ValEng REVS — Immovable Property &amp; IBA Bank Valuation ERP</h1>
-        <p>ValEng REVS • IBBI Rules 2017 (L&amp;B) • IBA Format-A &amp; Format-A/1 (&gt;₹5 Cr) • Income-Tax Act 2025 (Sec. 514) • Bihar &amp; Jharkhand CNT/SPT • CPWD &amp; IS-516 NDT</p>
+        <p>ValEng REVS • IBBI Rules 2017 (L&amp;B) • IBA Format-A &amp; Format-A/1 (&gt;₹5 Cr) • Income-Tax Act 2025
+          (Sec. 514) • Bihar &amp; Jharkhand CNT/SPT • CPWD &amp; IS-516 NDT</p>
       </div>
       <div class="header-actions">
         <span class="pill" id="wall-pill">CHINESE WALL: VERIFIED CLEAR</span>
@@ -584,7 +784,8 @@
 
     <!-- Strict Single-View Isolated Tabs (Zero SFA) -->
     <div class="tabs">
-      <button class="tab-btn active" data-tab="VALUER" onclick="switchTab('VALUER')">01. Registered Valuer (Land &amp; Building)</button>
+      <button class="tab-btn active" data-tab="VALUER" onclick="switchTab('VALUER')">01. Registered Valuer (Land &amp;
+        Building)</button>
       <button class="tab-btn" data-tab="CPWD" onclick="switchTab('CPWD')">02. Qty Estimator (CPWD PAR/DSR)</button>
       <button class="tab-btn" data-tab="BCC" onclick="switchTab('BCC')">03. Civil Eng. (BCC 1–3 &amp; OC)</button>
       <button class="tab-btn" data-tab="NDT" onclick="switchTab('NDT')">04. Structural Eng. (IS-516 NDT)</button>
@@ -706,12 +907,22 @@
             <!-- Floor-wise Building DRC (IBA Clause 14B) -->
             <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid #eef1f4;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                <strong style="font-size:0.82rem; color:var(--textMain);">Clause 14B — Floor-Wise Building DRC (Optional Override)</strong>
-                <button class="btn btn-outline" style="padding:0.3rem 0.65rem; font-size:0.75rem;" onclick="addFloorRow()">+ Add Floor</button>
+                <strong style="font-size:0.82rem; color:var(--textMain);">Clause 14B — Floor-Wise Building DRC (Optional
+                  Override)</strong>
+                <button class="btn btn-outline" style="padding:0.3rem 0.65rem; font-size:0.75rem;"
+                  onclick="addFloorRow()">+ Add Floor</button>
               </div>
               <table>
                 <thead>
-                  <tr><th>Floor Name</th><th>Area (Sq.Ft.)</th><th>Repl. Rate (₹)</th><th>Age (Yrs)</th><th>Life (Yrs)</th><th>Net DRC</th><th></th></tr>
+                  <tr>
+                    <th>Floor Name</th>
+                    <th>Area (Sq.Ft.)</th>
+                    <th>Repl. Rate (₹)</th>
+                    <th>Age (Yrs)</th>
+                    <th>Life (Yrs)</th>
+                    <th>Net DRC</th>
+                    <th></th>
+                  </tr>
                 </thead>
                 <tbody id="floor-rows"></tbody>
               </table>
@@ -721,9 +932,12 @@
             <div id="dual-tier-panel" class="tenure-box hidden">
               <strong id="dual-tier-title">DUAL-TIER / GUIDELINE VARIANCE COMPLIANCE</strong>
               <div class="grid-form" style="margin-top:0.55rem;">
-                <div><label class="lbl">SARFAESI Compliant (Y/N)</label><input id="dt-sarfaesi" type="text" value="Yes — Clear marketable access" /></div>
-                <div><label class="lbl">Entire Land Mortgaged (Y/N)</label><input id="dt-entire" type="text" value="Yes — 100% demarcated plot" /></div>
-                <div><label class="lbl">≥20% Guideline Variance Justification</label><input id="dt-var20" type="text" placeholder="e.g., Commercial frontage & recent SRO comps" /></div>
+                <div><label class="lbl">SARFAESI Compliant (Y/N)</label><input id="dt-sarfaesi" type="text"
+                    value="Yes — Clear marketable access" /></div>
+                <div><label class="lbl">Entire Land Mortgaged (Y/N)</label><input id="dt-entire" type="text"
+                    value="Yes — 100% demarcated plot" /></div>
+                <div><label class="lbl">≥20% Guideline Variance Justification</label><input id="dt-var20" type="text"
+                    placeholder="e.g., Commercial frontage & recent SRO comps" /></div>
               </div>
             </div>
 
@@ -734,13 +948,18 @@
             <div id="mvr-defense-panel" class="mvr-defense hidden">
               <h4 id="mvr-defense-title">⚠ MVR AUDIT DEFENSE ACTIVE</h4>
               <p id="mvr-defense-desc" style="font-size:0.79rem; color:var(--textMuted); margin-bottom:0.65rem;">
-                Adopted Market Rate exceeds Govt. MVR Circle Rate threshold. Capture 3 local neighbor witnesses (Name + 10-digit mobile) &amp; portal/deed comparables to unlock PDF/DSC:
+                Adopted Market Rate exceeds Govt. MVR Circle Rate threshold. Capture 3 local neighbor witnesses (Name +
+                10-digit mobile) &amp; portal/deed comparables to unlock PDF/DSC:
               </p>
               <div class="grid-form">
-                <div><label class="lbl">Witness 1 (Name &amp; Mobile)</label><input id="w1" type="text" placeholder="e.g., Ramesh Sharma — 98350xxxxx" oninput="updateDscGate()" /></div>
-                <div><label class="lbl">Witness 2 (Name &amp; Mobile)</label><input id="w2" type="text" placeholder="e.g., Suresh Verma — 94312xxxxx" oninput="updateDscGate()" /></div>
-                <div><label class="lbl">Witness 3 (Name &amp; Mobile)</label><input id="w3" type="text" placeholder="e.g., Anil Kumar — 99340xxxxx" oninput="updateDscGate()" /></div>
-                <div><label class="lbl">99acres / Housing / Deed Comps</label><input id="mvr-comps" type="text" placeholder="e.g., Deed #4102 (2025) &amp; 99acres Listing" oninput="updateDscGate()" /></div>
+                <div><label class="lbl">Witness 1 (Name &amp; Mobile)</label><input id="w1" type="text"
+                    placeholder="e.g., Ramesh Sharma — 98350xxxxx" oninput="updateDscGate()" /></div>
+                <div><label class="lbl">Witness 2 (Name &amp; Mobile)</label><input id="w2" type="text"
+                    placeholder="e.g., Suresh Verma — 94312xxxxx" oninput="updateDscGate()" /></div>
+                <div><label class="lbl">Witness 3 (Name &amp; Mobile)</label><input id="w3" type="text"
+                    placeholder="e.g., Anil Kumar — 99340xxxxx" oninput="updateDscGate()" /></div>
+                <div><label class="lbl">99acres / Housing / Deed Comps</label><input id="mvr-comps" type="text"
+                    placeholder="e.g., Deed #4102 (2025) &amp; 99acres Listing" oninput="updateDscGate()" /></div>
               </div>
             </div>
           </div>
@@ -749,11 +968,16 @@
           <div class="card">
             <h3>Market Rate Confidence Scorecard (<span id="conf-badge">5/5 Pts — HIGH CONFIDENCE</span>)</h3>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.4rem;">
-              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Minimum 3 local / project comparables verified</label>
-              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Tight price dispersion (≤15% spread)</label>
-              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Anchored by SRO Sale Deed / e-Nibandhan extract</label>
-              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Property area verified from Deed &amp; Plan</label>
-              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1 Pt: Independent physical access &amp; demarcation</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1
+                Pt: Minimum 3 local / project comparables verified</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1
+                Pt: Tight price dispersion (≤15% spread)</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1
+                Pt: Anchored by SRO Sale Deed / e-Nibandhan extract</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1
+                Pt: Property area verified from Deed &amp; Plan</label>
+              <label class="checkbox-row"><input type="checkbox" class="conf-chk" checked onchange="calcLBLocal()" /> +1
+                Pt: Independent physical access &amp; demarcation</label>
             </div>
           </div>
 
@@ -761,37 +985,68 @@
           <div class="card">
             <h3>Part I–III — Bank, Revenue, Boundaries &amp; Building Specs</h3>
             <div class="grid-form">
-              <div><label class="lbl">Bank Branch Name</label><input id="meta-branch" type="text" value="Main Branch" /></div>
-              <div><label class="lbl">Application / Loan A/c No.</label><input id="meta-appno" type="text" placeholder="e.g., APP/2026/00142" /></div>
+              <div><label class="lbl">Bank Branch Name</label><input id="meta-branch" type="text" value="Main Branch" />
+              </div>
+              <div><label class="lbl">Application / Loan A/c No.</label><input id="meta-appno" type="text"
+                  placeholder="e.g., APP/2026/00142" /></div>
               <div><label class="lbl">Inspection Date</label><input id="meta-inspdate" type="date" /></div>
-              <div><label class="lbl">Book Value (₹) &amp; Date</label><input id="meta-bookval" type="text" placeholder="e.g., ₹1,25,00,000 (31-03-2026)" /></div>
-              <div><label class="lbl">Mouza / Village &amp; Thana</label><input id="meta-mouza" type="text" placeholder="e.g., Mouza Danapur, Thana No. 21" /></div>
-              <div><label class="lbl" id="lbl-reg2">Tauzi / Jamabandi No.</label><input id="meta-reg2" type="text" placeholder="e.g., Tauzi 5112 / Jamabandi 894/2" /></div>
-              <div><label class="lbl" id="lbl-plan">Municipal / Plan Approval</label><input id="meta-plan" type="text" placeholder="e.g., Sanctioned Plan / RRDA / RMC" /></div>
-              <div><label class="lbl">GPS Coordinates (Lat, Lon)</label><input id="bnd-gps" type="text" placeholder="e.g., 25.5941° N, 85.1376° E" onchange="if(parseLatLon(this.value)) generateSatelliteSnapshot(true)" /></div>
-              <div><label class="lbl">North Boundary (Deed / Site)</label><input id="bnd-n" type="text" value="30 ft Wide Main Road" /></div>
-              <div><label class="lbl">South Boundary (Deed / Site)</label><input id="bnd-s" type="text" value="Adjacent Residential Plot" /></div>
-              <div><label class="lbl">East Boundary (Deed / Site)</label><input id="bnd-e" type="text" value="20 ft Sector Link Road" /></div>
-              <div><label class="lbl">West Boundary (Deed / Site)</label><input id="bnd-w" type="text" value="Vacant Commercial Plot" /></div>
+              <div><label class="lbl">Book Value (₹) &amp; Date</label><input id="meta-bookval" type="text"
+                  placeholder="e.g., ₹1,25,00,000 (31-03-2026)" /></div>
+              <div><label class="lbl">Mouza / Village &amp; Thana</label><input id="meta-mouza" type="text"
+                  placeholder="e.g., Mouza Danapur, Thana No. 21" /></div>
+              <div><label class="lbl" id="lbl-reg2">Tauzi / Jamabandi No.</label><input id="meta-reg2" type="text"
+                  placeholder="e.g., Tauzi 5112 / Jamabandi 894/2" /></div>
+              <div><label class="lbl" id="lbl-plan">Municipal / Plan Approval</label><input id="meta-plan" type="text"
+                  placeholder="e.g., Sanctioned Plan / RRDA / RMC" /></div>
+              <div><label class="lbl">GPS Coordinates (Lat, Lon)</label><input id="bnd-gps" type="text"
+                  placeholder="e.g., 25.5941° N, 85.1376° E"
+                  onchange="if(parseLatLon(this.value)) generateSatelliteSnapshot(true)" /></div>
+              <div><label class="lbl">North Boundary (Deed / Site)</label><input id="bnd-n" type="text"
+                  value="30 ft Wide Main Road" /></div>
+              <div><label class="lbl">South Boundary (Deed / Site)</label><input id="bnd-s" type="text"
+                  value="Adjacent Residential Plot" /></div>
+              <div><label class="lbl">East Boundary (Deed / Site)</label><input id="bnd-e" type="text"
+                  value="20 ft Sector Link Road" /></div>
+              <div><label class="lbl">West Boundary (Deed / Site)</label><input id="bnd-w" type="text"
+                  value="Vacant Commercial Plot" /></div>
             </div>
 
             <details style="margin-top:0.9rem; border-top:1px solid #eef1f4; padding-top:0.75rem;">
-              <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--brand);">+ Advanced IBA Format-A / A1, GIS Spatial Signals &amp; Comparable Adjustment Matrix</summary>
+              <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--brand);">+ Advanced IBA
+                Format-A / A1, GIS Spatial Signals &amp; Comparable Adjustment Matrix</summary>
               <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.85rem;">
                 <div class="grid-form">
-                  <div><label class="lbl">Carpet / Saleable Area (Sq.Ft.)</label><input id="meta-carpet" type="text" placeholder="e.g., Carpet: 3,200 | Saleable: 4,000" /></div>
-                  <div><label class="lbl">Tenure &amp; Occupancy Status</label><input id="meta-tenure" type="text" value="Freehold • Self-Occupied (6 Yrs)" /></div>
-                  <div><label class="lbl">Violations Observed (Y/N)</label><input id="meta-viol" type="text" value="No — Within sanctioned FSI" /></div>
-                  <div><label class="lbl">GIS: Water / Drain Proximity</label><input id="gis-water" type="text" value="Safe (> 500m from river/drain)" /></div>
-                  <div><label class="lbl">GIS: Main Road Connectivity</label><input id="gis-road" type="text" value="Direct 30 ft Black-Top Road" /></div>
-                  <div><label class="lbl">GIS: HT Lines / Rail Hazards</label><input id="gis-ht" type="text" value="None within 100m buffer" /></div>
-                  <div><label class="lbl">Format-A/1 Letting Value / mo</label><input id="fa1-rent" type="text" placeholder="e.g., ₹1,20,000 / month" /></div>
-                  <div><label class="lbl">Format-A/1 Taxes &amp; Insurance</label><input id="fa1-tax" type="text" value="Municipal Tax Paid • Fire Insurance Active" /></div>
+                  <div><label class="lbl">Carpet / Saleable Area (Sq.Ft.)</label><input id="meta-carpet" type="text"
+                      placeholder="e.g., Carpet: 3,200 | Saleable: 4,000" /></div>
+                  <div><label class="lbl">Tenure &amp; Occupancy Status</label><input id="meta-tenure" type="text"
+                      value="Freehold • Self-Occupied (6 Yrs)" /></div>
+                  <div><label class="lbl">Violations Observed (Y/N)</label><input id="meta-viol" type="text"
+                      value="No — Within sanctioned FSI" /></div>
+                  <div><label class="lbl">GIS: Water / Drain Proximity</label><input id="gis-water" type="text"
+                      value="Safe (> 500m from river/drain)" /></div>
+                  <div><label class="lbl">GIS: Main Road Connectivity</label><input id="gis-road" type="text"
+                      value="Direct 30 ft Black-Top Road" /></div>
+                  <div><label class="lbl">GIS: HT Lines / Rail Hazards</label><input id="gis-ht" type="text"
+                      value="None within 100m buffer" /></div>
+                  <div><label class="lbl">Format-A/1 Letting Value / mo</label><input id="fa1-rent" type="text"
+                      placeholder="e.g., ₹1,20,000 / month" /></div>
+                  <div><label class="lbl">Format-A/1 Taxes &amp; Insurance</label><input id="fa1-tax" type="text"
+                      value="Municipal Tax Paid • Fire Insurance Active" /></div>
                 </div>
                 <div>
-                  <strong style="font-size:0.78rem; color:var(--textMain);">Comparable Adjustment Matrix (3 Instances)</strong>
+                  <strong style="font-size:0.78rem; color:var(--textMain);">Comparable Adjustment Matrix (3
+                    Instances)</strong>
                   <table style="margin-top:0.35rem;">
-                    <thead><tr><th>Comparable Instance &amp; Distance (km)</th><th>Base Rate (₹)</th><th>Neg. Disc %</th><th>Loc/Floor %</th><th>Age/Cond %</th><th>Net Adjusted</th></tr></thead>
+                    <thead>
+                      <tr>
+                        <th>Comparable Instance &amp; Distance (km)</th>
+                        <th>Base Rate (₹)</th>
+                        <th>Neg. Disc %</th>
+                        <th>Loc/Floor %</th>
+                        <th>Age/Cond %</th>
+                        <th>Net Adjusted</th>
+                      </tr>
+                    </thead>
                     <tbody id="comp-rows">
                       <tr>
                         <td><input type="text" value="SRO Sale Deed #4102 (0.3 km)" oninput="calcCompsLocal()" /></td>
@@ -802,7 +1057,8 @@
                         <td class="comp-net">₹2,090</td>
                       </tr>
                       <tr>
-                        <td><input type="text" value="99acres Verified Listing (0.4 km)" oninput="calcCompsLocal()" /></td>
+                        <td><input type="text" value="99acres Verified Listing (0.4 km)" oninput="calcCompsLocal()" />
+                        </td>
                         <td><input type="number" value="2300" oninput="calcCompsLocal()" /></td>
                         <td><input type="number" value="-8" oninput="calcCompsLocal()" /></td>
                         <td><input type="number" value="-2" oninput="calcCompsLocal()" /></td>
@@ -810,7 +1066,8 @@
                         <td class="comp-net">₹2,070</td>
                       </tr>
                       <tr>
-                        <td><input type="text" value="Local Broker / Neighbor Quote (0.2 km)" oninput="calcCompsLocal()" /></td>
+                        <td><input type="text" value="Local Broker / Neighbor Quote (0.2 km)"
+                            oninput="calcCompsLocal()" /></td>
                         <td><input type="number" value="2150" oninput="calcCompsLocal()" /></td>
                         <td><input type="number" value="-4" oninput="calcCompsLocal()" /></td>
                         <td><input type="number" value="0" oninput="calcCompsLocal()" /></td>
@@ -824,51 +1081,89 @@
             </details>
 
             <details style="margin-top:0.75rem; border-top:1px solid #eef1f4; padding-top:0.75rem;">
-              <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--brand);">+ Complete 7-Page Report Inputs (Owner, Location, Site Characteristics, Building &amp; Enclosures)</summary>
+              <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--brand);">+ Complete 7-Page
+                Report Inputs (Owner, Location, Site Characteristics, Building &amp; Enclosures)</summary>
               <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.75rem;">
                 <div class="grid-form">
-                  <div><label class="lbl">Report Ref. No. (Override)</label><input id="meta-refno" type="text" placeholder="Auto or e.g. AV&C/CBI/001/26-27" /></div>
+                  <div><label class="lbl">Report Ref. No. (Override)</label><input id="meta-refno" type="text"
+                      placeholder="Auto or e.g. AV&C/CBI/001/26-27" /></div>
                   <div><label class="lbl">Date of Appointment</label><input id="meta-apptdate" type="date" /></div>
                   <div><label class="lbl">Valuation / Report Date</label><input id="meta-valdate" type="date" /></div>
-                  <div><label class="lbl">Purpose of Valuation</label><input id="meta-purpose" type="text" value="Bank Credit / Mortgage Valuation" /></div>
-                  <div><label class="lbl">Owner Address, Phone &amp; Share Details</label><input id="meta-owner-addr" type="text" placeholder="Address, Mobile & Joint Share %" /></div>
-                  <div><label class="lbl">Documents Produced for Perusal</label><input id="meta-docs" type="text" value="Sale Deed / Jamabandi / Revenue Record" /></div>
-                  <div><label class="lbl">Postal Address of Property</label><input id="meta-postal" type="text" placeholder="Full postal address of property" /></div>
-                  <div><label class="lbl">City / Town &amp; Place</label><input id="meta-city" type="text" value="Gaya- 823001" /></div>
-                  <div><label class="lbl">Mandal / District</label><input id="meta-district" type="text" placeholder="e.g., Gaya / Patna" /></div>
-                  <div><label class="lbl">Area Type (Res / Comm / Ind)</label><input id="meta-areatype" type="text" value="Residential / Commercial" /></div>
-                  <div><label class="lbl">Area Class &amp; Socio-Economic</label><input id="meta-areaclass" type="text" value="Middle / Developing" /></div>
-                  <div><label class="lbl">High / Middle / Poor</label><input id="meta-socio" type="text" value="Middle" /></div>
-                  <div><label class="lbl">Urban / Semi-Urban / Rural</label><input id="meta-urban" type="text" value="Urban / Semi-Urban" /></div>
-                  <div><label class="lbl">Local Body (Corp / Mun / Panchayat)</label><input id="meta-localbody" type="text" value="Municipality / Corporation" /></div>
-                  <div><label class="lbl">Agri Land Conversion Status</label><input id="meta-agiconv" type="text" value="Not Applicable / Residential-Commercial Plot" /></div>
-                  <div><label class="lbl">Boundary Verification Status</label><input id="bnd-verify" type="text" value="Verified" /></div>
-                  <div><label class="lbl">Dimensions (N-S / S-N) Deed</label><input id="dim-ns-deed" type="text" placeholder="e.g., 60 ft" /></div>
-                  <div><label class="lbl">Dimensions (E-W / W-E) Deed</label><input id="dim-ew-deed" type="text" placeholder="e.g., 218 ft" /></div>
-                  <div><label class="lbl">Dimensions (N-S / S-N) Actual</label><input id="dim-ns-act" type="text" placeholder="e.g., 60 ft" /></div>
-                  <div><label class="lbl">Dimensions (E-W / W-E) Actual</label><input id="dim-ew-act" type="text" placeholder="e.g., 218 ft" /></div>
-                  <div><label class="lbl">Character of Locality</label><input id="site-char" type="text" value="Residential / Mixed Commercial" /></div>
-                  <div><label class="lbl">Classification of Locality</label><input id="site-class" type="text" value="Middle Class Developing Locality" /></div>
-                  <div><label class="lbl">Development of Surrounding Area</label><input id="site-dev" type="text" value="Well Developed" /></div>
-                  <div><label class="lbl">Civic Amenities Feasibility</label><input id="site-civic" type="text" value="Available within 1–2 km radius" /></div>
-                  <div><label class="lbl">Level / Topographical Condition</label><input id="site-level" type="text" value="Even / Plain Level" /></div>
-                  <div><label class="lbl">Shape of Land</label><input id="site-shape" type="text" value="Regular / Rectangular" /></div>
-                  <div><label class="lbl">Corner / Intermittent Land</label><input id="site-corner" type="text" value="Intermittent / Road Facing" /></div>
-                  <div><label class="lbl">Type of Road Available</label><input id="site-roadtype" type="text" value="Black-Top / PCC Road" /></div>
-                  <div><label class="lbl">Land Locked Land? (Yes/No)</label><input id="site-landlocked" type="text" value="No (Direct Road Access)" /></div>
-                  <div><label class="lbl">Water Potentiality</label><input id="site-water" type="text" value="Good (Municipal / Borewell)" /></div>
-                  <div><label class="lbl">Underground Sewerage System</label><input id="site-sewer" type="text" value="Available / Septic Tank" /></div>
-                  <div><label class="lbl">Power Supply Available?</label><input id="site-power" type="text" value="Yes" /></div>
-                  <div><label class="lbl">Advantages of Site</label><input id="site-adv" type="text" value="Clear road frontage &amp; civic proximity" /></div>
-                  <div><label class="lbl">Disadvantages of Site</label><input id="site-disadv" type="text" value="None observed" /></div>
-                  <div><label class="lbl">Building Type &amp; Construction</label><input id="bld-type" type="text" placeholder="Auto (Vacant Land / RCC)" /></div>
-                  <div><label class="lbl">Quality / Year / Floors / Height</label><input id="bld-specs" type="text" placeholder="e.g., Good • 2020 • G+1 • 10 ft" /></div>
-                  <div><label class="lbl">Construction Specifications (1–10)</label><input id="spec-desc" type="text" placeholder="Auto (Vacant Land / RCC Framed)" /></div>
-                  <div><label class="lbl">Additional Factor Add (+) / Less (-)</label><input id="abs-factors" type="text" placeholder="e.g., +0 / -0" /></div>
+                  <div><label class="lbl">Purpose of Valuation</label><input id="meta-purpose" type="text"
+                      value="Bank Credit / Mortgage Valuation" /></div>
+                  <div><label class="lbl">Owner Address, Phone &amp; Share Details</label><input id="meta-owner-addr"
+                      type="text" placeholder="Address, Mobile & Joint Share %" /></div>
+                  <div><label class="lbl">Documents Produced for Perusal</label><input id="meta-docs" type="text"
+                      value="Sale Deed / Jamabandi / Revenue Record" /></div>
+                  <div><label class="lbl">Postal Address of Property</label><input id="meta-postal" type="text"
+                      placeholder="Full postal address of property" /></div>
+                  <div><label class="lbl">City / Town &amp; Place</label><input id="meta-city" type="text"
+                      value="Gaya- 823001" /></div>
+                  <div><label class="lbl">Mandal / District</label><input id="meta-district" type="text"
+                      placeholder="e.g., Gaya / Patna" /></div>
+                  <div><label class="lbl">Area Type (Res / Comm / Ind)</label><input id="meta-areatype" type="text"
+                      value="Residential / Commercial" /></div>
+                  <div><label class="lbl">Area Class &amp; Socio-Economic</label><input id="meta-areaclass" type="text"
+                      value="Middle / Developing" /></div>
+                  <div><label class="lbl">High / Middle / Poor</label><input id="meta-socio" type="text"
+                      value="Middle" /></div>
+                  <div><label class="lbl">Urban / Semi-Urban / Rural</label><input id="meta-urban" type="text"
+                      value="Urban / Semi-Urban" /></div>
+                  <div><label class="lbl">Local Body (Corp / Mun / Panchayat)</label><input id="meta-localbody"
+                      type="text" value="Municipality / Corporation" /></div>
+                  <div><label class="lbl">Agri Land Conversion Status</label><input id="meta-agiconv" type="text"
+                      value="Not Applicable / Residential-Commercial Plot" /></div>
+                  <div><label class="lbl">Boundary Verification Status</label><input id="bnd-verify" type="text"
+                      value="Verified" /></div>
+                  <div><label class="lbl">Dimensions (N-S / S-N) Deed</label><input id="dim-ns-deed" type="text"
+                      placeholder="e.g., 60 ft" /></div>
+                  <div><label class="lbl">Dimensions (E-W / W-E) Deed</label><input id="dim-ew-deed" type="text"
+                      placeholder="e.g., 218 ft" /></div>
+                  <div><label class="lbl">Dimensions (N-S / S-N) Actual</label><input id="dim-ns-act" type="text"
+                      placeholder="e.g., 60 ft" /></div>
+                  <div><label class="lbl">Dimensions (E-W / W-E) Actual</label><input id="dim-ew-act" type="text"
+                      placeholder="e.g., 218 ft" /></div>
+                  <div><label class="lbl">Character of Locality</label><input id="site-char" type="text"
+                      value="Residential / Mixed Commercial" /></div>
+                  <div><label class="lbl">Classification of Locality</label><input id="site-class" type="text"
+                      value="Middle Class Developing Locality" /></div>
+                  <div><label class="lbl">Development of Surrounding Area</label><input id="site-dev" type="text"
+                      value="Well Developed" /></div>
+                  <div><label class="lbl">Civic Amenities Feasibility</label><input id="site-civic" type="text"
+                      value="Available within 1–2 km radius" /></div>
+                  <div><label class="lbl">Level / Topographical Condition</label><input id="site-level" type="text"
+                      value="Even / Plain Level" /></div>
+                  <div><label class="lbl">Shape of Land</label><input id="site-shape" type="text"
+                      value="Regular / Rectangular" /></div>
+                  <div><label class="lbl">Corner / Intermittent Land</label><input id="site-corner" type="text"
+                      value="Intermittent / Road Facing" /></div>
+                  <div><label class="lbl">Type of Road Available</label><input id="site-roadtype" type="text"
+                      value="Black-Top / PCC Road" /></div>
+                  <div><label class="lbl">Land Locked Land? (Yes/No)</label><input id="site-landlocked" type="text"
+                      value="No (Direct Road Access)" /></div>
+                  <div><label class="lbl">Water Potentiality</label><input id="site-water" type="text"
+                      value="Good (Municipal / Borewell)" /></div>
+                  <div><label class="lbl">Underground Sewerage System</label><input id="site-sewer" type="text"
+                      value="Available / Septic Tank" /></div>
+                  <div><label class="lbl">Power Supply Available?</label><input id="site-power" type="text"
+                      value="Yes" /></div>
+                  <div><label class="lbl">Advantages of Site</label><input id="site-adv" type="text"
+                      value="Clear road frontage &amp; civic proximity" /></div>
+                  <div><label class="lbl">Disadvantages of Site</label><input id="site-disadv" type="text"
+                      value="None observed" /></div>
+                  <div><label class="lbl">Building Type &amp; Construction</label><input id="bld-type" type="text"
+                      placeholder="Auto (Vacant Land / RCC)" /></div>
+                  <div><label class="lbl">Quality / Year / Floors / Height</label><input id="bld-specs" type="text"
+                      placeholder="e.g., Good • 2020 • G+1 • 10 ft" /></div>
+                  <div><label class="lbl">Construction Specifications (1–10)</label><input id="spec-desc" type="text"
+                      placeholder="Auto (Vacant Land / RCC Framed)" /></div>
+                  <div><label class="lbl">Additional Factor Add (+) / Less (-)</label><input id="abs-factors"
+                      type="text" placeholder="e.g., +0 / -0" /></div>
                 </div>
                 <div>
                   <label class="lbl">Page 7 Enclosures List (1 per line)</label>
-                  <textarea id="meta-enclosures" rows="4" style="width:100%; font-family:inherit; font-size:0.78rem; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px;">1. Google earth location with latitude and longitude
+                  <textarea id="meta-enclosures" rows="4"
+                    style="width:100%; font-family:inherit; font-size:0.78rem; padding:0.4rem; border:1px solid #cbd5e1; border-radius:4px;">1. Google earth location with latitude and longitude
 2. Geotagged photographs of the site taken during inspection.
 3. MVR Revision Notification issued by Government of Bihar
 4. The minimum per decimal rate of the land fixes under stamp (Year 2025-26)
@@ -880,93 +1175,165 @@
 
           <!-- Part IV: GPS Camera (6 Site Photos) & Google Earth / Satellite Snapshot -->
           <div class="card" id="gps-media-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
               <h3 style="margin:0;">Part IV — GPS Camera (6 Site Photos) &amp; Google Earth Snapshot</h3>
-              <button type="button" class="btn btn-outline" style="padding:0.3rem 0.7rem; font-size:0.75rem;" onclick="captureLiveGPS()">📍 Capture Live GPS</button>
+              <button type="button" class="btn btn-outline" style="padding:0.3rem 0.7rem; font-size:0.75rem;"
+                onclick="captureLiveGPS()">📍 Capture Live GPS</button>
             </div>
 
             <!-- Google Earth / Satellite Snapshot Box -->
-            <div style="border:1px solid #cbd5e1; border-radius:6px; padding:0.7rem; background:#f8fafc; margin-bottom:0.85rem;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.5rem;">
-                <strong style="font-size:0.8rem; color:#0f294a;">Satellite Location Snapshot (Page 8 — Enclosure 1)</strong>
+            <div
+              style="border:1px solid #cbd5e1; border-radius:6px; padding:0.7rem; background:#f8fafc; margin-bottom:0.85rem;">
+              <div
+                style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.5rem;">
+                <strong style="font-size:0.8rem; color:#0f294a;">Satellite Location Snapshot (Page 8 — Enclosure
+                  1)</strong>
                 <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-primary" style="padding:0.28rem 0.65rem; font-size:0.73rem;" onclick="generateSatelliteSnapshot(false)">🛰 Refresh Satellite</button>
-                  <label class="btn btn-outline" style="padding:0.28rem 0.65rem; font-size:0.73rem; cursor:pointer; margin:0;">
-                    📁 Upload<input type="file" accept="image/*" style="display:none;" onchange="handleSatelliteUpload(this)" />
+                  <button type="button" class="btn btn-primary" style="padding:0.28rem 0.65rem; font-size:0.73rem;"
+                    onclick="generateSatelliteSnapshot(false)">🛰 Refresh Satellite</button>
+                  <label class="btn btn-outline"
+                    style="padding:0.28rem 0.65rem; font-size:0.73rem; cursor:pointer; margin:0;">
+                    📁 Upload<input type="file" accept="image/*" style="display:none;"
+                      onchange="handleSatelliteUpload(this)" />
                   </label>
                 </div>
               </div>
-              <div id="sat-paste-zone" tabindex="0" style="border:1.5px dashed #94a3b8; border-radius:5px; min-height:110px; display:flex; align-items:center; justify-content:center; background:#fff; text-align:center; padding:8px; cursor:pointer; overflow:hidden;" onclick="this.focus()">
-                <span style="font-size:0.76rem; color:#64748b;">Click here &amp; press <strong>Ctrl+V</strong> to paste a Google Earth screenshot, upload an image, or click <strong>Auto-Capture Satellite</strong> using GPS Coordinates above.</span>
+              <div id="sat-paste-zone" tabindex="0"
+                style="border:1.5px dashed #94a3b8; border-radius:5px; min-height:110px; display:flex; align-items:center; justify-content:center; background:#fff; text-align:center; padding:8px; cursor:pointer; overflow:hidden;"
+                onclick="this.focus()">
+                <span style="font-size:0.76rem; color:#64748b;">Click here &amp; press <strong>Ctrl+V</strong> to paste
+                  a Google Earth screenshot, upload an image, or click <strong>Auto-Capture Satellite</strong> using GPS
+                  Coordinates above.</span>
               </div>
             </div>
 
             <!-- Live Webcam Capture Strip (hidden until triggered) -->
-            <div id="webcam-box" class="hidden" style="border:1.5px solid #0f294a; border-radius:6px; padding:0.65rem; background:#0f172a; color:#fff; margin-bottom:0.85rem;">
+            <div id="webcam-box" class="hidden"
+              style="border:1.5px solid #0f294a; border-radius:6px; padding:0.65rem; background:#0f172a; color:#fff; margin-bottom:0.85rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
                 <strong id="webcam-title" style="font-size:0.8rem;">Live GPS Camera</strong>
                 <div style="display:flex; gap:0.4rem;">
-                  <button type="button" class="btn btn-amber" style="padding:0.28rem 0.7rem; font-size:0.74rem;" onclick="snapWebcamPhoto()">📸 Snap GPS Photo</button>
-                  <button type="button" class="btn btn-outline" style="padding:0.28rem 0.65rem; font-size:0.74rem; color:#fff; border-color:#64748b;" onclick="closeWebcam()">Close</button>
+                  <button type="button" class="btn btn-amber" style="padding:0.28rem 0.7rem; font-size:0.74rem;"
+                    onclick="snapWebcamPhoto()">📸 Snap GPS Photo</button>
+                  <button type="button" class="btn btn-outline"
+                    style="padding:0.28rem 0.65rem; font-size:0.74rem; color:#fff; border-color:#64748b;"
+                    onclick="closeWebcam()">Close</button>
                 </div>
               </div>
-              <video id="webcam-video" autoplay playsinline style="width:100%; max-height:220px; border-radius:4px; background:#000;"></video>
+              <video id="webcam-video" autoplay playsinline
+                style="width:100%; max-height:220px; border-radius:4px; background:#000;"></video>
             </div>
 
             <!-- 6 GPS Camera Photo Slots -->
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.6rem;" id="gps-photo-grid">
-              <div class="gps-slot" data-idx="0" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
-                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">1. Front Elevation</div>
-                <div id="photo-prev-0" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
-                <div id="photo-meta-0" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.6rem;"
+              id="gps-photo-grid">
+              <div class="gps-slot" data-idx="0"
+                style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">1. Front
+                  Elevation</div>
+                <div id="photo-prev-0"
+                  style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">
+                  No photo</div>
+                <div id="photo-meta-0"
+                  style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
-                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(0, this)" /></label>
-                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(0)">🎥 Live</button>
+                  <label class="btn btn-outline"
+                    style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input
+                      type="file" accept="image/*" capture="environment" style="display:none;"
+                      onchange="handleSitePhoto(0, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;"
+                    onclick="openWebcamForSlot(0)">🎥 Live</button>
                 </div>
               </div>
-              <div class="gps-slot" data-idx="1" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
-                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">2. Approach Road</div>
-                <div id="photo-prev-1" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
-                <div id="photo-meta-1" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
+              <div class="gps-slot" data-idx="1"
+                style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">2. Approach Road
+                </div>
+                <div id="photo-prev-1"
+                  style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">
+                  No photo</div>
+                <div id="photo-meta-1"
+                  style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
-                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(1, this)" /></label>
-                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(1)">🎥 Live</button>
+                  <label class="btn btn-outline"
+                    style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input
+                      type="file" accept="image/*" capture="environment" style="display:none;"
+                      onchange="handleSitePhoto(1, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;"
+                    onclick="openWebcamForSlot(1)">🎥 Live</button>
                 </div>
               </div>
-              <div class="gps-slot" data-idx="2" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
-                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">3. Valuer Selfie at Site</div>
-                <div id="photo-prev-2" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
-                <div id="photo-meta-2" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
+              <div class="gps-slot" data-idx="2"
+                style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">3. Valuer Selfie
+                  at Site</div>
+                <div id="photo-prev-2"
+                  style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">
+                  No photo</div>
+                <div id="photo-meta-2"
+                  style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
-                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="user" style="display:none;" onchange="handleSitePhoto(2, this)" /></label>
-                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(2)">🎥 Live</button>
+                  <label class="btn btn-outline"
+                    style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input
+                      type="file" accept="image/*" capture="user" style="display:none;"
+                      onchange="handleSitePhoto(2, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;"
+                    onclick="openWebcamForSlot(2)">🎥 Live</button>
                 </div>
               </div>
-              <div class="gps-slot" data-idx="3" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
-                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">4. Owner / Borrower at Site</div>
-                <div id="photo-prev-3" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
-                <div id="photo-meta-3" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
+              <div class="gps-slot" data-idx="3"
+                style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">4. Owner /
+                  Borrower at Site</div>
+                <div id="photo-prev-3"
+                  style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">
+                  No photo</div>
+                <div id="photo-meta-3"
+                  style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
-                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(3, this)" /></label>
-                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(3)">🎥 Live</button>
+                  <label class="btn btn-outline"
+                    style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input
+                      type="file" accept="image/*" capture="environment" style="display:none;"
+                      onchange="handleSitePhoto(3, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;"
+                    onclick="openWebcamForSlot(3)">🎥 Live</button>
                 </div>
               </div>
-              <div class="gps-slot" data-idx="4" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
-                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">5. Internal Rooms / Plot View</div>
-                <div id="photo-prev-4" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
-                <div id="photo-meta-4" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
+              <div class="gps-slot" data-idx="4"
+                style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">5. Internal Rooms
+                  / Plot View</div>
+                <div id="photo-prev-4"
+                  style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">
+                  No photo</div>
+                <div id="photo-meta-4"
+                  style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
-                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(4, this)" /></label>
-                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(4)">🎥 Live</button>
+                  <label class="btn btn-outline"
+                    style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input
+                      type="file" accept="image/*" capture="environment" style="display:none;"
+                      onchange="handleSitePhoto(4, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;"
+                    onclick="openWebcamForSlot(4)">🎥 Live</button>
                 </div>
               </div>
-              <div class="gps-slot" data-idx="5" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
-                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">6. Neighbourhood / Boundary</div>
-                <div id="photo-prev-5" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
-                <div id="photo-meta-5" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
+              <div class="gps-slot" data-idx="5"
+                style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
+                <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">6. Neighbourhood
+                  / Boundary</div>
+                <div id="photo-prev-5"
+                  style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">
+                  No photo</div>
+                <div id="photo-meta-5"
+                  style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
-                  <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(5, this)" /></label>
-                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(5)">🎥 Live</button>
+                  <label class="btn btn-outline"
+                    style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input
+                      type="file" accept="image/*" capture="environment" style="display:none;"
+                      onchange="handleSitePhoto(5, this)" /></label>
+                  <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;"
+                    onclick="openWebcamForSlot(5)">🎥 Live</button>
                 </div>
               </div>
             </div>
@@ -977,14 +1344,18 @@
         <div class="dark-card">
           <div>
             <h4>Institutional Value Waterfall (Live Reactive)</h4>
-            <div class="wf-row highlight"><span>Fair Market Value (100%):</span><span class="val" id="wf-fmv">₹0</span></div>
+            <div class="wf-row highlight"><span>Fair Market Value (100%):</span><span class="val" id="wf-fmv">₹0</span>
+            </div>
             <div class="words-sub" id="wf-fmv-words">Rupees Zero Only</div>
-            <div class="wf-row"><span id="lbl-real">Realizable Value (90%):</span><span class="val" id="wf-real">₹0</span></div>
-            <div class="wf-row"><span id="lbl-dist">Distress Value (80%):</span><span class="val" id="wf-dist">₹0</span></div>
+            <div class="wf-row"><span id="lbl-real">Realizable Value (90%):</span><span class="val"
+                id="wf-real">₹0</span></div>
+            <div class="wf-row"><span id="lbl-dist">Distress Value (80%):</span><span class="val" id="wf-dist">₹0</span>
+            </div>
             <div class="wf-row"><span>Insurable Value (RCN):</span><span class="val" id="wf-rcn">₹0</span></div>
             <div class="wf-row"><span>Govt. MVR Benchmark:</span><span class="val" id="wf-mvr">₹0</span></div>
             <div class="wf-row"><span>IT Sec. 514 Indexed (CII 363):</span><span class="val" id="wf-cii">₹0</span></div>
-            <div class="wf-row"><span>Confidence Scorecard:</span><span class="val" id="wf-conf">5/5 Pts (HIGH)</span></div>
+            <div class="wf-row"><span>Confidence Scorecard:</span><span class="val" id="wf-conf">5/5 Pts (HIGH)</span>
+            </div>
           </div>
           <div id="cap-warning-box" class="cap-warning hidden"></div>
           <div style="display:flex; flex-direction:column; gap:0.55rem;">
@@ -1003,7 +1374,13 @@
           <h3>CPWD PAR / DSR Cost Vetting Engine</h3>
           <table>
             <thead>
-              <tr><th>DSR Item Description</th><th>Unit</th><th>Qty</th><th>Rate (₹)</th><th></th></tr>
+              <tr>
+                <th>DSR Item Description</th>
+                <th>Unit</th>
+                <th>Qty</th>
+                <th>Rate (₹)</th>
+                <th></th>
+              </tr>
             </thead>
             <tbody id="cpwd-rows">
               <tr>
@@ -1011,14 +1388,16 @@
                 <td><input type="text" value="Cu.m" oninput="calcCPWDLocal()" /></td>
                 <td><input type="number" value="120" oninput="calcCPWDLocal()" /></td>
                 <td><input type="number" value="8500" oninput="calcCPWDLocal()" /></td>
-                <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcCPWDLocal();">✕</button></td>
+                <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcCPWDLocal();">✕</button>
+                </td>
               </tr>
               <tr>
                 <td><input type="text" value="Brickwork &amp; Plastering" oninput="calcCPWDLocal()" /></td>
                 <td><input type="text" value="Sq.m" oninput="calcCPWDLocal()" /></td>
                 <td><input type="number" value="650" oninput="calcCPWDLocal()" /></td>
                 <td><input type="number" value="1450" oninput="calcCPWDLocal()" /></td>
-                <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcCPWDLocal();">✕</button></td>
+                <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcCPWDLocal();">✕</button>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -1027,9 +1406,12 @@
             <button class="btn btn-amber" onclick="loadStandardBiharBOQ()">Load Standard 16-Item Bihar BOQ</button>
           </div>
           <div class="grid-form">
-            <div><label class="lbl">Borrower Claimed (₹)</label><input id="cpwd-claimed" type="number" value="2500000" oninput="calcCPWDLocal()" /></div>
-            <div><label class="lbl">CPWD Cost Index (%)</label><input id="cpwd-index" type="number" step="0.1" value="8.5" oninput="calcCPWDLocal()" /></div>
-            <div><label class="lbl">Contingencies (%)</label><input id="cpwd-cont" type="number" step="0.1" value="3.0" oninput="calcCPWDLocal()" /></div>
+            <div><label class="lbl">Borrower Claimed (₹)</label><input id="cpwd-claimed" type="number" value="2500000"
+                oninput="calcCPWDLocal()" /></div>
+            <div><label class="lbl">CPWD Cost Index (%)</label><input id="cpwd-index" type="number" step="0.1"
+                value="8.5" oninput="calcCPWDLocal()" /></div>
+            <div><label class="lbl">Contingencies (%)</label><input id="cpwd-cont" type="number" step="0.1" value="3.0"
+                oninput="calcCPWDLocal()" /></div>
             <div><button class="btn btn-primary" style="width:100%" onclick="runCPWD()">Save CPWD Vetting</button></div>
           </div>
         </div>
@@ -1039,7 +1421,8 @@
             <div class="wf-row"><span>Base DSR Total:</span><span class="val" id="cpwd-base">₹0</span></div>
             <div class="wf-row"><span>Cost Index Addition:</span><span class="val" id="cpwd-idx">₹0</span></div>
             <div class="wf-row"><span>Contingencies:</span><span class="val" id="cpwd-cval">₹0</span></div>
-            <div class="wf-row highlight"><span>Vetted CPWD Cost:</span><span class="val" id="cpwd-vetted">₹0</span></div>
+            <div class="wf-row highlight"><span>Vetted CPWD Cost:</span><span class="val" id="cpwd-vetted">₹0</span>
+            </div>
             <div class="words-sub" id="cpwd-vetted-words">Rupees Zero Only</div>
             <div class="wf-row"><span>Variance %:</span><span class="val" id="cpwd-var">0%</span></div>
             <div class="wf-row"><span>Vetting Status:</span><span class="val" id="cpwd-status">REASONABLE</span></div>
@@ -1052,10 +1435,14 @@
         <div class="card">
           <h3>Banker's Completion Certificate (BCC 1–3 &amp; Occupancy)</h3>
           <div class="grid-form">
-            <div><label class="lbl">Sanctioned Estimate (₹)</label><input id="bcc-sanc" type="number" value="15000000" oninput="calcBCCLocal()" /></div>
-            <div><label class="lbl">Sub-structure % (25%)</label><input id="bcc-sub" type="number" min="0" max="100" value="100" oninput="calcBCCLocal()" /></div>
-            <div><label class="lbl">Super-structure % (45%)</label><input id="bcc-sup" type="number" min="0" max="100" value="80" oninput="calcBCCLocal()" /></div>
-            <div><label class="lbl">Finishing &amp; MEP % (30%)</label><input id="bcc-fin" type="number" min="0" max="100" value="35" oninput="calcBCCLocal()" /></div>
+            <div><label class="lbl">Sanctioned Estimate (₹)</label><input id="bcc-sanc" type="number" value="15000000"
+                oninput="calcBCCLocal()" /></div>
+            <div><label class="lbl">Sub-structure % (25%)</label><input id="bcc-sub" type="number" min="0" max="100"
+                value="100" oninput="calcBCCLocal()" /></div>
+            <div><label class="lbl">Super-structure % (45%)</label><input id="bcc-sup" type="number" min="0" max="100"
+                value="80" oninput="calcBCCLocal()" /></div>
+            <div><label class="lbl">Finishing &amp; MEP % (30%)</label><input id="bcc-fin" type="number" min="0"
+                max="100" value="35" oninput="calcBCCLocal()" /></div>
             <div><button class="btn btn-primary" style="width:100%" onclick="runBCC()">Save BCC Stage</button></div>
           </div>
         </div>
@@ -1076,7 +1463,13 @@
           <h3>Structural Engineer — IS-516 NDT (Ultrasonic Pulse Velocity)</h3>
           <table>
             <thead>
-              <tr><th>Element ID</th><th>Location</th><th>UPV (km/s)</th><th>IS-516 Grade</th><th></th></tr>
+              <tr>
+                <th>Element ID</th>
+                <th>Location</th>
+                <th>UPV (km/s)</th>
+                <th>IS-516 Grade</th>
+                <th></th>
+              </tr>
             </thead>
             <tbody id="ndt-rows">
               <tr>
@@ -1084,14 +1477,16 @@
                 <td><input type="text" value="Basement Grid B1" oninput="calcNDTLocal()" /></td>
                 <td><input type="number" step="0.1" value="4.2" oninput="calcNDTLocal()" /></td>
                 <td class="ndt-grade">—</td>
-                <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcNDTLocal();">✕</button></td>
+                <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcNDTLocal();">✕</button>
+                </td>
               </tr>
               <tr>
                 <td><input type="text" value="BEAM-G2-11" oninput="calcNDTLocal()" /></td>
                 <td><input type="text" value="Ground Floor Slab" oninput="calcNDTLocal()" /></td>
                 <td><input type="number" step="0.1" value="3.6" oninput="calcNDTLocal()" /></td>
                 <td class="ndt-grade">—</td>
-                <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcNDTLocal();">✕</button></td>
+                <td><button class="btn btn-danger" onclick="this.closest('tr').remove(); calcNDTLocal();">✕</button>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -1118,7 +1513,8 @@
         <strong>Technical Valuation Report (7 Pages + Separate GPS &amp; Photo Enclosure)</strong>
         <div style="display:flex; gap:0.5rem;">
           <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
-          <button class="btn btn-outline" onclick="document.getElementById('a4-modal').classList.add('hidden')">Close</button>
+          <button class="btn btn-outline"
+            onclick="document.getElementById('a4-modal').classList.add('hidden')">Close</button>
         </div>
       </div>
       <div id="a4-content"></div>
@@ -2163,13 +2559,13 @@
           </table>
           <div style="border:1px solid #000; height:58mm; display:flex; align-items:center; justify-content:center; margin-bottom:8px; text-align:center; padding:${satelliteSnapshotDataUrl ? "0" : "8px"}; overflow:hidden;">
             ${satelliteSnapshotDataUrl
-              ? `<img src="${satelliteSnapshotDataUrl}" alt="Google Earth Satellite Snapshot" style="width:100%; height:100%; object-fit:cover; display:block;" />`
-              : `<div>
+          ? `<img src="${satelliteSnapshotDataUrl}" alt="Google Earth Satellite Snapshot" style="width:100%; height:100%; object-fit:cover; display:block;" />`
+          : `<div>
                   <strong style="font-size:8.6pt;">GOOGLE EARTH / SATELLITE LOCATION SNAPSHOT</strong><br/>
                   <span style="font-size:7.8pt;">Latitude &amp; Longitude: <strong>${gps}</strong></span><br/>
                   <span style="font-size:7.2pt; color:#334155;">Use Part IV (Refresh Satellite / Paste Screenshot) to embed map</span>
                 </div>`
-            }
+        }
           </div>
 
           <div style="font-weight:700; font-size:8pt; margin-bottom:4px; text-decoration:underline;">
@@ -2177,30 +2573,30 @@
           </div>
           <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:8px;">
             ${[
-              "1. Front Elevation",
-              "2. Approach Road",
-              "3. Valuer Selfie at Site",
-              "4. Owner / Borrower at Site",
-              "5. Internal Rooms & Finishes / Plot View",
-              "6. Neighbourhood / Boundary View",
-            ].map((lbl, idx) => {
-              const p = sitePhotos[idx];
-              const parsed = parseLatLon(p ? p.gps : gps);
-              const latStr = parsed ? `${Math.abs(parsed.lat).toFixed(6)}° ${parsed.lat >= 0 ? "N" : "S"}` : (p ? p.gps : gps);
-              const lonStr = parsed ? `${Math.abs(parsed.lon).toFixed(6)}° ${parsed.lon >= 0 ? "E" : "W"}` : "—";
-              const locStr = (p && p.location) ? p.location : (mouza || khata);
-              const dtStr = (p && p.capturedAt) ? p.capturedAt : inspDate;
-              return `<div style="border:1px solid #000; height:38mm; padding:2px 3px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
+          "1. Front Elevation",
+          "2. Approach Road",
+          "3. Valuer Selfie at Site",
+          "4. Owner / Borrower at Site",
+          "5. Internal Rooms & Finishes / Plot View",
+          "6. Neighbourhood / Boundary View",
+        ].map((lbl, idx) => {
+          const p = sitePhotos[idx];
+          const parsed = parseLatLon(p ? p.gps : gps);
+          const latStr = parsed ? `${Math.abs(parsed.lat).toFixed(6)}° ${parsed.lat >= 0 ? "N" : "S"}` : (p ? p.gps : gps);
+          const lonStr = parsed ? `${Math.abs(parsed.lon).toFixed(6)}° ${parsed.lon >= 0 ? "E" : "W"}` : "—";
+          const locStr = (p && p.location) ? p.location : (mouza || khata);
+          const dtStr = (p && p.capturedAt) ? p.capturedAt : inspDate;
+          return `<div style="border:1px solid #000; height:38mm; padding:2px 3px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
                 <strong style="font-size:7.2pt; line-height:1.1;">${lbl}</strong>
                 ${p
-                  ? `<img src="${p.dataUrl}" alt="${lbl}" style="width:100%; height:27mm; object-fit:contain; background:#f8fafc; display:block;" />`
-                  : `<div style="flex:1; display:flex; align-items:center; justify-content:center; font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo]</div>`
-                }
+              ? `<img src="${p.dataUrl}" alt="${lbl}" style="width:100%; height:27mm; object-fit:contain; background:#f8fafc; display:block;" />`
+              : `<div style="flex:1; display:flex; align-items:center; justify-content:center; font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo]</div>`
+            }
                 <div style="font-size:6.2pt; line-height:1.15; color:#0f172a; border-top:1px solid #cbd5e1; padding-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                   Loc: ${locStr} | Lat: ${latStr} | Lon: ${lonStr} | ${dtStr}
                 </div>
               </div>`;
-            }).join("")}
+        }).join("")}
           </div>
 
           <div style="padding:4px 8px; border:1px solid #000; font-size:7.4pt; display:flex; justify-content:space-between;">
@@ -2310,7 +2706,7 @@
             offset += view.getUint16(offset, false);
           }
         }
-      } catch (_) {}
+      } catch (_) { }
       return null;
     }
 
@@ -2553,4 +2949,5 @@
     loadAssignments();
   </script>
 </body>
+
 </html>
