@@ -464,9 +464,6 @@
       line-height: 1.18;
       color: #000;
     }
-    .tvr-page, .tvr-page * {
-      color: #000 !important;
-    }
     .tvr-p1 table.tvr-grid {
       font-size: 11pt;
       flex: 1;
@@ -916,7 +913,8 @@
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.6rem;" id="gps-photo-grid">
               <div class="gps-slot" data-idx="0" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
                 <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">1. Front Elevation</div>
-                <div id="photo-prev-0" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div id="photo-prev-0" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
+                <div id="photo-meta-0" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
                   <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(0, this)" /></label>
                   <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(0)">🎥 Live</button>
@@ -924,7 +922,8 @@
               </div>
               <div class="gps-slot" data-idx="1" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
                 <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">2. Approach Road</div>
-                <div id="photo-prev-1" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div id="photo-prev-1" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
+                <div id="photo-meta-1" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
                   <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(1, this)" /></label>
                   <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(1)">🎥 Live</button>
@@ -932,7 +931,8 @@
               </div>
               <div class="gps-slot" data-idx="2" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
                 <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">3. Valuer Selfie at Site</div>
-                <div id="photo-prev-2" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div id="photo-prev-2" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
+                <div id="photo-meta-2" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
                   <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="user" style="display:none;" onchange="handleSitePhoto(2, this)" /></label>
                   <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(2)">🎥 Live</button>
@@ -940,7 +940,8 @@
               </div>
               <div class="gps-slot" data-idx="3" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
                 <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">4. Owner / Borrower at Site</div>
-                <div id="photo-prev-3" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div id="photo-prev-3" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
+                <div id="photo-meta-3" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
                   <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(3, this)" /></label>
                   <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(3)">🎥 Live</button>
@@ -948,7 +949,8 @@
               </div>
               <div class="gps-slot" data-idx="4" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
                 <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">5. Internal Rooms / Plot View</div>
-                <div id="photo-prev-4" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div id="photo-prev-4" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
+                <div id="photo-meta-4" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
                   <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(4, this)" /></label>
                   <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(4)">🎥 Live</button>
@@ -956,7 +958,8 @@
               </div>
               <div class="gps-slot" data-idx="5" style="border:1px solid #cbd5e1; border-radius:5px; padding:0.5rem; background:#fff;">
                 <div style="font-size:0.76rem; font-weight:700; color:#0f294a; margin-bottom:0.35rem;">6. Neighbourhood / Boundary</div>
-                <div id="photo-prev-5" style="height:82px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.4rem; overflow:hidden;">No photo</div>
+                <div id="photo-prev-5" style="height:110px; border:1px dashed #cbd5e1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:#94a3b8; margin-bottom:0.3rem; overflow:hidden; background:#f8fafc;">No photo</div>
+                <div id="photo-meta-5" style="font-size:0.66rem; line-height:1.25; color:#334155; margin-bottom:0.35rem;"></div>
                 <div style="display:flex; gap:0.3rem; flex-wrap:wrap;">
                   <label class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer; margin:0;">📷 GPS Cam / File<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleSitePhoto(5, this)" /></label>
                   <button type="button" class="btn btn-outline" style="padding:0.22rem 0.5rem; font-size:0.7rem;" onclick="openWebcamForSlot(5)">🎥 Live</button>
@@ -2356,7 +2359,15 @@
       const stamped = await renderPhotoWithGpsMapStamp(imgSrc, gpsVal, placeVal, capturedAt, addStamp);
       sitePhotos[idx] = { dataUrl: stamped, gps: gpsVal, location: placeVal, capturedAt };
       const prev = document.getElementById(`photo-prev-${idx}`);
-      prev.innerHTML = `<img src="${stamped}" style="width:100%; height:100%; object-fit:cover;" />`;
+      prev.style.background = "#0f172a";
+      prev.innerHTML = `<img src="${stamped}" style="width:100%; height:100%; object-fit:contain;" />`;
+      const parsed = parseLatLon(gpsVal);
+      const latTxt = parsed ? `${Math.abs(parsed.lat).toFixed(6)}° ${parsed.lat >= 0 ? "N" : "S"}` : gpsVal;
+      const lonTxt = parsed ? `${Math.abs(parsed.lon).toFixed(6)}° ${parsed.lon >= 0 ? "E" : "W"}` : "—";
+      const metaEl = document.getElementById(`photo-meta-${idx}`);
+      if (metaEl) {
+        metaEl.innerHTML = `<strong>Loc:</strong> ${placeVal}<br/><strong>Lat:</strong> ${latTxt} | <strong>Lon:</strong> ${lonTxt}<br/><strong>Captured:</strong> ${capturedAt}`;
+      }
     }
 
     async function handleSitePhoto(idx, input) {
