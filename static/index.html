@@ -2839,8 +2839,14 @@
       satelliteSnapshotDataUrl = dataUrl;
       const zone = document.getElementById("sat-paste-zone");
       zone.style.display = "block";
+      zone.style.position = "relative";
       zone.style.padding = "0";
-      zone.innerHTML = `<img src="${dataUrl}" style="width:100%; height:190px; object-fit:cover; display:block;" />`;
+      const gps = document.getElementById("bnd-gps").value || "To be captured on site";
+      const khata = document.getElementById("in-khata").value || "";
+      zone.innerHTML = `<img src="${dataUrl}" style="width:100%; height:190px; object-fit:cover; display:block;" />
+        <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(15,23,42,0.86); color:#fff; padding:3px 8px; font-size:0.72rem; font-weight:700; text-align:left;">
+          Satellite Location Pin • Lat/Lon: ${gps} • Khata/Plot: ${khata}
+        </div>`;
     }
 
     function handleSatelliteUpload(input) {
@@ -2918,13 +2924,6 @@
       ctx.beginPath();
       ctx.arc(pinX, pinY, 6, 0, Math.PI * 2);
       ctx.fill();
-
-      // Bottom coordinate bar
-      ctx.fillStyle = "rgba(15, 23, 42, 0.84)";
-      ctx.fillRect(0, 222, 768, 28);
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 12px Calibri, Arial, sans-serif";
-      ctx.fillText(`Satellite Location Pin • Lat/Lon: ${formatGpsCoords(lat, lon)} • Khata/Plot: ${document.getElementById("in-khata").value}`, 12, 240);
 
       setSatellitePreview(canvas.toDataURL("image/jpeg", 0.9));
     }
