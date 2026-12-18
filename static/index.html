@@ -2321,7 +2321,9 @@
 
     function setSatellitePreview(dataUrl) {
       satelliteSnapshotDataUrl = dataUrl;
-      document.getElementById("sat-paste-zone").innerHTML = `<img src="${dataUrl}" style="max-height:170px; max-width:100%; object-fit:contain;" />`;
+      const zone = document.getElementById("sat-paste-zone");
+      zone.style.padding = "0";
+      zone.innerHTML = `<img src="${dataUrl}" style="width:100%; height:190px; object-fit:cover; display:block;" />`;
     }
 
     function handleSatelliteUpload(input) {
