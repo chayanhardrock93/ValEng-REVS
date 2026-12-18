@@ -1674,7 +1674,7 @@
       const runHdr = `
         <div class="tvr-run-hdr">
           <div>Report generated on ${todayStr}</div>
-          <div style="text-align:right;">Vr. Anahat Vikram<br/>Anahat Vikram Co.</div>
+          <div style="text-align:right;">Vr. Anahat Vikram<br/>Anahat Vikram &amp; Co.</div>
         </div>`;
 
       const bldRowsHtml = (w.computedFloors && w.computedFloors.length > 0)
@@ -1710,7 +1710,7 @@
         <div class="a4-page tvr-page tvr-p1">
           <div class="tvr-letterhead">
             <div>
-              <div style="font-size:11pt; font-weight:800; color:#0f294a; letter-spacing:0.3px;">ANAHAT VIKRAM CO. • VALENG ENGINEERING SERVICES (OPC) PVT. LTD.</div>
+              <div style="font-size:11pt; font-weight:800; color:#0f294a; letter-spacing:0.3px;">ANAHAT VIKRAM &amp; CO. • VALENG ENGINEERING SERVICES (OPC) PVT. LTD.</div>
               <div style="font-size:7.4pt; color:#334155;"><strong>Vr. Anahat Vikram</strong> | B.Eng(Civil), M.Sc.(Real Estate Valuation), MBA(IIM-Kozhikode), AMIE, AIV, C.Eng, P.Eng.(IEI &amp; ECI)</div>
               <div style="font-size:7pt; color:#475569;">Registered Valuer u/s 34AB of Wealth Tax Act, 1957 (CAT-01-257/21-22) • IBBI &amp; PSU Bank Panel Valuer</div>
             </div>
@@ -2052,13 +2052,13 @@
             <tr><th style="font-weight:700;">GPS Coordinates (Lat, Lon)</th><td><strong>${gps}</strong></td><th style="font-weight:700;">Property / Khata</th><td>${khata} (${mouza || stateName})</td></tr>
             <tr><th style="font-weight:700;">GIS Spatial Signals</th><td colspan="3">Water/Drain: ${document.getElementById("gis-water").value} | Road: ${document.getElementById("gis-road").value} | HT/Rail: ${document.getElementById("gis-ht").value}</td></tr>
           </table>
-          <div style="border:1px solid #000; height:58mm; display:flex; align-items:center; justify-content:center; margin-bottom:8px; text-align:center; padding:${satelliteSnapshotDataUrl ? "2px" : "8px"}; overflow:hidden;">
+          <div style="border:1px solid #000; height:58mm; display:flex; align-items:center; justify-content:center; margin-bottom:8px; text-align:center; padding:${satelliteSnapshotDataUrl ? "0" : "8px"}; overflow:hidden;">
             ${satelliteSnapshotDataUrl
-              ? `<img src="${satelliteSnapshotDataUrl}" alt="Google Earth Satellite Snapshot" style="width:100%; height:100%; object-fit:contain;" />`
+              ? `<img src="${satelliteSnapshotDataUrl}" alt="Google Earth Satellite Snapshot" style="width:100%; height:100%; object-fit:cover; display:block;" />`
               : `<div>
                   <strong style="font-size:8.6pt;">GOOGLE EARTH / SATELLITE LOCATION SNAPSHOT</strong><br/>
                   <span style="font-size:7.8pt;">Latitude &amp; Longitude: <strong>${gps}</strong></span><br/>
-                  <span style="font-size:7.2pt; color:#334155;">Use Part IV (Auto-Capture Satellite / Paste Google Earth Screenshot) to embed map</span>
+                  <span style="font-size:7.2pt; color:#334155;">Use Part IV (Refresh Satellite / Paste Screenshot) to embed map</span>
                 </div>`
             }
           </div>
@@ -2076,12 +2076,20 @@
               "6. Neighbourhood / Boundary View",
             ].map((lbl, idx) => {
               const p = sitePhotos[idx];
-              return `<div style="border:1px solid #000; height:38mm; padding:3px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
-                <strong style="font-size:7.4pt;">${lbl}</strong>
+              const parsed = parseLatLon(p ? p.gps : gps);
+              const latStr = parsed ? `${Math.abs(parsed.lat).toFixed(6)}° ${parsed.lat >= 0 ? "N" : "S"}` : (p ? p.gps : gps);
+              const lonStr = parsed ? `${Math.abs(parsed.lon).toFixed(6)}° ${parsed.lon >= 0 ? "E" : "W"}` : "—";
+              const locStr = (p && p.location) ? p.location : (mouza || khata);
+              const dtStr = (p && p.capturedAt) ? p.capturedAt : inspDate;
+              return `<div style="border:1px solid #000; height:38mm; padding:2px 3px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
+                <strong style="font-size:7.2pt; line-height:1.1;">${lbl}</strong>
                 ${p
-                  ? `<img src="${p.dataUrl}" alt="${lbl}" style="width:100%; height:30mm; object-fit:cover; border-radius:2px;" />`
-                  : `<span style="font-size:6.8pt; color:#334155;">[Geo-Tagged Site Photo] • GPS: ${gps} • Date: ${inspDate}</span>`
+                  ? `<img src="${p.dataUrl}" alt="${lbl}" style="width:100%; height:27mm; object-fit:cover; display:block;" />`
+                  : `<div style="flex:1; display:flex; align-items:center; justify-content:center; font-size:6.8pt; color:#64748b;">[Geo-Tagged Site Photo]</div>`
                 }
+                <div style="font-size:6.2pt; line-height:1.15; color:#0f172a; border-top:1px solid #cbd5e1; padding-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  Loc: ${locStr} | Lat: ${latStr} | Lon: ${lonStr} | ${dtStr}
+                </div>
               </div>`;
             }).join("")}
           </div>
@@ -2197,7 +2205,7 @@
       return null;
     }
 
-    function renderPhotoWithGpsMapStamp(imgSrc, gpsText, placeText, addStamp) {
+    function renderPhotoWithGpsMapStamp(imgSrc, gpsText, placeText, dateTimeText, addStamp) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
@@ -2212,8 +2220,8 @@
           ctx.drawImage(img, 0, 0, w, h);
 
           if (addStamp) {
-            const barH = Math.max(48, Math.round(h * 0.16));
-            ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+            const barH = Math.max(54, Math.round(h * 0.18));
+            ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
             ctx.fillRect(10, h - barH - 10, w - 20, barH);
             // Mini map pin badge on left
             ctx.fillStyle = "#f59e0b";
@@ -2223,14 +2231,18 @@
             ctx.fillStyle = "#0f172a";
             ctx.font = "bold 12px Calibri, Arial, sans-serif";
             ctx.fillText("GPS", 22, h - barH / 2 - 6);
-            // Text details
+            // Parse Lat/Lon separately
+            const parsed = parseLatLon(gpsText);
+            const latTxt = parsed ? `${Math.abs(parsed.lat).toFixed(6)}° ${parsed.lat >= 0 ? "N" : "S"}` : (gpsText || "Site GPS");
+            const lonTxt = parsed ? `${Math.abs(parsed.lon).toFixed(6)}° ${parsed.lon >= 0 ? "E" : "W"}` : "—";
+            // Text details: Location, Latitude, Longitude, Date & Time
             ctx.fillStyle = "#ffffff";
-            ctx.font = `bold ${Math.max(12, Math.round(barH * 0.24))}px Calibri, Arial, sans-serif`;
-            ctx.fillText(`GPS Map Camera • ${placeText || "Site Inspection"}`, 58, h - barH + 8);
-            ctx.font = `${Math.max(11, Math.round(barH * 0.21))}px Calibri, Arial, sans-serif`;
+            ctx.font = `bold ${Math.max(12, Math.round(barH * 0.23))}px Calibri, Arial, sans-serif`;
+            ctx.fillText(`Location: ${placeText || "Site Inspection"}`, 58, h - barH + 8);
+            ctx.font = `${Math.max(11, Math.round(barH * 0.20))}px Calibri, Arial, sans-serif`;
             ctx.fillStyle = "#e2e8f0";
-            ctx.fillText(`Lat / Lon: ${gpsText || "Captured at Site"}`, 58, h - barH + 26);
-            ctx.fillText(`Date: ${new Date().toLocaleString("en-IN")}`, 58, h - barH + 43);
+            ctx.fillText(`Latitude: ${latTxt}   |   Longitude: ${lonTxt}`, 58, h - barH + 26);
+            ctx.fillText(`Date & Time: ${dateTimeText || new Date().toLocaleString("en-IN")}`, 58, h - barH + 44);
           }
           resolve(canvas.toDataURL("image/jpeg", 0.86));
         };
@@ -2238,11 +2250,12 @@
       });
     }
 
-    async function setSlotPhoto(idx, imgSrc, gpsOverride, addStamp) {
+    async function setSlotPhoto(idx, imgSrc, gpsOverride, addStamp, capturedAtOverride) {
       const gpsVal = gpsOverride || document.getElementById("bnd-gps").value || "To be captured on site";
-      const placeVal = document.getElementById("meta-mouza").value || document.getElementById("in-khata").value;
-      const stamped = await renderPhotoWithGpsMapStamp(imgSrc, gpsVal, placeVal, addStamp);
-      sitePhotos[idx] = { dataUrl: stamped, gps: gpsVal, date: new Date().toLocaleDateString("en-IN") };
+      const placeVal = document.getElementById("meta-mouza").value || document.getElementById("in-khata").value || "Site Location";
+      const capturedAt = capturedAtOverride || new Date().toLocaleString("en-IN");
+      const stamped = await renderPhotoWithGpsMapStamp(imgSrc, gpsVal, placeVal, capturedAt, addStamp);
+      sitePhotos[idx] = { dataUrl: stamped, gps: gpsVal, location: placeVal, capturedAt };
       const prev = document.getElementById(`photo-prev-${idx}`);
       prev.innerHTML = `<img src="${stamped}" style="width:100%; height:100%; object-fit:cover;" />`;
     }
@@ -2256,10 +2269,11 @@
         document.getElementById("bnd-gps").value = exifGps;
         generateSatelliteSnapshot(true);
       }
+      const fileDt = file.lastModified ? new Date(file.lastModified).toLocaleString("en-IN") : new Date().toLocaleString("en-IN");
       const reader = new FileReader();
       reader.onload = async (e) => {
         // If photo has EXIF GPS from a GPS Camera app, keep original stamp; otherwise add GPS Map Camera overlay
-        await setSlotPhoto(idx, e.target.result, exifGps, !exifGps);
+        await setSlotPhoto(idx, e.target.result, exifGps, !exifGps, fileDt);
       };
       reader.readAsDataURL(file);
     }
@@ -2364,20 +2378,20 @@
       }
       await Promise.all(jobs);
 
-      // Crop 768x512 centered on exact Lat/Lon so pin is dead-center
+      // Crop 768x250 (~3:1 ratio matching Page 8 Enclosure 1 box) centered on exact Lat/Lon
       const rawPinX = (1 + (xExact - cx)) * 256;
       const rawPinY = (1 + (yExact - cy)) * 256;
       const canvas = document.createElement("canvas");
       canvas.width = 768;
-      canvas.height = 512;
+      canvas.height = 250;
       const ctx = canvas.getContext("2d");
-      const srcY = Math.max(0, Math.min(256, Math.round(rawPinY - 256)));
-      ctx.drawImage(rawCanvas, 0, srcY, 768, 512, 0, 0, 768, 512);
+      const srcY = Math.max(0, Math.min(518, Math.round(rawPinY - 125)));
+      ctx.drawImage(rawCanvas, 0, srcY, 768, 250, 0, 0, 768, 250);
 
       const pinX = rawPinX;
       const pinY = rawPinY - srcY;
       ctx.strokeStyle = "#ef4444";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.arc(pinX, pinY, 18, 0, Math.PI * 2);
       ctx.stroke();
@@ -2387,11 +2401,11 @@
       ctx.fill();
 
       // Bottom coordinate bar
-      ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
-      ctx.fillRect(0, 480, 768, 32);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.84)";
+      ctx.fillRect(0, 222, 768, 28);
       ctx.fillStyle = "#fff";
-      ctx.font = "bold 13px Calibri, Arial, sans-serif";
-      ctx.fillText(`Satellite Location Pin • Lat/Lon: ${formatGpsCoords(lat, lon)} • Khata/Plot: ${document.getElementById("in-khata").value}`, 12, 500);
+      ctx.font = "bold 12px Calibri, Arial, sans-serif";
+      ctx.fillText(`Satellite Location Pin • Lat/Lon: ${formatGpsCoords(lat, lon)} • Khata/Plot: ${document.getElementById("in-khata").value}`, 12, 240);
 
       setSatellitePreview(canvas.toDataURL("image/jpeg", 0.9));
     }
